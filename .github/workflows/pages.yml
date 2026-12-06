@@ -35,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.first-try.outputs.page_url || steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -44,8 +44,18 @@ jobs:
       # What scripts/build_site.py imports; not Qt
       - run: pip install requests gtfs-realtime-bindings
       - run: python scripts/build_site.py build/site --schedules data --proxy "${{ vars.SCHEDULE_PROXY }}"
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: build/site
+          include-hidden-files: true
+      # The deploy now and then can't find the artifact just uploaded ("No artifacts
+      # named github-pages"), a fault on GitHub's side; a second try a little later
+      # finds it.
+      - id: first-try
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.first-try.outcome == 'failure'
+        run: sleep 30
       - id: deployment
-        uses: actions/deploy-pages@v4
+        if: steps.first-try.outcome == 'failure'
+        uses: actions/deploy-pages@v5
