@@ -6,7 +6,7 @@ Finished packages are taken out; what they built is described in the README,
 `tests/golden/README.md` (the spec for what the core produces). IDs aren't
 reused, so a gap in the numbering is a finished package.
 
-Last updated 2026-10-14.
+Last updated 2026-12-06.
 
 ## Where things stand
 
@@ -27,8 +27,12 @@ Last updated 2026-10-14.
   a CORS proxy. It is checked against the Python core in a browser
   (`tests/test_js_core.py`). It is there to compare the three ways of
   running the clock for a while: Qt, the local server, and the static page.
-- Development is on a PC for now. The intended device, a Pi Zero 2 W, can't
-  be bought at the moment; see H1.
+- The first clock is a gift, to be handed over around 2026-12-20, "fairly
+  complete and polished", with updates pushed after. See "The gift" below.
+- Development is on a PC until the hardware is bought. The Pi Zero 2 W
+  can't be had, and the old board on hand is an original Model B, too slow
+  to use. The lean is a Pi 4 2 GB with a DSI touch screen, in a 3D-printed
+  case; `docs/hardware.md` has the boards, screens and enclosure weighed.
 - Settings are a JSON file, read again whenever it is saved, so changes take
   effect without a restart; `scripts/find_station.py` finds a station's stop
   IDs by name. A settings menu, opened with Enter or M or a click, changes
@@ -74,6 +78,29 @@ The split between the core and the renderers is what makes this possible.
   possible as long as outside contributions are either not taken or come
   with permission to relicense.
 
+## The gift
+
+What has to happen before the clock is handed over, around 2026-12-20, split
+into lanes that agents can work on side by side. They start once the board
+and the screen are bought (H1), except the enclosure, which can start from
+the makers' drawings. Each lane owns its files; where two touch the same one,
+it is named.
+
+| Lane | Packages | Files | Waits on |
+|---|---|---|---|
+| 1. **Bring-up** | F1, H5 | `device/` (new): OS setup notes and config | The board and screen in hand |
+| 2. **Image** | F2, cut down; S4 if Qt wins | `device/` (the service, watchdog, image build) | Lane 1 booting the clock; the parts that don't care which front end can start earlier |
+| 3. **Wi-Fi** | F3, cut down | `device/wifi/` (new) | Lane 1; coordinates with lane 2 on the image |
+| 4. **Enclosure** | F5 | `enclosure/` (new) | Nothing to start; the parts in hand to finish |
+| 5. **Touch** | E4 | `ui/menu.py`, `core/menu.js`, `SettingsMenu.qml`, `web/static/menu.js` (**core**) | The screen chosen, for the sizes |
+| 6. **Polish** | B3, C5 | `Led*.qml`, `led.js`, `display.py` (shared) | The screen chosen |
+
+Lanes 1 to 3 decide H5 between them; until it is decided, lanes 5 and 6 keep
+both front ends in step, as everything does now.
+
+After the handover, by updates: F4, A1, A2, A4, C1, C4, D2, G1, G2, and the
+rest of F2 and F3. S is for later, if ever.
+
 ## Packages
 
 Sizes are rough: S is an hour or two, M a day, L several days.
@@ -98,6 +125,7 @@ Sizes are rough: S is an hour or two, M a day, L several days.
 |---|---|---|---|
 | C1 | **led: check the font and bullets against photos** | S | `LedFont.js` was drawn from measurements, without a close-up. Once photos come in (P1): the letter shapes, the size of the bullets (the 6 and the Q are hard to read on a small screen), the express diamond, and what the signs show for long terminals other than "Flatbush Av-Bklyn Col" (e.g. Van Cortlandt Park-242 St, which we show as "Van Cortlandt Park"). |
 | C4 | **classic: weather in the strip** | S | The real strip shows the temperature beside the time. Needs a weather source with no key and a location setting; decide whether it is worth it. |
+| C5 | **Polish at the chosen screen's size** | S | Add the screen's own size to the `--dev` presets if it isn't one (the 8.8" bar is 1920x480, which is; the Touch Display 2 is 720x1280, which isn't), check every style and the menu there with captures, and fix what looks wrong at that size. |
 
 Out of scope: the arrivals strip under street-entrance ad screens, the
 paired strip-map screen, track-side arrows and the MTA logo.
@@ -115,17 +143,19 @@ first step, the `show_station` header, is in.
 
 | ID | Package | Size | Notes |
 |---|---|---|---|
-| E4 | **Touch settings?** | M? | A question until the screen is chosen (H1): Waveshare sells the same shapes with touch, and a touchscreen would let the settings menu do without a keyboard and mouse, and perhaps without the phone page in F3. The menu already takes taps, as they arrive as clicks: tap the clock to open it, a row to change it, Back to go back. What is missing is typing a station's name. Two ways: a keyboard drawn in the menu, feeding it the characters a real one does, which is simple but leaves little room for the results on a bar 480 high; or browsing instead of typing: tap a route's bullet, then a station from that line's list. Browsing first, probably. Also to check on the real screen: that the rows are big enough for a finger (about 52 px high at 1920x480), and dragging a long list to scroll it. |
+| E4 | **Touch settings** | M | Both screens leaned towards have touch (`docs/hardware.md`), so this is in, for the gift. A touchscreen would let the settings menu do without a keyboard and mouse, and perhaps without the phone page in F3. The menu already takes taps, as they arrive as clicks: tap the clock to open it, a row to change it, Back to go back. What is missing is typing a station's name. Two ways: a keyboard drawn in the menu, feeding it the characters a real one does, which is simple but leaves little room for the results on a bar 480 high; or browsing instead of typing: tap a route's bullet, then a station from that line's list. Browsing first, probably. Also to check on the real screen: that the rows are big enough for a finger (about 52 px high at 1920x480), and dragging a long list to scroll it. |
 
 ### F. The device
 
-Blocked on hardware (H1) except where noted.
+Blocked on hardware (H1) except where noted. For the gift, see the lanes
+under "The gift" and `docs/hardware.md`.
 
 | ID | Package | Size | Notes |
 |---|---|---|---|
-| F1 | **Run on a Pi** | M | Apt PySide6 with eglfs, full screen, check frame rate. The LED style's layer and the classic ticker are the likeliest trouble. Also adjust the loading screen's percentage (`DOWNLOADS_SHARE` in `core/gtfs.py`), which gives the downloads 60% and the indexing 40%: a guess from a PC with a fast connection. |
-| F2 | **Image** | L | Pi OS Lite, a systemd service, read-only root, a watchdog. |
-| F3 | **Wi-Fi setup and phone settings** | L | Provisioning for a device with no keyboard, then a settings page at `subway.local`. The web front end is the start of that page: it serves the settings menu, which takes taps, to any browser that can reach it. Missing for a phone: typing a station's name without a keyboard (E4's question too), a layout for the menu on a small upright screen, and some thought about who on the network may change the settings. |
+| F1 | **Run on a Pi** | M | Bring up the screen and its touch first: the 8.8" bar is an upright panel, so the picture and the touch both turn 90° in the Pi's display settings; the Touch Display 2 needs no turning. Then the H5 test, and whichever wins full screen at boot. For Qt: apt PySide6 with eglfs, full screen, check frame rate. The LED style's layer and the classic ticker are the likeliest trouble. Also adjust the loading screen's percentage (`DOWNLOADS_SHARE` in `core/gtfs.py`), which gives the downloads 60% and the indexing 40%: a guess from a PC with a fast connection. |
+| F2 | **Image** | L | Pi OS Lite, a systemd service, read-only root, a watchdog. For the gift, cut down: the service, restart on failure, the watchdog, and pulling the power many times to check it comes back; the read-only root if there is time. A card that can be rebuilt from the repo with a script, so the gift's card can be remade. |
+| F3 | **Wi-Fi setup and phone settings** | L | Provisioning for a device with no keyboard, then a settings page at `subway.local`. The web front end is the start of that page: it serves the settings menu, which takes taps, to any browser that can reach it. Missing for a phone: typing a station's name without a keyboard (E4's question too), a layout for the menu on a small upright screen, and some thought about who on the network may change the settings. For the gift, cut down: join the friend's Wi-Fi without a keyboard. Either their network is put on the card before handing over, or, finding no known network, the clock opens a hotspot of its own with a page to choose one, and says so on the screen. |
+| F5 | **Enclosure** | L | A 3D-printed case holding the bare panel and the Pi, from a parametric model in the repo (OpenSCAD or CadQuery) that a machined version can come from later. Two keyholes and a printed drilling template for the wall, a foot for the desk, a panel-mount USB-C socket, vents, the cord out of the bottom; VESA 75 on the portrait case only. `docs/hardware.md` has the reasoning. Starts from the makers' drawings; finished once the parts can be measured and test-fitted. Nothing to do with the code, so it runs beside everything. |
 | F4 | **Updates** | L | From GitHub Releases, with rollback if the new version fails to start. The update check and version logic can be written and tested on a PC now. |
 
 ### G. Web version
@@ -153,20 +183,21 @@ it and a product, as read on 2026-10-11; none of it is legal advice.
 
 ## Suggested order
 
-1. B3: small, and nothing blocks it.
-2. G1, the rest of checking the web version.
-3. H5 as soon as there is a Pi: Qt or web on the device, which decides G2
-   and what F1 to F4 have to do.
-4. A1, A2, A4 and C1 as photos and station visits come in.
-5. S1 early if the clock is to be sold: the answer decides whether there is a
+1. H1: buy the board and the screen this week (`docs/hardware.md`); F5 can
+   start at once from the drawings.
+2. The gift's lanes, side by side, once the parts are in. H5 is settled in
+   lane 1, early.
+3. A few days of running unattended before the handover.
+4. After it, by updates: F4, then A1, A2, A4 and C1 as photos and station
+   visits come in, then G1 and G2 as H5 decides.
+5. S1 if the clock is ever to be sold: the answer decides whether there is a
    product, and it may take a while.
-6. F once there is hardware; F4's PC-testable parts can start earlier.
 
 ## Waiting on John
 
 | ID | What | Blocks |
 |---|---|---|
-| H1 | **Hardware.** The Pi Zero 2 W isn't available anywhere. John has an older Pi "Model B or something like that" to dig out. Which model matters a great deal: an original Model B or B+ (single core, 512 MB) is unlikely to run Qt Quick acceptably, while a Pi 2 or 3 Model B should. Also still open: which screen, which sets the shape that gets the most polish, and whether it has touch (E4). | F, E4 |
+| H1 | **Hardware.** The old Pi on hand is an original Model B, too slow to use, and the Zero 2 W is sold out until about March. To buy: a board (leaning to a Pi 4 2 GB) and a screen, either the 4:1 Waveshare 8.8" DSI touch bar (leaned towards for wide) or the upright 7" Raspberry Pi Touch Display 2. See `docs/hardware.md`. | F, E4, C5, the gift |
 | H2 | **A station visit with the clock running**, to compare when the real clock removes an arriving train and moves line 2 up. | A1 |
 | H3 | **What a home view should be**, beyond naming the station. | D2 |
 | H4 | **The header's direction at Union Sq downtown.** It is left empty, because the L's platform is labelled "Brooklyn" and the others "Downtown & Brooklyn". Should it pick one instead (the commonest, or the first stop's)? | |

@@ -101,7 +101,8 @@ python -m http.server -d build/site             # or put build/site on any stati
 ```
 
 `.github/workflows/pages.yml` publishes it to GitHub Pages on every push to master and every
-hour, once Pages is turned on with "GitHub Actions" as its source. To try it without building,
+hour, once Pages is turned on with "GitHub Actions" as its source. This repository's copy is at
+<https://johnmcaninley.github.io/subway/>. To try it without building,
 the Python server serves it too, at `http://127.0.0.1:8000/standalone.html`.
 
 Settings are kept in the browser, and can be given in the address, which the menu keeps up to
