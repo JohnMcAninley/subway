@@ -6,6 +6,54 @@ it stays alive if John stops looking after it. Nothing here is decided. It
 records what was weighed, so that the decision can be made quickly once the
 hardware has been tested, and what follows from each answer.
 
+## The recommendation, 2026-12-06
+
+With the gift's hardware all but chosen (a Pi 4 2 GB and a DSI touch screen,
+see `docs/hardware.md`), the recommendation is **the web: the static page,
+with the JavaScript core, full screen in Chromium on the Pi**, with Qt kept as
+the fallback until the test below has been run on that Pi. Not yet decided:
+it becomes the decision when the test passes.
+
+Why, now:
+
+- **Updates after the handover.** John wants to keep improving the gift once
+  it is on the wall. For the page, an update is a push; for Qt, F4's updater
+  would have to be built and trusted first, or the Pi reached by hand.
+- **Two weeks.** With the web decided, the touch station picker (E4) and the
+  polish at the screen's size (C5) are built once, in the page, rather than
+  in the page and the QML.
+- **The hardware.** A Pi 4 with 2 GB has room for Chromium; the worry was a
+  Zero 2 W's 512 MB. Touch reaches the page as clicks, which the menu takes.
+- **Later.** Phones, a spare monitor, large screens in an office (any
+  smart TV or signage player shows a page), and a relay for a product all
+  point at the page.
+
+What the web needs before the handover:
+
+- **Starting without the host** (the rest of G2): a service worker, so that
+  the clock starts from its own copy if GitHub Pages can't be reached, and a
+  reload when a new version is published, as nobody refreshes a kiosk.
+- **A stable release for the gift** (G3): today every push to master is live
+  within minutes. The gift follows a release that is promoted on purpose, so
+  that a bad commit doesn't reach the friend's wall. This is the update
+  mechanism.
+- **Full screen at boot**: Chromium in kiosk mode as a service, with the
+  8.8" panel and its touch turned 90°. Lane 1's either way.
+
+What stays:
+
+- **The local Python server**, serving the same page from the Pi itself: the
+  fallback if the hosted page has trouble, and the out.
+- **The Python core**, as the reference the golden cases are made from and
+  as the schedule job.
+- **Qt**, frozen once Chromium passes on the Pi. If it doesn't, Qt on the
+  Python core is the device's renderer and the page goes on serving phones,
+  as below.
+
+The test, on the first day with the Pi: the page in kiosk mode for an hour,
+watching the `led` style, the `classic` ticker and the `new` style's
+rotation, with `free -m` and the processor's load.
+
 ## The decision that comes first: Qt or web
 
 Everything else falls into place after this one.

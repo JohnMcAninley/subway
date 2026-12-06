@@ -90,16 +90,28 @@ it is named.
 |---|---|---|---|
 | 1. **Bring-up** | F1, H5 | `device/` (new): OS setup notes and config | The board and screen in hand |
 | 2. **Image** | F2, cut down; S4 if Qt wins | `device/` (the service, watchdog, image build) | Lane 1 booting the clock; the parts that don't care which front end can start earlier |
-| 3. **Wi-Fi** | F3, cut down | `device/wifi/` (new) | Lane 1; coordinates with lane 2 on the image |
+| 3. **Wi-Fi** | F3, cut down to putting the friend's network on the card | Part of lane 2 | Lane 2 |
 | 4. **Enclosure** | F5 | `enclosure/` (new) | Nothing to start; the parts in hand to finish |
 | 5. **Touch** | E4 | `ui/menu.py`, `core/menu.js`, `SettingsMenu.qml`, `web/static/menu.js` (**core**) | The screen chosen, for the sizes |
 | 6. **Polish** | B3, C5 | `Led*.qml`, `led.js`, `display.py` (shared) | The screen chosen |
+| 7. **Web for a device** | G2's rest, G3 | `web/static/` outside the styles and menu (a service worker, `page.js`, `standalone.js`), `build_site.py`, `.github/workflows/pages.yml` | Nothing; needed only if the web wins H5, which is the recommendation |
 
-Lanes 1 to 3 decide H5 between them; until it is decided, lanes 5 and 6 keep
+Lane 3 is small for the gift: the friend's network is known, so it goes on
+the card when the image is made, from a file kept out of the repo (it is
+personal, like everything in `settings.json`). Touch does the rest of what F3
+was for: settings on the clock itself. F3's hotspot and phone page stay
+wanted for a clock without touch, and for changing networks later.
+
+The recommendation for H5 is the web, with Qt as the fallback until the
+kiosk test passes on the Pi (`docs/architecture.md`, "The recommendation").
+Once it passes, lanes 5 and 6 work on the page alone, and lane 7 is needed
+for the handover.
+
+Lanes 1 and 2 decide H5 between them; until it is decided, lanes 5 and 6 keep
 both front ends in step, as everything does now.
 
-After the handover, by updates: F4, A1, A2, A4, C1, C4, D2, G1, G2, and the
-rest of F2 and F3. S is for later, if ever.
+After the handover, by updates: A1, A2, A4, C1, C4, D2, G1, F4 if Qt wins,
+and the rest of F2 and F3. S is for later, if ever.
 
 ## Packages
 
@@ -154,7 +166,7 @@ under "The gift" and `docs/hardware.md`.
 |---|---|---|---|
 | F1 | **Run on a Pi** | M | Bring up the screen and its touch first: the 8.8" bar is an upright panel, so the picture and the touch both turn 90° in the Pi's display settings; the Touch Display 2 needs no turning. Then the H5 test, and whichever wins full screen at boot. For Qt: apt PySide6 with eglfs, full screen, check frame rate. The LED style's layer and the classic ticker are the likeliest trouble. Also adjust the loading screen's percentage (`DOWNLOADS_SHARE` in `core/gtfs.py`), which gives the downloads 60% and the indexing 40%: a guess from a PC with a fast connection. |
 | F2 | **Image** | L | Pi OS Lite, a systemd service, read-only root, a watchdog. For the gift, cut down: the service, restart on failure, the watchdog, and pulling the power many times to check it comes back; the read-only root if there is time. A card that can be rebuilt from the repo with a script, so the gift's card can be remade. |
-| F3 | **Wi-Fi setup and phone settings** | L | Provisioning for a device with no keyboard, then a settings page at `subway.local`. The web front end is the start of that page: it serves the settings menu, which takes taps, to any browser that can reach it. Missing for a phone: typing a station's name without a keyboard (E4's question too), a layout for the menu on a small upright screen, and some thought about who on the network may change the settings. For the gift, cut down: join the friend's Wi-Fi without a keyboard. Either their network is put on the card before handing over, or, finding no known network, the clock opens a hotspot of its own with a page to choose one, and says so on the screen. |
+| F3 | **Wi-Fi setup and phone settings** | L | Provisioning for a device with no keyboard, then a settings page at `subway.local`. The web front end is the start of that page: it serves the settings menu, which takes taps, to any browser that can reach it. Missing for a phone: typing a station's name without a keyboard (E4's question too), a layout for the menu on a small upright screen, and some thought about who on the network may change the settings. For the gift, only the friend's network put on the card when it is made, from a file kept out of the repo; with touch, the settings are changed on the clock. The rest is for a clock without touch, or a new network later: finding no known network, the clock opens a hotspot of its own with a page to choose one, and says so on the screen; and the settings page for a phone. |
 | F5 | **Enclosure** | L | A 3D-printed case holding the bare panel and the Pi, from a parametric model in the repo (OpenSCAD or CadQuery) that a machined version can come from later. Two keyholes and a printed drilling template for the wall, a foot for the desk, a panel-mount USB-C socket, vents, the cord out of the bottom; VESA 75 on the portrait case only. `docs/hardware.md` has the reasoning. Starts from the makers' drawings; finished once the parts can be measured and test-fitted. Nothing to do with the code, so it runs beside everything. |
 | F4 | **Updates** | L | From GitHub Releases, with rollback if the new version fails to start. The update check and version logic can be written and tested on a PC now. |
 
@@ -163,7 +175,8 @@ under "The gift" and `docs/hardware.md`.
 | ID | Package | Size | Notes |
 |---|---|---|---|
 | G1 | **Finish checking the page against Qt** | S | The page is in (see "Where things stand"). Compared with Qt's captures so far, and matching but for a pixel or two of text width: each style at 1920x600 or 1920x480, `new` at 1280x720 and 608x1080, the station header, an alert on the last line, the no-service alert wide and in portrait, the loading screens, and the menu's three pages. Still to do: every golden case at every `--dev` preset size; 360x1080, which the headless browsers `capture.py --web` uses can't be made narrow enough for (a real browser window can); and bullets inside an alert's text, which have a full space either side on the page and less in Qt. |
-| G2 | **The core in the page: the rest** | M | The port is in, for comparing (see "Where things stand"); the rest only if the web wins (H5). `docs/architecture.md` has the plan. The schedule tables are built by `gtfs.py` every hour and published beside the page (2026-10-15). Left: a service worker so a device starts without the host; a reload when there is a new version. Meanwhile, every change to the core is made in both, and `tests/test_js_core.py` says when they disagree. S2's relay becomes a mirror of the feeds that the page is pointed at. |
+| G2 | **The core in the page: the rest** | M | The port is in, for comparing (see "Where things stand"); the rest if the web wins (H5), which is now the recommendation, and then before the handover. `docs/architecture.md` has the plan. The schedule tables are built by `gtfs.py` every hour and published beside the page (2026-10-15). Left: a service worker so a device starts without the host; a reload when there is a new version. Meanwhile, every change to the core is made in both, and `tests/test_js_core.py` says when they disagree. S2's relay becomes a mirror of the feeds that the page is pointed at. |
+| G3 | **A stable release for devices** | S | Every push to master is on the page within minutes, which is right for trying things and wrong for a clock on a friend's wall. Publish a stable copy that devices are pointed at, promoted on purpose (a branch or a tag the workflow builds from, under its own path), with the hourly schedules for both. With G2's reload, this is how a device is updated. |
 
 ### S. Selling a prebuilt clock
 
@@ -201,6 +214,6 @@ it and a product, as read on 2026-10-11; none of it is legal advice.
 | H2 | **A station visit with the clock running**, to compare when the real clock removes an arriving train and moves line 2 up. | A1 |
 | H3 | **What a home view should be**, beyond naming the station. | D2 |
 | H4 | **The header's direction at Union Sq downtown.** It is left empty, because the L's platform is labelled "Brooklyn" and the others "Downtown & Brooklyn". Should it pick one instead (the commonest, or the first stop's)? | |
-| H5 | **Qt or web on the device.** Decided by running the web page in a kiosk browser on the Pi and comparing it with the Qt app; `docs/architecture.md` says what to look at and what follows from each answer. Until then, no features for the QML alone. | G2, F |
+| H5 | **Qt or web on the device.** Recommended on 2026-12-06: the web, if the kiosk test passes. Decided by running the web page in a kiosk browser on the Pi and comparing it with the Qt app; `docs/architecture.md` says what to look at and what follows from each answer. Until then, no features for the QML alone. | G2, F |
 | P1 | **Photos**, collected over the next couple of weeks of riding: the newer clocks (especially an F at 75 Av and a 2 at Franklin Av), LED signs close up (a line near enough to count the dots, a bullet, an express diamond if one turns up, and long terminals such as Van Cortlandt Park-242 St and Brooklyn Bridge-City Hall), anything showing an alert, and how far ahead the last train listed is. | A2, A4, C1 |
 | S1 | **Whether to sell it**, and if so, writing to IMG Licensing or the Transit Museum. | S |
