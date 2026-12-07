@@ -145,7 +145,7 @@ one case, with one cord, rather than a finished monitor with the Pi as a
 second box behind it. The case can't be finished until the parts are in hand
 to measure and test-fit, so the screen's delivery is the critical path.
 
-- **A parametric model in the repo** (OpenSCAD or CadQuery): panel size,
+- **A parametric model in the repo** (build123d, in `enclosure/`): panel size,
   bezel, the Pi's holes, the ribbon's slot, vents, the power socket. The
   maker's drawings to start; measured numbers once the parts arrive. The
   machined version can come from the same model.
@@ -192,26 +192,33 @@ with the ribbon at the right; check them against the part once it is here:
 
 - **Glass:** 240.50 x 68.00 (±0.1), corners of radius 2. The panel behind
   is a little smaller, so the glass is the lip the front of the case holds.
-- **Picture:** 219.88 x 55.72 (±0.2). The border is about 6 mm at the top
-  and bottom and about 10 mm at each end; the drawing doesn't dimension
-  the margins, so take the window's exact place from the STEP file.
-- **Depth:** 8.50 from the face of the glass to the back of the panel (the
-  glass 0.70 of it).
+- **Picture:** 219.88 x 55.72 (±0.2), centred on the glass (STEP): the
+  border is 10.31 at each end and 6.14 at the top and bottom.
+- **Depth:** 6.45 from the face of the glass to the back of the panel (the
+  glass 0.70 of it), and 8.50 to the back of the driver board's PCB (the
+  drawing's 8.50 is that, STEP). The board's tallest part on its back
+  reaches 10.99. Two flex tails stand 1.3–2.4 proud of the panel's back
+  near the ribbon's end (x 88–119 from the middle).
 - **Driver board,** on the back: 109.00 x 64.00, its left edge 68.45 from
-  the glass's left end. It is held by four M2.5 holes 101.00 x 57.00 apart,
-  4.00 in from its left edge, with low stand-offs (H1.5).
+  the glass's left end. Four M2.5 holes 101.00 x 57.00 apart, 4.00 in from
+  its left edge, carry stand-offs 1.5 long (H1.5) that point backwards,
+  away from the panel (STEP). Its own USB-C is at its left edge, facing
+  left. Three buttons sit on its top edge (function not known).
 - **The Pi** goes on four M2.5 stand-offs 8 mm high (H8) on that board, at
   the Pi's own 58.00 x 49.00, the first column 15.50 from the board's left
-  edge. The Pi 4 is 85 x 56, so it lies within the glass's 68 of height.
+  edge. The Pi 4 is 85 x 56, so it lies within the glass's 68 of height:
+  its top edge 2 from the glass's. The board's DSI socket is beside the
+  left column, so the Pi's DSI end is at the left and its USB and Ethernet
+  face right, towards the ribbon (inferred: the STEP file has no Pi and no
+  pogo pins). The Pi's USB-C and HDMI then face the top.
 - **Ribbon:** the DSI ribbon leaves the board's right end and folds over
   towards the glass's right end; leave room for that fold.
 
 **Holding it.** The panel itself (a HannStar HSD088IPW1-A, by the STEP
-file's names) has no holes or ears. The driver board sits on a layer of
-EVA foam on the panel's back, and its four corner holes take M2.5 x 1.5
-stand-offs; whether those screw into the panel, or the board is only stuck
-to it by the foam, the drawing doesn't say. Look at the part before trusting
-them to carry the panel. So the case holds the glass: a front lip of 2–3 mm
+file's names) has no holes or ears. The driver board sits on two strips of
+EVA foam on the panel's back, and its four corner stand-offs (M2.5 x 1.5)
+point backwards, not into the panel: in the STEP file the board is held by
+the foam alone. Look at the part to confirm. So the case holds the glass: a front lip of 2–3 mm
 over the border (which is 6–10 mm, so it covers no picture), the panel
 pressed forward from behind by ribs with a little foam, and the back cover
 screwed to stand-offs that take the Pi's and the board's weight. If the
@@ -226,12 +233,62 @@ with no room for a brim along its length. If that's too tight, the case
 fits across the bed's diagonal (362 mm), or it splits in two behind the
 panel.
 
-So the case's depth is about 8.5 (panel) + 1.5 + 1.6 (board) + 8 + the Pi
-4 with its tallest part, the Ethernet socket (about 16) ≈ 36 mm before the
-back wall and air. Too deep to hide the Pi's USB and Ethernet sockets
-completely in a slim case, so either the back is cut away over them or the
-case is about 40 mm deep. Neither is needed, but USB is handy for a
-keyboard while setting it up.
+So the case's depth is about 8.5 (panel and board) + 8 + 1.4 (the Pi's
+board) + the Pi 4's tallest part, its USB stack (about 16) ≈ 34 mm from
+the glass's face before air and the back wall. Too deep to hide the Pi's
+USB and Ethernet sockets completely in a slim case, so either the back is
+cut away over them or the case is about 40 mm deep. Neither is needed, but
+USB is handy for a keyboard while setting it up.
+
+### The model (F5)
+
+`enclosure/` holds the model (build123d, which reads the STEP file and
+checks the fit against it), with every dimension in `enclosure/params.py`
+and how to build and print it in `enclosure/README.md`. What it settles:
+
+- **Closed back, 40.0 deep; 247.1 x 82.6 in all.** The Pi's USB and
+  Ethernet face sideways, towards the ribbon, so cutting the back away
+  over them wouldn't let a plug in. The flat back suits the keyholes and
+  the foot. For setup, the cover comes off (six screws), or use SSH.
+- **Walls:**
+  - **ends:** 3 thick, so the case fits the bed with 8.9 to spare;
+  - **top and bottom:** 7 thick, to take the cover's M3 screws. Bosses
+    inside are impossible: the glass fills the whole inside and goes in
+    from the back.
+
+  This gives an even frame of about 13.5 round the picture. The lip covers
+  2.5 of the glass's border.
+- **The panel** is pressed against the lip by eight pads on the cover,
+  each with ~3 mm of foam, clear of the board, the ribbon and the flex
+  tails. Four posts on the cover go under the board's corner stand-offs,
+  with a pin into each, so the board's and the Pi's weight doesn't hang
+  on the foam tape.
+- **Mounting:** two keyholes 184 apart in the cover, for #6 or #8 screws,
+  with a paper template (`drilling_template.pdf`). For the desk, two
+  printed brackets hang on the same keyholes with M4 bolts. They lean the
+  clock back 12° and lift it 24 so a straight plug fits under it.
+- **Power:** the panel-mount USB-C socket is in the bottom wall, between
+  the driver board and the left keyhole.
+- **Printing:** three parts:
+  - **shell:** face down;
+  - **cover:** outside down;
+  - **foot:** on its side, two of them.
+
+Open, until the parts are here (`enclosure/README.md` lists what to
+measure):
+
+- **Power:** does the board's USB-C also power the Pi (pogo pins), or the
+  other way round? The Pi's own USB-C faces the top wall 2 mm away, so no
+  plug fits it. If the board can't feed the Pi, the stub feeds the Pi's
+  GPIO 5 V and GND pins. Waveshare's wiki didn't load to check.
+- **The Pi's orientation:** inferred, as above. If it is turned round, its
+  ports hit two of the cover's posts.
+- **The board:** is it screwed to the panel, or only stuck on with foam?
+- **To measure:**
+  - the Pi's tallest part;
+  - the USB-C socket's cut-out and screw pitch;
+  - the foam's thickness;
+  - what the three buttons do.
 
 ## Sources
 

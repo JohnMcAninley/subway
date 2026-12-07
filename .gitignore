@@ -13,3 +13,6 @@ photos/
 
 # Makers' drawings and 3D files for the enclosure: not ours to redistribute
 enclosure/vendor/
+
+# The enclosure's exports and renders (enclosure/build.py)
+enclosure/build/
