@@ -42,6 +42,77 @@ each shape, then to pick one.
 
 **Leaning towards the 8.8" DSI touch panel, bare, in a printed case.**
 
+#### Waveshare's, from Amazon, over DFRobot's
+
+The 8.8" bar to be bought is **Waveshare's 8.8" DSI LCD, from Amazon**
+(about $100, arriving about 16 December). Raspberry Pi's kernel drives it
+with no driver of our own (`dtoverlay=vc4-kms-dsi-waveshare-panel,8_8_inch`),
+so kernel updates can't leave the gift's screen dark, and it works with a Pi
+5 too. It arrives 3–6 days later than DFRobot's would, which was the case
+for DFRobot's while the hand-over was fixed at 20 December; on 2026-12-06
+John said it can slip a few days, and that settled it. The bring-up checks
+that one line first; the enclosure waits for Waveshare's drawing or the part
+itself.
+
+DFRobot's FIT0941, weighed and set aside, for the record: $72, in stock in the US with free shipping in 3–7 days (Waveshare's
+own ships slowly from China; Amazon's had it for about $100, arriving 16
+December). On 2026-12-06 its page said "Only 2 Left". From its
+[page](https://www.dfrobot.com/product-2828.html) and
+[wiki](https://wiki.dfrobot.com/fit0941/):
+
+- **Driver, the risk, and smaller than it looked.** It needs DFRobot's own driver, a `.deb` built
+  against the kernel's headers, for "6.1.x.x and 6.6.x.x" only, 64-bit
+  only, dated March 2024. Raspberry Pi OS is now on 6.18 (Trixie). So
+  either the driver builds on 6.18 (untested by anyone that could be found),
+  or the Pi runs an older Bookworm image on 6.6 with the kernel held back
+  from updates. DFRobot names the Pi 4B, 3B+ and 3B, and its forum says not
+  to try a Pi 5. Waveshare's 8.8" panels, by contrast, need no driver of
+  their own: `vc4-kms-dsi-waveshare-panel,8_8_inch` and
+  `vc4-kms-dsi-waveshare-panel-v2,8_8_inch_a` are in Raspberry Pi's kernel
+  (checked in `rpi-6.12.y` and `rpi-6.18.y`).
+- **What the driver is** (its package read, not run, on 2026-12-06). It is
+  not a Waveshare board underneath: its controller answers at I2C 0x1e with
+  its own two registers (0x01 backlight, 0x02 power), where Waveshare's is at
+  0x45 with others (0xab, 0xad, 0xc0...); the timings differ (66.3 MHz
+  against 83.3 MHz), and the touch chip sits at 0x5d, not 0x14. So
+  Waveshare's overlay won't drive it. The glass may be the same; the board
+  isn't. The package is source, GPL, two small modules (`panel-dfrobot-dsi`,
+  about 250 lines, written after Raspberry Pi's touchscreen driver, and
+  `dfrobot_gt911`, a polled touch driver) plus an overlay
+  (`vc4-kms-dsi-dfrobot`, on DSI1, two lanes). Every kernel call it makes is
+  one Waveshare's driver in `rpi-6.18.y` still makes the same way, so the
+  6.6 source should build on 6.18 unchanged. Its installer won't, though:
+  - it picks the source by `uname -r` containing "6.1" or "6.6", and
+    "6.18" contains "6.1", so it builds the 6.1 source, whose probe
+    function has the old two-argument form and won't compile;
+  - it depends on `raspberrypi-kernel-headers`, the old name for the
+    headers package (now probably `linux-headers-rpi-v8` on a Pi 4);
+  - the modules are built once, by hand, so each kernel update leaves the
+    screen dark until they are rebuilt.
+
+  So for the gift: build the 6.6 source ourselves, packaged with DKMS so it
+  rebuilds itself on kernel updates (the code is GPL, so it can live in
+  `device/`), on the current Raspberry Pi OS. Bring-up (lane 1) checks this
+  first; the fallback is the Bookworm image on 6.6 with the kernel held.
+- **Touch:** a GT911, five points, capacitive. Rotation is set in Screen
+  Configuration (DSI-1, with the touchscreen bound to it); the kiosk will
+  need the same done without the desktop's tools.
+- **Backlight:** 0–255 in `/sys/class/backlight/dfrobot/brightness`, so
+  dimming at night is possible.
+- **Power:** USB-C on the driver board, about 700 mA, and two spring pins
+  that meet the Pi's 5 V and GND pins, so one supply runs both, into either
+  board's socket. The pins are rated 1.5 A, less than a Pi 4 may draw, so
+  feed the Pi's own socket with a 3 A supply rather than the screen's.
+- **Size:** 64.3 x 231.3 x 18 mm; viewing area 54.72 x 218.88 mm (0.114 mm
+  pixels, about 220 per inch). The Pi bolts to stand-offs on the driver
+  board (58 x 49 mm, the Pi's own pattern); a 50 mm DSI ribbon and eight
+  M2.5x6 screws come with it. 278 g.
+- **Drawings:** a dimensioned PDF, CAD and STEP files are on the wiki, so the
+  enclosure (lane 4) can start before the panel arrives.
+
+At this size the styles are as drawn at 1920x480 (`capture.py`'s default):
+the classic style's letters are about 11 mm tall.
+
 ### Portrait
 
 | Screen | Shape | Touch | Link | Price | For | Against |
@@ -111,6 +182,56 @@ to measure and test-fit, so the screen's delivery is the critical path.
   through). Turn it over only if the parts leave no cleaner way.
 - **Vents** at the top and bottom: a Pi 4 behind a screen gets warm, more so
   flat against a wall.
+
+### The panel's measurements
+
+From Waveshare's drawing of the 8.8" DSI LCD (dated 2024-10-25; the drawing
+and the STEP file are in `enclosure/vendor/`, which git ignores, as they are
+Waveshare's). In millimetres, the panel lying wide, as the clock shows it,
+with the ribbon at the right; check them against the part once it is here:
+
+- **Glass:** 240.50 x 68.00 (±0.1), corners of radius 2. The panel behind
+  is a little smaller, so the glass is the lip the front of the case holds.
+- **Picture:** 219.88 x 55.72 (±0.2). The border is about 6 mm at the top
+  and bottom and about 10 mm at each end; the drawing doesn't dimension
+  the margins, so take the window's exact place from the STEP file.
+- **Depth:** 8.50 from the face of the glass to the back of the panel (the
+  glass 0.70 of it).
+- **Driver board,** on the back: 109.00 x 64.00, its left edge 68.45 from
+  the glass's left end. It is held by four M2.5 holes 101.00 x 57.00 apart,
+  4.00 in from its left edge, with low stand-offs (H1.5).
+- **The Pi** goes on four M2.5 stand-offs 8 mm high (H8) on that board, at
+  the Pi's own 58.00 x 49.00, the first column 15.50 from the board's left
+  edge. The Pi 4 is 85 x 56, so it lies within the glass's 68 of height.
+- **Ribbon:** the DSI ribbon leaves the board's right end and folds over
+  towards the glass's right end; leave room for that fold.
+
+**Holding it.** The panel itself (a HannStar HSD088IPW1-A, by the STEP
+file's names) has no holes or ears. The driver board sits on a layer of
+EVA foam on the panel's back, and its four corner holes take M2.5 x 1.5
+stand-offs; whether those screw into the panel, or the board is only stuck
+to it by the foam, the drawing doesn't say. Look at the part before trusting
+them to carry the panel. So the case holds the glass: a front lip of 2–3 mm
+over the border (which is 6–10 mm, so it covers no picture), the panel
+pressed forward from behind by ribs with a little foam, and the back cover
+screwed to stand-offs that take the Pi's and the board's weight. If the
+board turns out to be screwed to the panel, the corner holes can carry the
+back cover too. A frameless front (the glass's edge showing, held by VHB
+tape on the panel's back) is possible but harder to take apart.
+
+**Printing.** John's printer is a Bambu with a 256 x 256 mm bed. The case
+is about 240.5 + 2 x 0.3 (clearance) + 2 x 3 (walls) ≈ 247 mm long, so it
+fits in one piece, lying face down so the front takes the plate's finish,
+with no room for a brim along its length. If that's too tight, the case
+fits across the bed's diagonal (362 mm), or it splits in two behind the
+panel.
+
+So the case's depth is about 8.5 (panel) + 1.5 + 1.6 (board) + 8 + the Pi
+4 with its tallest part, the Ethernet socket (about 16) ≈ 36 mm before the
+back wall and air. Too deep to hide the Pi's USB and Ethernet sockets
+completely in a slim case, so either the back is cut away over them or the
+case is about 40 mm deep. Neither is needed, but USB is handy for a
+keyboard while setting it up.
 
 ## Sources
 
