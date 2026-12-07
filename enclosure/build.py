@@ -123,8 +123,12 @@ def render(scenes):
         camera.SetPosition(*cam[0])
         camera.SetFocalPoint(*cam[1])
         camera.SetViewUp(0, 1, 0)
-        ren.ResetCamera()
-        camera.Zoom(cam[2])
+        if len(cam) > 3:          # a close-up: keep the camera where it is put
+            camera.SetViewAngle(cam[3])
+            ren.ResetCameraClippingRange()
+        else:
+            ren.ResetCamera()
+            camera.Zoom(cam[2])
         win.Render()
         grab = vtk.vtkWindowToImageFilter()
         grab.SetInput(win)
@@ -161,6 +165,8 @@ def scenes(shell, cover, pi, panel):
                          + [(p, c, o) for p, c, o in panel_items] + [pi_item]
                          + [(Pos(0, 0, -70) * cover, grey, 1.0)],
                          ((330, 220, -420), (0, 0, -10), 1.1)),
+        "window_corner.png": ([(shell, dark, 1.0)] + panel_items,
+                              ((-150, 70, 60), (-112, 27, 7), 1.0, 30)),
         "cover_inside.png": ([(cover, grey, 1.0)], ((330, 300, 260), (0, 0, -25), 1.3)),
     }
     desk = [(M.on_desk(shell), dark, 1.0), (M.on_desk(cover), dark, 1.0)]

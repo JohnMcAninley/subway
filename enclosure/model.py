@@ -10,7 +10,7 @@ Parts:
     pi4()     a stand-in for the Raspberry Pi 4, to check room and to render
 """
 
-from math import cos, radians, sin
+from math import asin, cos, radians, sin, tan
 
 from build123d import (Box, Circle, Compound, Cylinder, Polygon, Pos, Rectangle,
                        RectangleRounded, Rot, extrude)
@@ -26,6 +26,13 @@ Z_FRONT = P.GLASS_FRONT_Z + P.LIP_T   # the case's face
 Z_BACK = P.PI_UNDER_Z - P.PI_PCB_T - P.PI_TALLEST - P.BACK_GAP   # shell's back = cover's inside
 Z_COVER = Z_BACK - P.COVER_T          # the cover's outside
 LENGTH, HEIGHT, DEPTH = 2 * OX, 2 * OY, Z_FRONT - Z_COVER
+
+# How far the window's back edge stands outside the picture: a ray from the
+# edge pixel at VIEW_ANGLE, bent by the glass, reaches the glass's face this
+# far out; plus the panel's play in its pocket.
+_inside = asin(sin(radians(P.VIEW_ANGLE)) / P.GLASS_N)
+WINDOW_MARGIN = P.PIXEL_DEPTH * tan(_inside) + P.WINDOW_PLAY
+WINDOW_BEVEL = P.LIP_T * tan(radians(P.VIEW_ANGLE))   # its widening to the face
 
 
 def _slab(w, h, r, z0, z1):
@@ -56,11 +63,12 @@ def shell():
     # The pocket the panel drops into from the back, up to the glass's face.
     body -= _slab(2 * IX, 2 * IY, P.GLASS_R + P.FIT, Z_BACK - 1, P.GLASS_FRONT_Z)
 
-    # The window: the lip covers LIP_OVER of the glass's border all round.
-    wl, wh = P.GLASS_L - 2 * P.LIP_OVER, P.GLASS_H - 2 * P.LIP_OVER
-    body -= _slab(wl, wh, 1.0, P.GLASS_FRONT_Z - 1, Z_FRONT + 1)
-    c = P.LIP_CHAMFER
-    body -= Pos(0, 0, Z_FRONT - c) * extrude(RectangleRounded(wl, wh, 1.0), c + 0.01, taper=-45)
+    # The window: at the glass, the picture plus WINDOW_MARGIN; from there
+    # bevelled outwards at VIEW_ANGLE to the case's face.
+    wl, wh = P.VIEW_L + 2 * WINDOW_MARGIN, P.VIEW_H + 2 * WINDOW_MARGIN
+    body -= _slab(wl, wh, 0.5, P.GLASS_FRONT_Z - 1, P.GLASS_FRONT_Z + 0.01)
+    body -= Pos(0, 0, P.GLASS_FRONT_Z) * extrude(RectangleRounded(wl, wh, 0.5), P.LIP_T + 0.01,
+                                                 taper=-P.VIEW_ANGLE)
 
     # Pilot holes for the cover's screws, in the top and bottom walls.
     wy = IY + P.WALL_TB / 2

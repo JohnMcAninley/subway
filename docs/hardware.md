@@ -218,8 +218,9 @@ with the ribbon at the right; check them against the part once it is here:
 file's names) has no holes or ears. The driver board sits on two strips of
 EVA foam on the panel's back, and its four corner stand-offs (M2.5 x 1.5)
 point backwards, not into the panel: in the STEP file the board is held by
-the foam alone. Look at the part to confirm. So the case holds the glass: a front lip of 2–3 mm
-over the border (which is 6–10 mm, so it covers no picture), the panel
+the foam alone. Look at the part to confirm. So the case holds the glass: a front lip
+over the border (which is 6–10 mm; the model's lip reaches to just outside
+the picture, below), the panel
 pressed forward from behind by ribs with a little foam, and the back cover
 screwed to stand-offs that take the Pi's and the board's weight. If the
 board turns out to be screwed to the panel, the corner holes can carry the
@@ -256,8 +257,18 @@ and how to build and print it in `enclosure/README.md`. What it settles:
     inside are impossible: the glass fills the whole inside and goes in
     from the back.
 
-  This gives an even frame of about 13.5 round the picture. The lip covers
-  2.5 of the glass's border.
+- **The window follows the picture, not the glass.** A lip over only the
+  glass's edge would leave a strip of black glass between it and the
+  picture: 7.8 wide at the ends but 3.6 at the top and bottom. So the lip
+  reaches to 1.29 outside the picture: the margin a pixel's edge needs to
+  be seen 45° off-axis through the glass, plus the panel's play in its
+  pocket. It is bevelled at 45° through its 1.6 thickness, so it shades
+  nothing up to 45° off-axis. The panel is viewable to ~85°, but a bevel
+  that steep would be 18 wide, and printed face down its face would sag
+  past ~45°. Seen from the front, there is an even plastic face of about
+  10.6, then the bevel (1.6), then 1.3 of black glass. The lip holds 9.0
+  of the glass at the ends and 4.85 at the top and bottom. `VIEW_ANGLE`
+  sets it all.
 - **The panel** is pressed against the lip by eight pads on the cover,
   each with ~3 mm of foam, clear of the board, the ribbon and the flex
   tails. Four posts on the cover go under the board's corner stand-offs,
@@ -285,6 +296,8 @@ measure):
   ports hit two of the cover's posts.
 - **The board:** is it screwed to the panel, or only stuck on with foam?
 - **To measure:**
+  - where the picture really sits on the glass: the window clears it by
+    only 1.29 on each side;
   - the Pi's tallest part;
   - the USB-C socket's cut-out and screw pitch;
   - the foam's thickness;

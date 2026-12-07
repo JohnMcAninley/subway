@@ -69,10 +69,19 @@ FIT = 0.30                # clearance all round the glass
 # --- The case ------------------------------------------------------------------
 WALL_END = 3.0            # the two ends (sets the length that must fit the bed)
 WALL_TB = 7.0             # top and bottom, thick enough for the cover screws;
-                          #   gives an even ~13.5 frame round the picture
-LIP_OVER = 2.5            # how far the front lip covers the glass's border
-LIP_T = 1.6               # its thickness, in front of the glass
-LIP_CHAMFER = 0.8         # on the window's edge
+                          #   with the window, an even frame of ~10.6 round it
+LIP_T = 1.6               # the front lip's thickness, in front of the glass
+# The window follows the picture, not the glass: the lip hides the glass's
+# black border, and its edge is bevelled at VIEW_ANGLE through its whole
+# thickness, so it shades no pixel seen up to that angle off-axis. The
+# panel (IPS) is viewable to ~85 deg, but the shell prints face down, where
+# the bevel's face looks at the bed and turns rough past ~45 deg from
+# vertical; 85 deg would also make it 18 wide.
+VIEW_ANGLE = 45.0         # degrees off-axis
+PIXEL_DEPTH = 1.85        # pixels behind the glass's face (STEP: the LCD's
+                          #   face at z 4.80; guess ~0.2 under it)
+GLASS_N = 1.5             # refractive index of the glass stack (guess)
+WINDOW_PLAY = FIT         # the panel can shift this far in its pocket
 CORNER_R = 4.0            # outside corners, seen from the front
 FRONT_CHAMFER = 0.6       # outside front edge (also stops elephant's foot)
 BACK_GAP = 2.0            # air between the Pi's tallest part and the cover

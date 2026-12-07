@@ -30,7 +30,8 @@ to `enclosure/build/`, which git ignores:
 
 - `shell`, `cover`, `foot`: `.stl` and `.3mf` files, each lying as it should print
 - renders: `case_front.png`, `case_back.png`, `inside_cover_off.png`,
-  `exploded.png`, `cover_inside.png`, `on_desk.png`, `on_desk_back.png`
+  `exploded.png`, `cover_inside.png`, `on_desk.png`, `on_desk_back.png`,
+  `window_corner.png` (a close-up of the window's bevel)
 - `drilling_template.pdf`: print it at 100% and check its 100 mm bar
 
 The fit check and the renders need Waveshare's STEP file in
@@ -46,9 +47,17 @@ them, `build.py --no-step` still builds the parts.
 | `cover` | 1, outside down | Keyholes, eight pads that press the panel forward through foam, and four posts with pins into the driver board's corner stand-offs. |
 | `foot` | 2, on its side | Desk brackets. Each hangs on a keyhole with an M4 x 12 (or #8 x ½") bolt and nut, and the case's bottom edge rests on its ledge. |
 
-The case is 247.1 x 82.6 x 40.0 mm. The frame round the picture is an even
-~13.5 mm: the top and bottom walls are 7 mm thick to take the cover's
-screws, and the ends are 3 mm thick so that the case fits the bed.
+The case is 247.1 x 82.6 x 40.0 mm. Its window follows the picture, not
+the glass. At the glass it is 1.29 mm outside the picture's edge on every
+side. That is the margin a pixel's edge needs to be seen 45° off-axis
+through the glass, plus the panel's play. From there it is bevelled at
+45° (`VIEW_ANGLE`) out to the case's face, so the lip shades no pixel up
+to 45° off-axis. A steeper bevel would sag when printed face down. So the
+front shows an even face of about 10.6 mm, the bevel, and a 1.3 mm strip
+of black glass round the picture.
+
+The top and bottom walls are 7 mm thick to take the cover's screws. The
+ends are 3 mm thick so that the case fits the bed.
 
 **Hardware:**
 - six M3 x 10 screws for the cover, self-tapping into the walls (or M3
@@ -89,6 +98,11 @@ Check each against `params.py`, change the number there, and rebuild.
 
 1. **Glass:** 240.50 x 68.00 (`GLASS_L`, `GLASS_H`), and how deep the stack
    is from the glass face to the board's back (8.50 in the drawing).
+   **Where the picture sits:** light the screen with a white picture and
+   measure from each edge of the glass to the lit area. The STEP file has
+   it centred: 10.31 at each end and 6.14 at the top and bottom. The
+   window clears the picture by only 1.29 on each side, so if the picture
+   is off-centre, move the window with it.
 2. **How the Pi gets power.** The STEP file has no pogo pins, and
    Waveshare's wiki wouldn't load here. Does the board's USB-C (at its -x
    end, facing -x) power the Pi as well, or does the Pi power the board?
