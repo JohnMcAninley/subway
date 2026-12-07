@@ -11,8 +11,9 @@ hardware has been tested, and what follows from each answer.
 With the gift's hardware all but chosen (a Pi 4 2 GB and a DSI touch screen,
 see `docs/hardware.md`), the recommendation is **the web: the static page,
 with the JavaScript core, full screen in Chromium on the Pi**, with Qt kept as
-the fallback until the test below has been run on that Pi. Not yet decided:
-it becomes the decision when the test passes.
+the fallback until the test below has been run on that Pi. John took it on
+the same day: the web is assumed, and the QML is frozen, getting fixes only.
+The test confirms it.
 
 Why, now:
 
@@ -112,7 +113,8 @@ either front end well.
   the web page serves phones and other screens through the local server, as
   it does now. No JavaScript core is needed.
 
-Until then: no features for the QML alone.
+Until then: no features for the QML alone. (Since 2026-12-06 the web is
+assumed, and the QML is frozen; see "The recommendation" above.)
 
 ## What is wanted of the result
 

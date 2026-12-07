@@ -51,18 +51,22 @@ The split between the core and the renderers is what makes this possible.
 - **Each style's QML is its own territory.** `Classic*.qml`, `New*.qml` and
   `Led*.qml` don't share code beyond `Styles.js` and `Messages.js`, so
   packages marked **classic**, **new** or **led** can run side by side.
-- **The web page follows the QML.** `web/static/classic.js`, `new.js`,
-  `led.js` and `menu.js`, with their parts of `clock.css`, are the web's
-  `Classic*.qml`, `New*.qml`, `Led*.qml` and `SettingsMenu.qml`: a package
-  that changes how a style looks changes both, and checks both with
-  `scripts/capture.py` (with and without `--web`). `Styles.js`, `Messages.js`
+- **The web is assumed (2026-12-06), and the QML is frozen.** The page is
+  what the device will run (H5), so how things look is changed in the page
+  alone: `web/static/classic.js`, `new.js`, `led.js` and `menu.js`, with
+  their parts of `clock.css`, checked with `scripts/capture.py --web`. The
+  QML (`Classic*.qml`, `New*.qml`, `Led*.qml`, `SettingsMenu.qml`) gets
+  fixes only, and falls behind; if the kiosk test on the Pi fails, it is
+  caught up then. `Styles.js`, `Messages.js`
   and `LedFont.js` are served to the page as they are, so a change there
   reaches both, and anything they define at the top level must stay plain
   JavaScript.
-- **Two cores, for now.** `core/*.py` and `web/static/core/*.js` (with
+- **Two cores, still.** `core/*.py` and `web/static/core/*.js` (with
   `ui/menu.py` and `core/menu.js`) are the same logic twice: a **core**
   package changes both, and `tests/test_js_core.py` runs the golden cases
-  on the JavaScript one too.
+  on the JavaScript one too. The Python core stays with the web: the golden
+  cases come from it, it builds the schedules, and the local server, the
+  fallback, runs on it.
 - **Shared files to coordinate on:** `Main.qml`, `Styles.js`, `display.py`,
   `settings.py`, `README.md`.
 - **Done means:** tests pass, the README and the references or golden spec
@@ -92,9 +96,9 @@ it is named.
 | 2. **Image** | F2, cut down; S4 if Qt wins | `device/` (the service, watchdog, image build) | Lane 1 booting the clock; the parts that don't care which front end can start earlier |
 | 3. **Wi-Fi** | F3, cut down to putting the friend's network on the card | Part of lane 2 | Lane 2 |
 | 4. **Enclosure** | F5 | `enclosure/` (new) | Nothing to start; the parts in hand to finish |
-| 5. **Touch** | E4 | `ui/menu.py`, `core/menu.js`, `SettingsMenu.qml`, `web/static/menu.js` (**core**) | The screen chosen, for the sizes |
-| 6. **Polish** | B3, C5 | `Led*.qml`, `led.js`, `display.py` (shared) | The screen chosen |
-| 7. **Web for a device** | G2's rest, G3 | `web/static/` outside the styles and menu (a service worker, `page.js`, `standalone.js`), `build_site.py`, `.github/workflows/pages.yml` | Nothing; needed only if the web wins H5, which is the recommendation |
+| 5. **Touch** | E4 | `ui/menu.py` and `core/menu.js` (**core**), `web/static/menu.js` | The screen chosen, for the sizes |
+| 6. **Polish** | B3, C5 | `led.js`, `clock.css`, `scripts/capture.py` | The screen chosen |
+| 7. **Web for a device** | G2's rest, G3 | `web/static/` outside the styles and menu (a service worker, `page.js`, `standalone.js`), `build_site.py`, `.github/workflows/pages.yml` | Nothing |
 
 Lane 3 is small for the gift: the friend's network is known, so it goes on
 the card when the image is made, from a file kept out of the repo (it is
@@ -102,16 +106,13 @@ personal, like everything in `settings.json`). Touch does the rest of what F3
 was for: settings on the clock itself. F3's hotspot and phone page stay
 wanted for a clock without touch, and for changing networks later.
 
-The recommendation for H5 is the web, with Qt as the fallback until the
-kiosk test passes on the Pi (`docs/architecture.md`, "The recommendation").
-Once it passes, lanes 5 and 6 work on the page alone, and lane 7 is needed
-for the handover.
+The web is assumed for H5 (`docs/architecture.md`, "The recommendation"):
+lanes 5 and 6 work on the page alone, and lane 7 is needed for the handover.
+Lane 1's kiosk test confirms it; if it fails, Qt on the Python core is the
+fallback, and the QML is caught up then.
 
-Lanes 1 and 2 decide H5 between them; until it is decided, lanes 5 and 6 keep
-both front ends in step, as everything does now.
-
-After the handover, by updates: A1, A2, A4, C1, C4, D2, G1, F4 if Qt wins,
-and the rest of F2 and F3. S is for later, if ever.
+After the handover, by updates: A1, A2, A4, C1, C4, D2, and the rest of F2
+and F3. G1 and F4 only matter if the web is given up. S is for later, if ever.
 
 ## Packages
 
@@ -214,6 +215,6 @@ it and a product, as read on 2026-10-11; none of it is legal advice.
 | H2 | **A station visit with the clock running**, to compare when the real clock removes an arriving train and moves line 2 up. | A1 |
 | H3 | **What a home view should be**, beyond naming the station. | D2 |
 | H4 | **The header's direction at Union Sq downtown.** It is left empty, because the L's platform is labelled "Brooklyn" and the others "Downtown & Brooklyn". Should it pick one instead (the commonest, or the first stop's)? | |
-| H5 | **Qt or web on the device.** Recommended on 2026-12-06: the web, if the kiosk test passes. Decided by running the web page in a kiosk browser on the Pi and comparing it with the Qt app; `docs/architecture.md` says what to look at and what follows from each answer. Until then, no features for the QML alone. | G2, F |
+| H5 | **Qt or web on the device.** The web is assumed from 2026-12-06, to be confirmed by the kiosk test. Decided by running the web page in a kiosk browser on the Pi and comparing it with the Qt app; `docs/architecture.md` says what to look at and what follows from each answer. Meanwhile the QML is frozen. | |
 | P1 | **Photos**, collected over the next couple of weeks of riding: the newer clocks (especially an F at 75 Av and a 2 at Franklin Av), LED signs close up (a line near enough to count the dots, a bullet, an express diamond if one turns up, and long terminals such as Van Cortlandt Park-242 St and Brooklyn Bridge-City Hall), anything showing an alert, and how far ahead the last train listed is. | A2, A4, C1 |
 | S1 | **Whether to sell it**, and if so, writing to IMG Licensing or the Transit Museum. | S |
