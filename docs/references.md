@@ -194,6 +194,11 @@ and the Q and R gone (he saw them leave). So the feed listed trains at the
 station after they had left, and the real clocks know better, perhaps from
 signals data the public feeds lag behind.
 
+So the clock also takes a train as gone once the next train on its track at
+the same stop is arriving: a platform has room for one train a track. At
+12:10 that would have dropped the Q, with the N behind it on the express
+track, but not the R, with nothing close behind it.
+
 ## What the alerts feed says
 
 The alerts feed is GTFS-realtime with an extension of the MTA's own

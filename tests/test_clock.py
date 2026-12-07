@@ -46,6 +46,23 @@ def test_departed_seconds_drops_a_train_without_a_refresh():
     assert [(r.number, r.destination) for r in rows] == [(1, "Dest next"), (2, "Dest later")]
 
 
+def test_a_train_has_left_once_the_next_on_its_track_is_arriving():
+    # As at Union Sq: a Q and an R still listed at the station when they had gone
+    q = trip("q", "Q", [("R20S", -0.5, "track A3")])
+    r = trip("r", "R", [("R20S", -0.3, "track A1")])
+    n = trip("n", "N", [("R20S", 0.6, "track A3")])
+    w = trip("w", "W", [("R20S", 3, "track A1")])
+    clock = make_clock(q, r, n, w, stops=["R20S"])
+    assert [row.route for row in clock.board(now=NOW).rows] == ["R", "N"]
+    # Until the next train is arriving, both can be at the platform
+    assert [row.route for row in clock.board(now=NOW - 60).rows] == ["Q", "R"]
+
+
+def test_trains_with_no_track_are_kept():
+    clock = make_clock(trip("a", "6", [("633S", -0.5)]), trip("b", "6", [("633S", 0.5, "track 1")]))
+    assert [row.destination for row in clock.board(now=NOW).rows] == ["Dest a", "Dest b"]
+
+
 def test_max_minutes():
     clock = make_clock(six("a", 3), six("b", 29), six("c", 31), max_minutes=30)
     assert [r.destination for r in clock.board(now=NOW).rows] == ["Dest a", "Dest b"]

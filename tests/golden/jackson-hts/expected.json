@@ -395,23 +395,23 @@
     "rows": [
       {
         "number": 1,
-        "route": "F",
-        "bullet": "F",
-        "destination": "Jamaica-179 St",
-        "direction": "Forest Hills - Jamaica",
-        "headline": "Jamaica-179 St",
-        "detail": "Queens",
-        "minutes": 0,
-        "arriving": true
-      },
-      {
-        "number": 2,
         "route": "7",
         "bullet": "7",
         "destination": "Flushing-Main St",
         "direction": "Flushing",
         "headline": "Flushing-Main St",
         "detail": "Queens",
+        "minutes": 0,
+        "arriving": true
+      },
+      {
+        "number": 2,
+        "route": "R",
+        "bullet": "R",
+        "destination": "Bay Ridge-95 St",
+        "direction": "Manhattan",
+        "headline": "Manhattan & Brooklyn",
+        "detail": "Bay Ridge-95 St",
         "minutes": 0,
         "arriving": true
       }
@@ -721,17 +721,6 @@
     "rows": [
       {
         "number": 1,
-        "route": "7",
-        "bullet": "7",
-        "destination": "Flushing-Main St",
-        "direction": "Flushing",
-        "headline": "Flushing-Main St",
-        "detail": "Queens",
-        "minutes": 0,
-        "arriving": true
-      },
-      {
-        "number": 2,
         "route": "F",
         "bullet": "F",
         "destination": "Jamaica-179 St",
@@ -742,7 +731,7 @@
         "arriving": true
       },
       {
-        "number": 3,
+        "number": 2,
         "route": "7",
         "bullet": "7",
         "destination": "Flushing-Main St",
@@ -753,13 +742,24 @@
         "arriving": true
       },
       {
-        "number": 5,
-        "route": "F",
-        "bullet": "F",
-        "destination": "Coney Island-Stillwell Av",
+        "number": 3,
+        "route": "R",
+        "bullet": "R",
+        "destination": "Bay Ridge-95 St",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Coney Island",
+        "detail": "Bay Ridge-95 St",
+        "minutes": 3,
+        "arriving": false
+      },
+      {
+        "number": 5,
+        "route": "7",
+        "bullet": "7",
+        "destination": "34 St-Hudson Yards",
+        "direction": "Manhattan",
+        "headline": "Manhattan",
+        "detail": "34 St-Hudson Yards",
         "minutes": 3,
         "arriving": false
       }
@@ -808,17 +808,6 @@
     "rows": [
       {
         "number": 1,
-        "route": "7",
-        "bullet": "7",
-        "destination": "Flushing-Main St",
-        "direction": "Flushing",
-        "headline": "Flushing-Main St",
-        "detail": "Queens",
-        "minutes": 0,
-        "arriving": true
-      },
-      {
-        "number": 2,
         "route": "F",
         "bullet": "F",
         "destination": "Jamaica-179 St",
@@ -829,7 +818,7 @@
         "arriving": true
       },
       {
-        "number": 3,
+        "number": 2,
         "route": "7",
         "bullet": "7",
         "destination": "Flushing-Main St",
@@ -840,7 +829,7 @@
         "arriving": true
       },
       {
-        "number": 4,
+        "number": 3,
         "route": "R",
         "bullet": "R",
         "destination": "Bay Ridge-95 St",
@@ -851,7 +840,7 @@
         "arriving": false
       },
       {
-        "number": 5,
+        "number": 4,
         "route": "F",
         "bullet": "F",
         "destination": "Coney Island-Stillwell Av",
@@ -862,7 +851,7 @@
         "arriving": false
       },
       {
-        "number": 6,
+        "number": 5,
         "route": "7",
         "bullet": "7",
         "destination": "34 St-Hudson Yards",
@@ -873,7 +862,7 @@
         "arriving": false
       },
       {
-        "number": 7,
+        "number": 6,
         "route": "E",
         "bullet": "E",
         "destination": "Jamaica Center-Parsons/Archer",
@@ -881,6 +870,17 @@
         "headline": "Jamaica Center-Parsons/Archer",
         "detail": "Queens",
         "minutes": 3,
+        "arriving": false
+      },
+      {
+        "number": 7,
+        "route": "E",
+        "bullet": "E",
+        "destination": "World Trade Center",
+        "direction": "Manhattan",
+        "headline": "Manhattan",
+        "detail": "World Trade Center",
+        "minutes": 8,
         "arriving": false
       }
     ],
@@ -928,17 +928,6 @@
     "rows": [
       {
         "number": 1,
-        "route": "7",
-        "bullet": "7",
-        "destination": "Flushing-Main St",
-        "direction": "Flushing",
-        "headline": "Flushing-Main St",
-        "detail": "Queens",
-        "minutes": 0,
-        "arriving": true
-      },
-      {
-        "number": 2,
         "route": "F",
         "bullet": "F",
         "destination": "Jamaica-179 St",
@@ -949,7 +938,7 @@
         "arriving": true
       },
       {
-        "number": 3,
+        "number": 2,
         "route": "7",
         "bullet": "7",
         "destination": "Flushing-Main St",
@@ -960,7 +949,7 @@
         "arriving": true
       },
       {
-        "number": 4,
+        "number": 3,
         "route": "R",
         "bullet": "R",
         "destination": "Bay Ridge-95 St",
@@ -971,7 +960,7 @@
         "arriving": false
       },
       {
-        "number": 5,
+        "number": 4,
         "route": "F",
         "bullet": "F",
         "destination": "Coney Island-Stillwell Av",
@@ -982,7 +971,7 @@
         "arriving": false
       },
       {
-        "number": 6,
+        "number": 5,
         "route": "7",
         "bullet": "7",
         "destination": "34 St-Hudson Yards",
@@ -993,7 +982,7 @@
         "arriving": false
       },
       {
-        "number": 7,
+        "number": 6,
         "route": "E",
         "bullet": "E",
         "destination": "Jamaica Center-Parsons/Archer",
@@ -1001,6 +990,17 @@
         "headline": "Jamaica Center-Parsons/Archer",
         "detail": "Queens",
         "minutes": 3,
+        "arriving": false
+      },
+      {
+        "number": 7,
+        "route": "E",
+        "bullet": "E",
+        "destination": "World Trade Center",
+        "direction": "Manhattan",
+        "headline": "Manhattan",
+        "detail": "World Trade Center",
+        "minutes": 8,
         "arriving": false
       }
     ],
@@ -1048,33 +1048,33 @@
     "rows": [
       {
         "number": 1,
-        "route": "7",
-        "bullet": "7",
-        "destination": "Flushing-Main St",
-        "direction": "Flushing",
-        "headline": "Flushing-Main St",
+        "route": "F",
+        "bullet": "F",
+        "destination": "Jamaica-179 St",
+        "direction": "Forest Hills - Jamaica",
+        "headline": "Jamaica-179 St",
         "detail": "Queens",
         "minutes": 0,
         "arriving": true
       },
       {
         "number": 2,
+        "route": "E",
+        "bullet": "E",
+        "destination": "Jamaica Center-Parsons/Archer",
+        "direction": "Forest Hills - Jamaica",
+        "headline": "Jamaica Center-Parsons/Archer",
+        "detail": "Queens",
+        "minutes": 3,
+        "arriving": false
+      },
+      {
+        "number": 1,
         "route": "7",
         "bullet": "7",
         "destination": "Flushing-Main St",
         "direction": "Flushing",
         "headline": "Flushing-Main St",
-        "detail": "Queens",
-        "minutes": 0,
-        "arriving": true
-      },
-      {
-        "number": 1,
-        "route": "F",
-        "bullet": "F",
-        "destination": "Jamaica-179 St",
-        "direction": "Forest Hills - Jamaica",
-        "headline": "Jamaica-179 St",
         "detail": "Queens",
         "minutes": 0,
         "arriving": true
@@ -1097,33 +1097,6 @@
     "takeover": false,
     "groups": [
       {
-        "heading": "Flushing",
-        "rows": [
-          {
-            "number": 1,
-            "route": "7",
-            "bullet": "7",
-            "destination": "Flushing-Main St",
-            "direction": "Flushing",
-            "headline": "Flushing-Main St",
-            "detail": "Queens",
-            "minutes": 0,
-            "arriving": true
-          },
-          {
-            "number": 2,
-            "route": "7",
-            "bullet": "7",
-            "destination": "Flushing-Main St",
-            "direction": "Flushing",
-            "headline": "Flushing-Main St",
-            "detail": "Queens",
-            "minutes": 0,
-            "arriving": true
-          }
-        ]
-      },
-      {
         "heading": "Forest Hills - Jamaica",
         "rows": [
           {
@@ -1133,6 +1106,33 @@
             "destination": "Jamaica-179 St",
             "direction": "Forest Hills - Jamaica",
             "headline": "Jamaica-179 St",
+            "detail": "Queens",
+            "minutes": 0,
+            "arriving": true
+          },
+          {
+            "number": 2,
+            "route": "E",
+            "bullet": "E",
+            "destination": "Jamaica Center-Parsons/Archer",
+            "direction": "Forest Hills - Jamaica",
+            "headline": "Jamaica Center-Parsons/Archer",
+            "detail": "Queens",
+            "minutes": 3,
+            "arriving": false
+          }
+        ]
+      },
+      {
+        "heading": "Flushing",
+        "rows": [
+          {
+            "number": 1,
+            "route": "7",
+            "bullet": "7",
+            "destination": "Flushing-Main St",
+            "direction": "Flushing",
+            "headline": "Flushing-Main St",
             "detail": "Queens",
             "minutes": 0,
             "arriving": true
@@ -1195,28 +1195,6 @@
     "rows": [
       {
         "number": 1,
-        "route": "7",
-        "bullet": "7",
-        "destination": "Flushing-Main St",
-        "direction": "Flushing",
-        "headline": "Flushing-Main St",
-        "detail": "Queens",
-        "minutes": 0,
-        "arriving": true
-      },
-      {
-        "number": 2,
-        "route": "7",
-        "bullet": "7",
-        "destination": "Flushing-Main St",
-        "direction": "Flushing",
-        "headline": "Flushing-Main St",
-        "detail": "Queens",
-        "minutes": 0,
-        "arriving": true
-      },
-      {
-        "number": 1,
         "route": "F",
         "bullet": "F",
         "destination": "Jamaica-179 St",
@@ -1239,6 +1217,28 @@
       },
       {
         "number": 1,
+        "route": "7",
+        "bullet": "7",
+        "destination": "Flushing-Main St",
+        "direction": "Flushing",
+        "headline": "Flushing-Main St",
+        "detail": "Queens",
+        "minutes": 0,
+        "arriving": true
+      },
+      {
+        "number": 2,
+        "route": "7",
+        "bullet": "7",
+        "destination": "Flushing-Main St",
+        "direction": "Flushing",
+        "headline": "Flushing-Main St",
+        "detail": "Queens",
+        "minutes": 8,
+        "arriving": false
+      },
+      {
+        "number": 1,
         "route": "R",
         "bullet": "R",
         "destination": "Bay Ridge-95 St",
@@ -1254,33 +1254,6 @@
     "message": "",
     "takeover": false,
     "groups": [
-      {
-        "heading": "Flushing",
-        "rows": [
-          {
-            "number": 1,
-            "route": "7",
-            "bullet": "7",
-            "destination": "Flushing-Main St",
-            "direction": "Flushing",
-            "headline": "Flushing-Main St",
-            "detail": "Queens",
-            "minutes": 0,
-            "arriving": true
-          },
-          {
-            "number": 2,
-            "route": "7",
-            "bullet": "7",
-            "destination": "Flushing-Main St",
-            "direction": "Flushing",
-            "headline": "Flushing-Main St",
-            "detail": "Queens",
-            "minutes": 0,
-            "arriving": true
-          }
-        ]
-      },
       {
         "heading": "Forest Hills - Jamaica",
         "rows": [
@@ -1304,6 +1277,33 @@
             "headline": "Jamaica Center-Parsons/Archer",
             "detail": "Queens",
             "minutes": 3,
+            "arriving": false
+          }
+        ]
+      },
+      {
+        "heading": "Flushing",
+        "rows": [
+          {
+            "number": 1,
+            "route": "7",
+            "bullet": "7",
+            "destination": "Flushing-Main St",
+            "direction": "Flushing",
+            "headline": "Flushing-Main St",
+            "detail": "Queens",
+            "minutes": 0,
+            "arriving": true
+          },
+          {
+            "number": 2,
+            "route": "7",
+            "bullet": "7",
+            "destination": "Flushing-Main St",
+            "direction": "Flushing",
+            "headline": "Flushing-Main St",
+            "detail": "Queens",
+            "minutes": 8,
             "arriving": false
           }
         ]

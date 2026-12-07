@@ -149,9 +149,15 @@ export class Clock {
         }
     }
 
-    // The upcoming trains that haven't left yet: see settings.departed_seconds.
+    // The upcoming trains that haven't left yet: see Clock._waiting in core/clock.py.
     _waiting(now) {
-        return this.upcoming.filter(p => p.time >= now - this.settings.departed_seconds)
+        const trains = this.upcoming.filter(p => p.time >= now - this.settings.departed_seconds)
+        const arriving = new Map()  // stop ID and track -> the time of the last train arriving there
+        for (const p of trains) {
+            if (p.track && p.time - now < 60)
+                arriving.set(p.stop_id + " " + p.track, p.time)
+        }
+        return trains.filter(p => !p.track || (arriving.get(p.stop_id + " " + p.track) ?? p.time) <= p.time)
     }
 
     // The trains the board can show: max_trains, or more if there are more lines than that.

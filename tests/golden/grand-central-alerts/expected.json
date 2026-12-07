@@ -1072,23 +1072,23 @@
     "rows": [
       {
         "number": 1,
-        "route": "5",
-        "bullet": "5",
-        "destination": "Eastchester-Dyre Av",
-        "direction": "Uptown & The Bronx",
-        "headline": "Uptown & The Bronx",
-        "detail": "Eastchester-Dyre Av",
-        "minutes": 0,
-        "arriving": true
-      },
-      {
-        "number": 2,
         "route": "4",
         "bullet": "4",
         "destination": "Crown Hts-Utica Av",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
         "detail": "Crown Hts-Utica Av",
+        "minutes": 0,
+        "arriving": true
+      },
+      {
+        "number": 2,
+        "route": "6",
+        "bullet": "6",
+        "destination": "149 St-Hostos",
+        "direction": "Uptown & The Bronx",
+        "headline": "Uptown & The Bronx",
+        "detail": "149 St-Hostos",
         "minutes": 0,
         "arriving": true
       }

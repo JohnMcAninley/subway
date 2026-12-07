@@ -323,23 +323,23 @@
     "rows": [
       {
         "number": 1,
-        "route": "5",
-        "bullet": "5",
-        "destination": "Nereid Av",
-        "direction": "Manhattan",
-        "headline": "Manhattan",
-        "detail": "Nereid Av",
-        "minutes": 0,
-        "arriving": true
-      },
-      {
-        "number": 2,
         "route": "3",
         "bullet": "3",
         "destination": "New Lots Av",
         "direction": "Flatbush - New Lots",
         "headline": "New Lots Av",
         "detail": "Brooklyn",
+        "minutes": 0,
+        "arriving": true
+      },
+      {
+        "number": 2,
+        "route": "5",
+        "bullet": "5",
+        "destination": "Eastchester-Dyre Av",
+        "direction": "Manhattan",
+        "headline": "Manhattan",
+        "detail": "Eastchester-Dyre Av",
         "minutes": 0,
         "arriving": true
       }

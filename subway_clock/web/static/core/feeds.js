@@ -53,9 +53,10 @@ export async function fetchFeed(url) {
 }
 
 // A train arriving at one of the stops. time: POSIX time it arrives at (or, at its first stop,
-// departs) stop_id; trip_stops: stop IDs the trip has left to visit, in order.
-export function Prediction(trip_id, route_id, stop_id, time, trip_stops) {
-    return { trip_id, route_id, stop_id, time, trip_stops }
+// departs) stop_id; trip_stops: stop IDs the trip has left to visit, in order; track: the track
+// it is on, or is to use, at stop_id, or "" if the feed doesn't say.
+export function Prediction(trip_id, route_id, stop_id, time, trip_stops, track = "") {
+    return { trip_id, route_id, stop_id, time, trip_stops, track }
 }
 
 // The track a stop time's train is on, or is to use, from the MTA's extension; "" if it doesn't say.
@@ -88,11 +89,13 @@ export function getPredictions(feed, stops) {
                 // A trip's first stop often has only a departure time.
                 const arrives = (stopTime.arrival && stopTime.arrival.time) || (stopTime.departure && stopTime.departure.time)
                 const wanted = new Set([...(tracks.get(stopId) || []), ...(tracks.get(stopId.slice(0, -1)) || [])])
+                if (!arrives || !wanted.size)
+                    continue
                 // Every track, or the train's, or a train the feed gives no track for
-                const track = !arrives || !wanted.size || wanted.has("") ? "" : stopTrack(stopTime)
-                if (arrives && wanted.size && (track === "" || wanted.has(track)))
+                const track = stopTrack(stopTime)
+                if (wanted.has("") || track === "" || wanted.has(track))
                     predictions.push(Prediction(trip.trip ? trip.trip.trip_id : "", trip.trip ? trip.trip.route_id : "",
-                                                stopId, arrives, tripStops))
+                                                stopId, arrives, tripStops, track))
             }
         }
     }

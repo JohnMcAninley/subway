@@ -46,7 +46,8 @@ class Settings:
     show_station: bool = False
     # An arriving train stays on the board until the feed stops listing it at
     # the stop, which is the nearest thing there is to "it has left", or until
-    # this long after its arrival time if that comes first. The default only
+    # this long after its arrival time if that comes first, or until the next
+    # train on its track is arriving (see Clock._waiting). The default only
     # guards against a train stuck in the feed; a clock away from the station
     # might use 30, as a train that arrived 30 seconds ago can't be caught.
     departed_seconds: int = 300

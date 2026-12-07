@@ -176,8 +176,18 @@ class Clock:
             self.rotation_index = 0
 
     def _waiting(self, now):
-        """The upcoming trains that haven't left yet: see settings.departed_seconds."""
-        return [p for p in self.upcoming if p.time >= now - self.settings.departed_seconds]
+        """The upcoming trains that haven't left yet.
+
+        A train has left settings.departed_seconds after its time, or once the next train
+        on its track at the same stop is arriving, as a platform has room for one train a
+        track. The feeds can go on listing a train at the station after it has gone.
+        """
+        trains = [p for p in self.upcoming if p.time >= now - self.settings.departed_seconds]
+        arriving = {}  # (stop ID, track) -> the time of the last train arriving there
+        for p in trains:
+            if p.track and p.time - now < 60:
+                arriving[p.stop_id, p.track] = p.time
+        return [p for p in trains if not p.track or arriving.get((p.stop_id, p.track), p.time) <= p.time]
 
     def predictions(self, now=None):
         """The trains the board can show: max_trains, or more if there are more lines than that."""

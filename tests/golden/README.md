@@ -125,8 +125,11 @@ What the cases test, for anyone implementing the core:
   time (ties keep feed order, then entity order within a feed). This happens
   on `refresh`, with that step's `now`.
 - A train has left once `time < now - departed_seconds` (default 300), with
-  the `now` of the board or rotation being worked out (not the refresh's). Trains that have left are
-  skipped everywhere below, and the rest are numbered from 1.
+  the `now` of the board or rotation being worked out (not the refresh's).
+  Of the rest, a train with a track (as above) has also left if a later train
+  at the same stop ID on the same track is arriving (`time - now < 60`).
+  Trains that have left are skipped everywhere below, and the rest are
+  numbered from 1.
 - The board shows the first `max(max_trains, lines)` of those: `max_trains`,
   or more if the screen has more lines than that.
 - If `rotation` is `unique`, or `auto` (the default) in the `new` style,

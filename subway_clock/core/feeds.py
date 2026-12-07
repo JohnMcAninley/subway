@@ -44,6 +44,7 @@ class Prediction:
     stop_id: str
     time: int  # POSIX time the train arrives at (or, at its first stop, departs) stop_id
     trip_stops: tuple[str, ...]  # stop IDs the trip has left to visit, in order
+    track: str = ""  # the track it is on, or is to use, at stop_id; "" if the feed doesn't say
 
 
 def get_predictions(feed, stops):
@@ -69,8 +70,12 @@ def get_predictions(feed, stops):
                 # A trip's first stop often has only a departure time.
                 arrives = stop_time.arrival.time or stop_time.departure.time
                 wanted = tracks.get(stop_id, set()) | tracks.get(stop_id[:-1], set())
-                if arrives and wanted and ("" in wanted or stop_track(stop_time) in wanted | {""}):
-                    predictions.append(Prediction(trip.trip.trip_id, trip.trip.route_id, stop_id, arrives, trip_stops))
+                if not (arrives and wanted):
+                    continue
+                track = stop_track(stop_time)
+                if "" in wanted or track in wanted | {""}:
+                    predictions.append(Prediction(trip.trip.trip_id, trip.trip.route_id, stop_id, arrives, trip_stops,
+                                                  track))
 
     return predictions
 
