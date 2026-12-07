@@ -236,7 +236,7 @@ signs' details are from memory, not from a source checked for this.
 - Line 2 rotates as on the classic clocks (photos show it numbered `3.`).
 - Long terminals are abbreviated ("Flatbush Av-Bklyn Col"). That is the only
   one we have seen. "Crown Hts-Utica Av" and "Eastchester-Dyre Av" are shown
-  whole (John's photos at 125 St, October 2026), as they fit in ours. For the rest we use the MTA's usual short forms ("Bklyn",
+  whole (John's photos at 125 St, October 2026), as they fit in ours. `docs/photo-coverage.md` tracks the terminals seen so far. For the rest we use the MTA's usual short forms ("Bklyn",
   "Ctr", "Hts") only as far as needed, then drop a final "Av" or "St", then
   the part after the last hyphen ("Whitehall St"). The table of real ones is
   `terminals` in `LedFont.js`.
