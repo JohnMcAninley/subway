@@ -57,6 +57,20 @@ def check_fit(case_parts, panel):
     return not clash
 
 
+def check_desk(shell, cover):
+    """The clock on the desk: its back edge and both feet on the desk, and
+    its weight between them."""
+    feet = M.on_desk(M.feet(deployed=True))
+    case_low = min(M.on_desk(shell).bounding_box().min.Y, M.on_desk(cover).bounding_box().min.Y)
+    feet_low = feet.bounding_box().min.Y
+    # Where the case meets the desk, front to back (desk frame z: + is forward).
+    back_z = M.on_desk(cover).bounding_box().min.Z
+    front_z = feet.bounding_box().max.Z
+    print(f"On the desk: case's back edge {case_low:+.2f}, feet's tips {feet_low:+.2f} above the desk; "
+          f"they stand {front_z - back_z:.1f} apart, front to back")
+    return abs(case_low) < 0.2 and abs(feet_low) < 0.2
+
+
 # --- Exports --------------------------------------------------------------------------
 def export(parts):
     OUT.mkdir(exist_ok=True)
@@ -70,13 +84,12 @@ def export(parts):
 
 def print_poses():
     """Each part as it lies on the bed: the shell face down, the cover
-    outside down, the kickstand standing as on the desk."""
+    outside down, a foot on its outside face."""
     from build123d import Pos, Rot
     shell = Rot(180, 0, 0) * M.shell()           # face on the plate
     shell = Pos(0, 0, -shell.bounding_box().min.Z) * shell
     cover = Pos(0, 0, -M.Z_COVER) * M.cover()     # outside on the plate
-    stand = M.stand_for_print()
-    return {"shell": shell, "cover": cover, "stand": stand}
+    return {"shell": shell, "cover": cover, "foot": M.foot_for_print()}
 
 
 # --- Renders ----------------------------------------------------------------------------
@@ -175,10 +188,12 @@ def scenes(shell, cover, pi, panel, plug):
     desk = [(M.on_desk(shell), dark, 1.0), (M.on_desk(cover), dark, 1.0)]
     desk += [(M.on_desk(p), c, o) for p, c, o in panel_items]
     desk += [(M.on_desk(pi), red, 1.0), (M.on_desk(plug), plug_item[1], 1.0)]
-    desk += [(M.stand(), grey, 1.0)]
+    desk += [(M.on_desk(M.feet(deployed=True)), grey, 1.0)]
     out["on_desk.png"] = (desk, ((-300, 160, 420), (0, 40, 0), 1.2))
     out["on_desk_back.png"] = (desk, ((300, 160, -420), (0, 40, 0), 1.2))
-    out["on_desk_side.png"] = (desk, ((-600, 45, -20), (0, 45, -20), 1.3))
+    out["on_desk_side.png"] = (desk, ((-600, 45, 15), (0, 45, 15), 1.3))
+    x = M.FEET_X[0]
+    out["foot_out.png"] = (desk, ((-(x) - 60, -25, 90), (-x, 3, 30), 1.0, 32))
     return out
 
 
@@ -268,8 +283,9 @@ def main():
         ok &= check_fit({"shell": shell, "cover": cover},
                         {"Pi 4 (stand-in)": pi, "cord's plug (stand-in)": plug})
 
-    ok &= check_fit({"stand": M.stand()},
-                    {"shell on the desk": M.on_desk(shell), "cover on the desk": M.on_desk(cover)})
+    ok &= check_fit({"feet folded": M.feet(), "feet flipped down": M.feet(deployed=True)},
+                    {"shell": shell, "cover": cover})
+    ok &= check_desk(shell, cover)
 
     if not args.no_render:
         render(scenes(shell, cover, pi, panel, plug))

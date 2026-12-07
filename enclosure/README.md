@@ -28,9 +28,9 @@ It checks that each part fits the 256 x 256 bed and that the case clears
 the panel, the driver board and a stand-in for the Pi. Then it writes these
 to `enclosure/build/`, which git ignores:
 
-- `shell`, `cover`, `stand`: `.stl` and `.3mf` files, each lying as it should print
+- `shell`, `cover`, `foot`: `.stl` and `.3mf` files, each lying as it should print
 - renders: `case_front.png`, `case_back.png`, `inside_cover_off.png`,
-  `exploded.png`, `cover_inside.png`, `on_desk.png`, `on_desk_back.png`, `on_desk_side.png`,
+  `exploded.png`, `cover_inside.png`, `on_desk.png`, `on_desk_back.png`, `on_desk_side.png`, `foot_out.png`,
   `window_corner.png` (a close-up of the window's bevel), `cord_slot.png`
   (the cord's plug going into the Pi through the bottom wall)
 - `drilling_template.pdf`: print it at 100% and check its 100 mm bar
@@ -46,7 +46,7 @@ them, `build.py --no-step` still builds the parts.
 |---|---|---|
 | `shell` | 1, face down | The lip over the glass, the walls, vents top and bottom, a slot in the bottom wall for the cord's plug, straight into the Pi, pin holes in the bottom wall over the board's three buttons (the backlight on/off and brightness up and down). 247.1 x 82.6 x 37.5; 8.9 mm to spare on the bed, so no brim along its length. |
 | `cover` | 1, outside down | Keyholes, eight pads that press the panel forward through foam, and four posts with pins into the driver board's corner stand-offs. |
-| `stand` | 1, as it stands on the desk | The kickstand: two triangular legs joined by a rail along the desk. Each leg bolts through a keyhole with an M4 x 12 bolt and nut; its toe goes under the case's back edge, which rests on it. The clock stands upside down on it (below). |
+| `foot` | 2, on its outside face | The desk feet: flaps that fold flush into pockets by the front edge of the wall that is underneath on the desk, and flip down to lean the clock back 12°. Each turns on a 2 mm pin. |
 
 The case is 247.1 x 82.6 x 40.0 mm. Its window follows the picture, not
 the glass. At the glass it is 1.29 mm outside the picture's edge on every
@@ -67,9 +67,12 @@ ends are 3 mm thick so that the case fits the bed.
 - a USB-C power cable whose plug's moulding passes a 14 x 8.5 mm slot
   (most do), and a good 5.1 V, 3 A supply
 - for the wall: two #6 or #8 screws and plugs
-- for the desk: two M4 x 12 bolts with nuts
+- for the desk feet: two 2 mm pins 28 mm long (steel, or a length of
+  1.75 mm filament)
 
-**Putting it together:** lay the shell face down. Drop the panel in, glass
+**Putting it together:** put each foot in its pocket and push its pin in
+from the case's end until it is flush (a drop of glue holds a filament
+pin). Lay the shell face down. Drop the panel in, glass
 first, then put the foam on the pads, and screw the cover on. The cover's
 pins go into the driver board's corner stand-offs.
 
@@ -80,7 +83,7 @@ pins go into the driver board's corner stand-offs.
   sideways (+x, towards the ribbon), not backwards, so cutting the back
   away over them wouldn't let a plug in. It would only save the back wall
   over part of the case and spoil the flat back that the keyholes and the
-  kickstand need. For setup, take the cover off (six screws), or use SSH.
+  wall needs. For setup, take the cover off (six screws), or use SSH.
 - **The case holds the glass.** The STEP file shows the driver board on two
   strips of EVA foam on the panel's back. Its corner stand-offs (M2.5 x 1.5)
   point backwards and don't reach the panel. So the panel and board are
@@ -99,15 +102,20 @@ pins go into the driver board's corner stand-offs.
     picture and the touch turn 270° instead of 90°.
   - **What you get:** any cable, full current, the Pi's own protection,
     and no socket or stub.
-- **On the desk, the clock stands upside down on a kickstand.** The cord
-  then leaves from the top, so nothing is under the clock, and it sits on
-  the kickstand's toes, 2.5 mm above the desk, leaning back 12°
-  (`STAND_TILT`). A right-angle USB-C cable whose plug points backwards
-  drops the cord down behind it. The picture and the touch turn 90° on the
-  desk and 270° on the wall, so moving it means changing that setting. The
-  board's buttons come out on top. Upside down, the keyhole slots run
-  towards the desk, so the case can't hang on the bolts; the toes carry it
-  and the bolts only hold it to the legs.
+- **On the desk, the clock stands upside down on two flip-down feet.** The
+  cord then leaves from the top, so nothing is under the clock. A
+  right-angle USB-C cable whose plug points backwards drops the cord down
+  behind it. The picture and the touch turn 90° on the desk and 270° on
+  the wall, so moving it means changing that setting. The board's buttons
+  come out on top.
+  - **The feet are under the front edge**, not behind, because the case is
+    front-heavy: leaning back 12° on its back edge, its centre of mass is
+    still about 16 mm in front of that edge, so it needs holding up at the
+    front. A leg behind would only work leaning back about 31°.
+  - **They flip down 12° past square** and stop against the pocket's front
+    edge, so they stand upright and the clock's weight holds them open.
+  - **A firm push** near the top of the screen (about 0.6 N) could tip it
+    backwards. If that happens in use, add a flip-out leg on the back.
 
 ## To measure when the parts arrive (~16 December)
 

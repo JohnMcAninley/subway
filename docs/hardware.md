@@ -157,8 +157,8 @@ to measure and test-fit, so the screen's delivery is the critical path.
   does. If it must be adjustable after drilling, a printed rail (a French
   cleat) screws to the wall through vertical slots, is levelled, and the
   clock hooks onto it, and can slide along it.
-- **Desk:** a printed kickstand that bolts on, and comes off for the wall
-  (decided 2026-12-07, below).
+- **Desk:** two feet that flip down from the case (decided 2026-12-07,
+  below); nothing to take off for the wall.
 - **VESA:** not on the bar, which at about 55 mm tall is too short for the
   smallest pattern (75x75 mm). On the portrait case, four M4 heat-set
   inserts at 75x75 cost little and allow an arm.
@@ -261,7 +261,7 @@ and how to build and print it in `enclosure/README.md`. What it settles:
 - **Closed back, 40.0 deep; 247.1 x 82.6 in all.** The Pi's USB and
   Ethernet face sideways, towards the ribbon, so cutting the back away
   over them wouldn't let a plug in. The flat back suits the keyholes and
-  the kickstand. For setup, the cover comes off (six screws), or use SSH.
+  wall. For setup, the cover comes off (six screws), or use SSH.
 - **Walls:**
   - **ends:** 3 thick, so the case fits the bed with 8.9 to spare;
   - **top and bottom:** 7 thick, to take the cover's M3 screws. Bosses
@@ -291,24 +291,35 @@ and how to build and print it in `enclosure/README.md`. What it settles:
   20 out from the wall) presses its bottom edge flat against the wall
   instead of tipping it off the heads. A paper template
   (`drilling_template.pdf`) marks the holes and a level line.
-- **On the desk, a kickstand, with the clock upside down** (chosen
-  2026-12-07 over brackets that lifted the clock 24 on a ledge in front, to
-  clear the plug):
+- **On the desk, the clock stands upside down on two flip-down feet**
+  (chosen 2026-12-07):
   - **Upside down,** the cord leaves from the top, about 29 left of the
-    middle seen from the front, so nothing is under the clock and it can
-    sit on the desk. A right-angle cable whose plug points backwards drops
-    the cord down behind it. The picture and the touch then turn 90°, not
-    270°, so moving between wall and desk means changing that setting. The
-    board's buttons come out on top.
-  - **The kickstand** is one printed piece: two triangular legs behind the
-    keyholes, joined by a rail along the desk. Each leg bolts through its
-    keyhole (M4, the head inside the keyhole's box, a nut outside). A toe
-    on each leg goes under the case's back edge, so the case rests on the
-    toes, 2.5 above the desk, and the bolts only hold it against the legs.
-    (Upside down, the keyhole slots run towards the desk, so the case
-    can't hang on the bolts as it does on the wall screws.)
-  - **It leans the clock back 12°** (`STAND_TILT`); the legs reach 52 up the
-    back and 50 behind it. From the front, nothing shows but the clock.
+    middle seen from the front, so nothing is under the clock. A right-angle
+    cable whose plug points backwards drops the cord down behind it. The
+    picture and the touch then turn 90°, not 270°, so moving between wall
+    and desk means changing that setting. The board's buttons come out on
+    top.
+  - **Why feet under the front, not a leg behind:** the case is 40 deep and
+    front-heavy (the glass, the panel and the Pi): its centre of mass is
+    about 25 in front of the back. Leaning back 12° on its back edge, that
+    is still about 16 in front of the edge, so the case rocks forward onto
+    its flat bottom. A leg behind can only push it forward; it would need
+    to lean about 31° to balance on its back edge. Something must hold the
+    front edge up instead, about 8.5. (A bolt-on kickstand tried first had
+    this fault.)
+  - **The feet:** two flaps, 14 wide and 4 thick, 18 in from each end, in
+    pockets in the wall that is underneath on the desk (on top on the
+    wall), by its front edge. Each turns on a 2 mm pin pushed in from the
+    case's end (a steel pin, or a length of 1.75 filament). Folded, they
+    lie flush with the wall. Flipped down, they go 12° past square and
+    stop against the pocket's front edge, so they stand upright when the
+    clock leans back, and its weight holds them there. A notch at each
+    tip takes a fingernail.
+  - **It leans back 12°** (`FEET_TILT`) on its back edge and the two feet
+    tips, 33 apart front to back. Its centre of mass is about 16 in front
+    of the back edge, so it stays put, but a firm push near the top of the
+    screen (about 0.6 N, a firm tap) could tip it backwards. If it does, a
+    flip-out leg on the back can be added against that.
 - **Power:** the cord plugs straight into the Pi through a 14 x 8.5 slot,
   round-ended and chamfered, in the bottom wall. The Pi's socket is 8.3
   inside the case's bottom face. The screen is turned over for it (above):
@@ -317,7 +328,7 @@ and how to build and print it in `enclosure/README.md`. What it settles:
 - **Printing:** three parts:
   - **shell:** face down;
   - **cover:** outside down;
-  - **kickstand:** standing as on the desk, no supports.
+  - **feet:** two, each lying on its outside face.
 
 Open, until the parts are here (`enclosure/README.md` lists what to
 measure):

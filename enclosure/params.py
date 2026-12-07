@@ -159,20 +159,20 @@ KEYHOLE_SLOT_L = 10.0     # head hole centre to slot end centre
 KEYHOLE_HEAD_ROOM = 3.5   # depth behind the cover for the screw head
 KEYHOLE_WALL = 2.0
 
-# Kickstand, for the desk. The clock stands upside down on the desk, so the
-# cord leaves from the top and nothing is under it (the picture and touch
-# turn 90 deg instead of 270). One printed piece: two triangular legs behind
-# the keyholes, joined by a rail along the desk. Each leg is bolted through
-# its keyhole with an M4 bolt (head inside the keyhole's box) and a nut, and
-# its toe goes under the case's back edge, which rests on it.
-STAND_TILT = 12.0         # degrees the case leans back
-STAND_W = 14.0            # each leg's width (x)
-STAND_T = 5.0             # its frame's thickness
-STAND_HEIGHT = 52.0       # how far up the case's back the legs reach
-STAND_REACH = 50.0        # the feet's back end, behind the case's back edge
-STAND_TOE = (4.0, 2.5)    # under the case's edge: how far in, how thick
-STAND_RAIL = (10.0, 6.0)  # the rail joining the feet: depth, height
-STAND_SCREW_D = 4.6
+# Desk feet: two flaps that fold flush into pockets in the wall under the
+# clock on the desk, near its front edge, and flip down to lean it back.
+# The clock stands upside down on the desk, so the cord leaves from the top
+# and nothing is under it (the picture and touch turn 90 deg, not 270); the
+# feet are in the wall that is the top one on the wall. Each turns on a pin
+# pushed in from the case's end: a 2 mm steel pin, or 1.75 mm filament.
+FEET_TILT = 12.0          # degrees the clock leans back on them
+FEET_FROM_END = 18.0      # each foot's middle, in from the case's end
+FEET_W = 14.0             # across the case
+FEET_T = 4.0              # thickness; the pocket is this plus FEET_CLEAR deep
+FEET_CLEAR = 0.3
+FEET_FRONT_SKIN = 3.0     # wall left between the pocket and the case's face
+FEET_PIN_HOLE = 2.0       # the pin's hole in the wall (a snug fit)
+FEET_PIN_FREE = 2.3       # its hole in the foot, which turns on it
 
 # Paper drilling template.
 TEMPLATE_PAGE = (279.4, 215.9)    # US Letter, landscape

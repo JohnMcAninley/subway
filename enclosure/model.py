@@ -2,11 +2,11 @@
 
 Parts:
     shell()   the front: the lip over the glass, the walls, vents, the
-              cord's slot; printed face down
+              cord's slot, the desk feet's pockets; printed face down
     cover()   the back: keyholes, the pads that press the panel forward,
               posts under the driver board; printed outside down
-    stand()   the kickstand for the desk, where it stands behind the case
-    stand_for_print()  the same, on the bed
+    foot()    one desk foot (print two), folded or flipped down; feet() both
+    foot_for_print()   one, on the bed
     pi4()     a stand-in for the Raspberry Pi 4, to check room and to render
     plug()    a stand-in for the cord's USB-C plug in the Pi
     turned()  a shape in the panel's coordinates, moved to the case's
@@ -14,8 +14,8 @@ Parts:
 
 from math import asin, cos, radians, sin, tan
 
-from build123d import (Box, Compound, Cylinder, Kind, Plane, Polygon, Pos, RectangleRounded,
-                       Rot, SlotOverall, extrude, offset)
+from build123d import (Box, Compound, Cylinder, Plane, Polygon, Pos, RectangleRounded,
+                       Rot, SlotOverall, extrude)
 
 import params as P
 
@@ -106,6 +106,7 @@ def shell():
     # What goes through the wall by the panel's top edge (the bottom, the
     # panel being turned): the cord's slot to the Pi's USB-C, and pin holes
     # over the board's buttons.
+    body -= _foot_pockets()
     cut = _cord_slot()
     if P.BUTTON_HOLES:
         for x in P.BOARD_BUTTONS_X:
@@ -184,75 +185,70 @@ def cover():
     return plate
 
 
-# --- The kickstand --------------------------------------------------------------
-def _stand_frame():
-    """at(n, s): a point n out of the case's back and s up it from its
-    back edge on the desk side, as (u, v): u backwards, v up from the desk."""
-    t = radians(P.STAND_TILT)
-    up = (sin(t), cos(t))          # along the case's back, upwards
-    back = (cos(t), -sin(t))       # out of the case's back
-    lift = P.STAND_TOE[1]
-
-    def at(n, s):
-        return (n * back[0] + s * up[0], lift + n * back[1] + s * up[1])
-    return at
-
-
-def stand_screw_s():
-    """How far up the back the bolt sits: just off the keyhole slot's end
-    (the case being upside down, the end nearer the desk), so the toe, not
-    the bolt, carries the case."""
-    return OY - keyhole_screw_y() + 1.0
+# --- The desk feet -----------------------------------------------------------------
+# Each foot is a flap in a pocket in the wall at y = +OY (under the clock on
+# the desk, which stands upside down). It turns on a pin along x near the
+# pocket's front end; folded, its tip points back. It flips down past square
+# to the wall by FEET_TILT, so it stands upright when the clock leans back,
+# and stops there against the pocket's front edge, which the clock's weight
+# pushes it into.
+FEET_X = [-(OX - P.FEET_FROM_END), OX - P.FEET_FROM_END]
+FOOT_OPEN = 90.0 + P.FEET_TILT                       # degrees from folded
+_r = P.FEET_T / 2
+FOOT_STOP = _r * tan(radians(FOOT_OPEN / 2))         # pin to the pocket's front end
+FOOT_PIN_Y = OY - _r
+FOOT_PIN_Z = Z_FRONT - P.FEET_FRONT_SKIN - FOOT_STOP
+# Its length from the pin to its tip, so that the tip meets the desk where the
+# case's back edge (the cover's chamfer) does.
+_t = radians(P.FEET_TILT)
+FOOT_LEN = (_r * cos(_t) + (FOOT_PIN_Z - Z_COVER) * sin(_t)) - P.FRONT_CHAMFER * sin(_t)
 
 
-def _stand_leg():
-    """One leg, its profile in (u, v) extruded STAND_W along z."""
-    at = _stand_frame()
-    toe_in = P.STAND_TOE[0]
-    b = at(-toe_in, 0)                       # the toe's tip, under the case
-    a = (b[0] - 1.0, 0.0)
-    c = at(0, 0)                             # the case's back edge
-    d = at(0, P.STAND_HEIGHT)
-    e = at(P.STAND_T, P.STAND_HEIGHT)
-    f = (P.STAND_REACH, 0.0)
-    outer = Polygon(a, b, c, d, e, f, align=None)
-    frame = (c, d, e, f, (c[0], 0.0))
-    hole = offset(offset(Polygon(*frame, align=None), -(P.STAND_T + 2.0)), 2.0, kind=Kind.ARC)
-    leg = extrude(outer, P.STAND_W) - extrude(Pos(0, 0, -1) * hole, P.STAND_W + 2)
-    leg = Pos(0, 0, -leg.bounding_box().min.Z) * leg   # z 0..STAND_W whatever the winding
-    # The bolt's hole, square to the case's back.
-    s = stand_screw_s()
-    p0, p1 = at(-2, s), at(P.STAND_T + 2, s)
-    mid = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2)
-    bolt = Pos(mid[0], mid[1], P.STAND_W / 2) * Rot(0, 0, -P.STAND_TILT) * Rot(0, 90, 0) *         Cylinder(P.STAND_SCREW_D / 2, P.STAND_T + 4)
-    return leg - bolt
+def _foot_pockets():
+    cut = None
+    w = P.FEET_W / 2 + P.FEET_CLEAR
+    z0 = FOOT_PIN_Z - FOOT_LEN - P.FEET_CLEAR
+    for x in FEET_X:
+        c = _box(x - w, x + w, OY - P.FEET_T - P.FEET_CLEAR, OY + 1, z0, FOOT_PIN_Z + FOOT_STOP)
+        # a notch at the tip, for a fingernail
+        c += _box(x - 4, x + 4, OY - P.FEET_T - P.FEET_CLEAR - 1.5, OY + 1, z0, z0 + 3)
+        # the pin's hole, from the case's end through the pocket and 3 past it
+        sx = 1 if x > 0 else -1
+        x_out, x_in = sx * (OX + 1), x - sx * (w + 3)
+        c += Pos((x_out + x_in) / 2, FOOT_PIN_Y, FOOT_PIN_Z) * Rot(0, 90, 0) * \
+            Cylinder(P.FEET_PIN_HOLE / 2, abs(x_out - x_in))
+        cut = c if cut is None else cut + c
+    return cut
 
 
-def stand():
-    """The kickstand in the desk frame of on_desk(): the desk is y = 0,
-    the case's back is towards -z. This is also how it prints."""
-    leg = _stand_leg()
-    part = None
-    for x in P.KEYHOLES_X:
-        one = Pos(x - P.STAND_W / 2, 0, 0) * Rot(0, 90, 0) * leg
-        part = one if part is None else part + one
-    rd, rh = P.STAND_RAIL
-    x0, x1 = min(P.KEYHOLES_X) - P.STAND_W / 2, max(P.KEYHOLES_X) + P.STAND_W / 2
-    part += _box(x0, x1, 0, rh, -P.STAND_REACH + 1.0, -P.STAND_REACH + rd)
-    return part
+def foot(x, deployed=False):
+    """One foot in the case's coordinates, folded or flipped down."""
+    w = P.FEET_W / 2
+    body = _box(x - w, x + w, OY - P.FEET_T, OY, FOOT_PIN_Z - FOOT_LEN, FOOT_PIN_Z)
+    body += Pos(x, FOOT_PIN_Y, FOOT_PIN_Z) * Rot(0, 90, 0) * Cylinder(_r, P.FEET_W)
+    body -= Pos(x, FOOT_PIN_Y, FOOT_PIN_Z) * Rot(0, 90, 0) * Cylinder(P.FEET_PIN_FREE / 2, P.FEET_W + 2)
+    if deployed:
+        body = Pos(0, FOOT_PIN_Y, FOOT_PIN_Z) * Rot(FOOT_OPEN, 0, 0) * Pos(0, -FOOT_PIN_Y, -FOOT_PIN_Z) * body
+    return body
 
 
-def stand_for_print():
-    """The kickstand standing on the bed as on the desk."""
-    return Rot(90, 0, 0) * stand()
+def feet(deployed=False):
+    return Compound(children=[foot(x, deployed) for x in FEET_X])
+
+
+def foot_for_print():
+    """A foot lying on its outside face."""
+    f = Rot(-90, 0, 0) * foot(0.0)
+    bb = f.bounding_box()
+    return Pos(-bb.center().X, -bb.center().Y, -bb.min.Z) * f
 
 
 def on_desk(shape):
     """Move a part of the case (in case coordinates) to where it stands on
-    the kickstand: upside down, so the cord leaves from the top, its back
-    edge on the stand's toes, leaning back by STAND_TILT."""
-    return (Pos(0, P.STAND_TOE[1], 0) * Rot(-P.STAND_TILT, 0, 0) * Pos(0, OY, -Z_COVER)
-            * Rot(0, 0, 180) * shape)
+    the desk: upside down, so the cord leaves from the top, on its back edge
+    and the feet, leaning back by FEET_TILT. The desk is y = 0."""
+    lean = Rot(-P.FEET_TILT, 0, 0) * Pos(0, OY, -Z_COVER) * Rot(0, 0, 180)
+    return Pos(0, -P.FRONT_CHAMFER * sin(_t), 0) * lean * shape
 
 
 # --- A stand-in for the Pi 4 -------------------------------------------------------
