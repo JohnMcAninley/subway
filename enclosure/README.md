@@ -31,7 +31,8 @@ to `enclosure/build/`, which git ignores:
 - `shell`, `cover`, `foot`: `.stl` and `.3mf` files, each lying as it should print
 - renders: `case_front.png`, `case_back.png`, `inside_cover_off.png`,
   `exploded.png`, `cover_inside.png`, `on_desk.png`, `on_desk_back.png`,
-  `window_corner.png` (a close-up of the window's bevel)
+  `window_corner.png` (a close-up of the window's bevel), `usbc_pocket.png`
+  (the plug in the Pi's USB-C, seen from behind with the cover off)
 - `drilling_template.pdf`: print it at 100% and check its 100 mm bar
 
 The fit check and the renders need Waveshare's STEP file in
@@ -43,7 +44,7 @@ them, `build.py --no-step` still builds the parts.
 
 | Part | Prints | Notes |
 |---|---|---|
-| `shell` | 1, face down | The lip over the glass, the walls, vents top and bottom, the USB-C socket's cut-out in the bottom wall, pin holes over the board's three buttons. 247.1 x 82.6 x 37.5; 8.9 mm to spare on the bed, so no brim along its length. |
+| `shell` | 1, face down | The lip over the glass, the walls, vents top and bottom, the USB-C socket's cut-out in the bottom wall, a pocket in the top wall for the plug in the Pi's USB-C, pin holes over the board's three buttons. 247.1 x 82.6 x 37.5; 8.9 mm to spare on the bed, so no brim along its length. |
 | `cover` | 1, outside down | Keyholes, eight pads that press the panel forward through foam, and four posts with pins into the driver board's corner stand-offs. |
 | `foot` | 2, on its side | Desk brackets. Each hangs on a keyhole with an M4 x 12 (or #8 x ½") bolt and nut, and the case's bottom edge rests on its ledge. |
 
@@ -63,7 +64,8 @@ ends are 3 mm thick so that the case fits the bed.
 - six M3 x 10 screws for the cover, self-tapping into the walls (or M3
   heat-set inserts: set `COVER_SCREW_PILOT_D = 4.0`)
 - foam for the pads: about 3 mm thick, 8 mm squares (EVA or neoprene)
-- the panel-mount USB-C socket and its two screws
+- the panel-mount USB-C socket and its two screws, and a right-angle
+  USB-C extension to the Pi whose head fits the pocket (see below)
 - for the wall: two #6 or #8 screws and plugs
 - for the desk: two M4 x 12 bolts with nuts
 
@@ -103,12 +105,18 @@ Check each against `params.py`, change the number there, and rebuild.
    it centred: 10.31 at each end and 6.14 at the top and bottom. The
    window clears the picture by only 1.29 on each side, so if the picture
    is off-centre, move the window with it.
-2. **Power.** The Pi powers the display, so the stub must power the Pi.
-   Its own USB-C faces the top wall 2 mm away, where no plug fits.
-   - **Plan:** a panel-mount USB-C socket with wire leads, ending in a
-     2-pin Dupont housing on the GPIO's pins 4 (5 V) and 6 (GND).
-   - **The other way:** a right-angle plug into the Pi's own socket, which
-     needs a pocket in the top wall. `docs/hardware.md` weighs the two.
+2. **Power.** The Pi powers the display, so the stub must power the Pi,
+   through a right-angle plug in the Pi's own USB-C. That socket faces the
+   top wall, so the plug's head sits in a pocket inside the top wall, and
+   its cable turns towards the back and runs inside to the bottom socket.
+   - **Buying the plug:** the build prints how much room there is; now
+     6.6 mm past the socket's face, 12.5 wide, 6.5 thick. A low-profile or
+     flat (FPC) right-angle extension fits; most moulded ones don't.
+   - **Once it's here:** set `PLUG_HEAD`, `PLUG_W`, `PLUG_T`, and
+     `PI_USBC_FACE` (how far the Pi's socket stands past its board, 1.0
+     guessed).
+   - **If it is longer than 6.6:** the pocket has to go through the wall,
+     with a printed cap.
 3. **Which way the Pi sits.** The model has the Pi's USB/Ethernet facing
    +x, the ribbon's end, because the board's DSI socket is by the -x
    stand-offs. If it is the other way round, the walls and pads still

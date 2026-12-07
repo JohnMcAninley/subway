@@ -140,7 +140,7 @@ def render(scenes):
         print("Rendered", fname)
 
 
-def scenes(shell, cover, pi, panel):
+def scenes(shell, cover, pi, panel, plug):
     from build123d import Pos
     dark, grey, glass, green, red, gold = ((0.16, 0.16, 0.17), (0.55, 0.56, 0.58),
                                            (0.05, 0.07, 0.10), (0.15, 0.45, 0.22),
@@ -151,6 +151,7 @@ def scenes(shell, cover, pi, panel):
                                           (gold if "FPC" in name else grey))
         panel_items.append((part, rgb, 1.0))
     pi_item = (pi, red, 1.0)
+    plug_item = (plug, (0.85, 0.85, 0.80), 1.0)
     if panel:   # where the picture is, lit faintly so the renders show it
         from build123d import Box
         picture = Pos(0, 0, P.GLASS_FRONT_Z + 0.02) * Box(P.VIEW_L, P.VIEW_H, 0.02)
@@ -160,9 +161,11 @@ def scenes(shell, cover, pi, panel):
     out = {
         "case_front.png": ([(shell, dark, 1.0)] + panel_items + [pi_item, (cover, dark, 1.0)], front),
         "case_back.png": ([(shell, dark, 1.0), (cover, dark, 1.0)] + panel_items + [pi_item], back),
-        "inside_cover_off.png": ([(shell, dark, 1.0)] + panel_items + [pi_item], back),
+        "inside_cover_off.png": ([(shell, dark, 1.0)] + panel_items + [pi_item, plug_item], back),
+        "usbc_pocket.png": ([(shell, dark, 1.0)] + panel_items + [pi_item, plug_item],
+                            ((-5, -15, -80), (-28.6, 34, -18), 1.0, 30)),
         "exploded.png": ([(Pos(0, 0, 60) * shell, dark, 1.0)]
-                         + [(p, c, o) for p, c, o in panel_items] + [pi_item]
+                         + [(p, c, o) for p, c, o in panel_items] + [pi_item] + [plug_item]
                          + [(Pos(0, 0, -70) * cover, grey, 1.0)],
                          ((330, 220, -420), (0, 0, -10), 1.1)),
         "window_corner.png": ([(shell, dark, 1.0)] + panel_items,
@@ -241,8 +244,15 @@ def main():
     print(f"Case: {M.LENGTH:.1f} x {M.HEIGHT:.1f} x {M.DEPTH:.1f} mm "
           f"(front z {M.Z_FRONT:.2f}, back z {M.Z_COVER:.2f})")
     shell, cover, pi = M.shell(), M.cover(), M.pi4()
+    plug = M.plug()
+    room = M.plug_head_max()
+    print(f"Pi's USB-C: a right-angle plug's head may stand {room:.1f} mm past the socket's face "
+          f"(the model's is {P.PLUG_HEAD:.1f}), {P.PLUG_W:.1f} wide, {P.PLUG_T:.1f} thick")
+    plug_ok = P.PLUG_HEAD <= room + 1e-6
+    if not plug_ok:
+        print("  PLUG_HEAD is longer than the top wall allows")
     poses = print_poses()
-    ok = check_bed(poses)
+    ok = check_bed(poses) and plug_ok
     export(poses)
     template()
 
@@ -251,15 +261,17 @@ def main():
         asm = import_step(str(STEP))
         panel = {ch.label: ch for ch in asm.children}
         panel["Pi 4 (stand-in)"] = pi
+        panel["right-angle plug (stand-in)"] = plug
         ok &= check_fit({"shell": shell, "cover": cover}, panel)
-        del panel["Pi 4 (stand-in)"]
+        del panel["Pi 4 (stand-in)"], panel["right-angle plug (stand-in)"]
     elif not args.no_step:
         print("No STEP file in enclosure/vendor/: skipped the fit check")
     else:
-        ok &= check_fit({"shell": shell, "cover": cover}, {"Pi 4 (stand-in)": pi})
+        ok &= check_fit({"shell": shell, "cover": cover},
+                        {"Pi 4 (stand-in)": pi, "right-angle plug (stand-in)": plug})
 
     if not args.no_render:
-        render(scenes(shell, cover, pi, panel))
+        render(scenes(shell, cover, pi, panel, plug))
     print("OK" if ok else "PROBLEMS: see above")
     return 0 if ok else 1
 

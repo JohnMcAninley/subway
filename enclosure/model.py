@@ -76,15 +76,22 @@ def shell():
         for y in (wy, -wy):
             body -= _cyl_z(x, y, P.COVER_SCREW_PILOT_D, Z_BACK - 1, Z_BACK + P.COVER_SCREW_DEPTH)
 
-    # Vents through the top and bottom walls.
+    # Vents through the top and bottom walls; none in the top over the plug's pocket.
+    px0, px1 = plug_pocket()[:2]
     for x0, x1 in P.VENT_GROUPS:
         n = int((x1 - x0 - P.VENT_W) // P.VENT_PITCH) + 1
         start = (x0 + x1) / 2 - (n - 1) * P.VENT_PITCH / 2
         for i in range(n):
             x = start + i * P.VENT_PITCH
             for sign in (1, -1):
+                if sign == 1 and px0 - 1.5 < x + P.VENT_W / 2 and x - P.VENT_W / 2 < px1 + 1.5:
+                    continue
                 body -= _box(x - P.VENT_W / 2, x + P.VENT_W / 2,
                              sign * (IY - 1), sign * (OY + 1), *P.VENT_Z)
+
+    # The pocket for the right-angle plug in the Pi's USB-C, open to the back.
+    x0, x1, y1, z0, z1 = plug_pocket()
+    body -= _box(x0, x1, IY - 1, y1, Z_BACK - 1, z1)
 
     # Pin holes over the driver board's three buttons.
     if P.BUTTON_HOLES:
@@ -105,6 +112,36 @@ def shell():
     for dx in (-P.SOCKET_HOLE_PITCH / 2, P.SOCKET_HOLE_PITCH / 2):
         body -= _cyl_y(P.SOCKET_X + dx, P.SOCKET_Z, P.SOCKET_HOLE_D, -OY - 1, -IY + 1)
     return body
+
+
+def usbc_face_y():
+    return P.PI_Y1 + P.PI_USBC_FACE
+
+
+def plug_pocket():
+    """The pocket's x0, x1, its depth into the top wall (y1), and its z
+    extent (it runs open from z1 to the back)."""
+    c = P.PLUG_CLEAR
+    x0, x1 = P.PI_USBC_X - P.PLUG_W / 2 - c, P.PI_USBC_X + P.PLUG_W / 2 + c
+    y1 = usbc_face_y() + P.PLUG_HEAD + c
+    z1 = P.PI_USBC_Z + P.PLUG_T / 2 + c
+    return x0, x1, y1, Z_BACK, z1
+
+
+def plug_head_max():
+    """The longest plug head the top wall can take, from the socket's face."""
+    return OY - P.TOP_SKIN_MIN - P.PLUG_CLEAR - usbc_face_y()
+
+
+def plug():
+    """A stand-in for the right-angle plug's head, and its cable leaving
+    towards the back, to check the fit and to render."""
+    y0, y1 = usbc_face_y(), usbc_face_y() + P.PLUG_HEAD
+    head = _box(P.PI_USBC_X - P.PLUG_W / 2, P.PI_USBC_X + P.PLUG_W / 2, y0, y1,
+                P.PI_USBC_Z - P.PLUG_T / 2, P.PI_USBC_Z + P.PLUG_T / 2)
+    yc = (y0 + y1) / 2
+    cable = _cyl_z(P.PI_USBC_X, yc, 3.8, Z_BACK + 0.6, P.PI_USBC_Z - P.PLUG_T / 2)
+    return head + cable
 
 
 def keyhole_screw_y():

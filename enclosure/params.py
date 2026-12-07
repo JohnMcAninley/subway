@@ -122,6 +122,19 @@ VENT_Z = (-26.0, -8.0)
 BUTTON_HOLES = True
 BUTTON_HOLE_D = 2.2
 
+# Power: the Pi powers the display, so the Pi must be fed. Its own USB-C
+# faces the top wall; a right-angle plug goes in it, its head in a pocket
+# cut into the top wall from inside, its cable turning towards the back.
+# The pocket is open to the back, so it prints face down with no bridge.
+PI_USBC_X = -28.6         # the Pi's USB-C, 11.2 from its DSI end (Pi)
+PI_USBC_Z = -13.1         # its middle: 1.65 above the Pi's board
+PI_USBC_FACE = 1.0        # how far its face stands past the Pi's edge (measure)
+PLUG_HEAD = 6.5           # the plug's head, from the socket's face (buy to fit)
+PLUG_W = 12.5             # its width (x)
+PLUG_T = 6.5              # its thickness (z), centred on the socket
+PLUG_CLEAR = 0.5          # round the head in the pocket
+TOP_SKIN_MIN = 1.2        # the least wall left outside the pocket
+
 # Panel-mount USB-C socket in the bottom wall (measure the one bought).
 SOCKET_X = -65.0
 SOCKET_Z = -16.0

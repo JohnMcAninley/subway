@@ -294,8 +294,16 @@ measure):
 
 - **Power:** the Pi powers the display (John, 2026-12-07), so the stub from
   the bottom socket must power the Pi. The Pi's own USB-C faces the top
-  wall, 2 mm from it, so no plug fits there as the case stands. Two ways:
-  1. **The GPIO pins (recommended).** Use a panel-mount USB-C socket with
+  wall, 2 mm from it. Chosen (2026-12-07): **a right-angle plug in the
+  Pi's own socket**, keeping the Pi's fuse and protection. The model has a
+  pocket for its head inside the top wall (option 2 below), with the top
+  vents left out over it. The head may stand at most **6.6 mm** past the
+  socket's face, 12.5 wide and 6.5 thick, with the cable turning towards
+  the back. So buy a low-profile or flat (FPC) right-angle USB-C
+  extension, ideally ending in a panel-mount female for the bottom socket.
+  If the plug bought is longer, the pocket would have to go through the
+  wall and wear a printed cap. The two ways that were weighed:
+  1. **The GPIO pins.** Use a panel-mount USB-C socket with
      wire leads, ending in a 2-pin Dupont housing on pins 4 (5 V) and 6
      (GND).
      - **No change to the case:** the header is on the Pi's bottom edge,
@@ -305,12 +313,11 @@ measure):
      - **The cost:** it skips the fuse and protection behind the Pi's own
        USB-C. That's fine with a good 5.1 V, 3 A supply, and the Pi still
        reports under-voltage.
-  2. **A right-angle USB-C plug into the Pi's own socket.** A pocket from
-     inside the 7 mm top wall, leaving a 2 mm skin, gives the plug about
-     7 mm of room. Then a USB-C panel-mount extension whose male end turns
-     towards the back runs round inside to the bottom. This keeps the Pi's
-     protection, but the plug must be one that fits in 7 mm, which is
-     known only once bought.
+  2. **A right-angle USB-C plug into the Pi's own socket (chosen).** A
+     pocket from inside the 7 mm top wall, leaving a 1.2 mm skin, gives
+     the plug 6.6 mm of room. Then a USB-C extension whose male end turns
+     towards the back runs round inside to the bottom. This keeps the
+     Pi's protection, but the plug must fit in 6.6 mm.
 - **The Pi's orientation:** inferred, as above. If it is turned round, its
   ports hit two of the cover's posts.
 - **The board:** is it screwed to the panel, or only stuck on with foam?
