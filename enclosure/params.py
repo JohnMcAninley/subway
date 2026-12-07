@@ -133,7 +133,11 @@ SOCKET_POCKET = (36.0, 14.0)      # x, z of the inside pocket that thins it (tak
 
 # Keyholes in the cover, for #6 or #8 wall screws.
 KEYHOLES_X = [-92.0, 92.0]
-KEYHOLE_Y = -6.0          # centre of the head hole; the slot runs up from it
+KEYHOLE_Y = 16.0          # centre of the head hole; the slot runs up from it.
+                          #   As high as the box behind it allows (its top ~1
+                          #   under the top wall): the screws, 26 above the
+                          #   middle, hold the top against the wall
+                          #   and the clock hangs flat.
 KEYHOLE_HEAD_D = 9.5
 KEYHOLE_SLOT_W = 4.6
 KEYHOLE_SLOT_L = 10.0     # head hole centre to slot end centre

@@ -103,12 +103,12 @@ Check each against `params.py`, change the number there, and rebuild.
    it centred: 10.31 at each end and 6.14 at the top and bottom. The
    window clears the picture by only 1.29 on each side, so if the picture
    is off-centre, move the window with it.
-2. **How the Pi gets power.** The STEP file has no pogo pins, and
-   Waveshare's wiki wouldn't load here. Does the board's USB-C (at its -x
-   end, facing -x) power the Pi as well, or does the Pi power the board?
-   The Pi's own USB-C faces the top wall, 2 mm from it, so no plug fits
-   there. If the board doesn't feed the Pi, feed the Pi through GPIO pins
-   4 (5 V) and 6 (GND) instead.
+2. **Power.** The Pi powers the display, so the stub must power the Pi.
+   Its own USB-C faces the top wall 2 mm away, where no plug fits.
+   - **Plan:** a panel-mount USB-C socket with wire leads, ending in a
+     2-pin Dupont housing on the GPIO's pins 4 (5 V) and 6 (GND).
+   - **The other way:** a right-angle plug into the Pi's own socket, which
+     needs a pocket in the top wall. `docs/hardware.md` weighs the two.
 3. **Which way the Pi sits.** The model has the Pi's USB/Ethernet facing
    +x, the ribbon's end, because the board's DSI socket is by the -x
    stand-offs. If it is the other way round, the walls and pads still

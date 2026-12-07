@@ -275,7 +275,11 @@ and how to build and print it in `enclosure/README.md`. What it settles:
   with a pin into each, so the board's and the Pi's weight doesn't hang
   on the foam tape.
 - **Mounting:** two keyholes 184 apart in the cover, for #6 or #8 screws,
-  with a paper template (`drilling_template.pdf`). For the desk, two
+  as high as the cover allows: the screws sit 26 above the middle, 15.3
+  below the top edge. With the screws high, the clock's weight (about
+  20 out from the wall) presses its bottom edge flat against the wall
+  instead of tipping it off the heads. A paper template
+  (`drilling_template.pdf`) marks the holes and a level line. For the desk, two
   printed brackets hang on the same keyholes with M4 bolts. They lean the
   clock back 12° and lift it 24 so a straight plug fits under it.
 - **Power:** the panel-mount USB-C socket is in the bottom wall, between
@@ -288,10 +292,25 @@ and how to build and print it in `enclosure/README.md`. What it settles:
 Open, until the parts are here (`enclosure/README.md` lists what to
 measure):
 
-- **Power:** does the board's USB-C also power the Pi (pogo pins), or the
-  other way round? The Pi's own USB-C faces the top wall 2 mm away, so no
-  plug fits it. If the board can't feed the Pi, the stub feeds the Pi's
-  GPIO 5 V and GND pins. Waveshare's wiki didn't load to check.
+- **Power:** the Pi powers the display (John, 2026-12-07), so the stub from
+  the bottom socket must power the Pi. The Pi's own USB-C faces the top
+  wall, 2 mm from it, so no plug fits there as the case stands. Two ways:
+  1. **The GPIO pins (recommended).** Use a panel-mount USB-C socket with
+     wire leads, ending in a 2-pin Dupont housing on pins 4 (5 V) and 6
+     (GND).
+     - **No change to the case:** the header is on the Pi's bottom edge,
+       about 40 mm from the socket.
+     - **Fewer joints:** it loses less voltage than a USB-C plug and its
+       cable.
+     - **The cost:** it skips the fuse and protection behind the Pi's own
+       USB-C. That's fine with a good 5.1 V, 3 A supply, and the Pi still
+       reports under-voltage.
+  2. **A right-angle USB-C plug into the Pi's own socket.** A pocket from
+     inside the 7 mm top wall, leaving a 2 mm skin, gives the plug about
+     7 mm of room. Then a USB-C panel-mount extension whose male end turns
+     towards the back runs round inside to the bottom. This keeps the Pi's
+     protection, but the plug must be one that fits in 7 mm, which is
+     known only once bought.
 - **The Pi's orientation:** inferred, as above. If it is turned round, its
   ports hit two of the cover's posts.
 - **The board:** is it screwed to the panel, or only stuck on with foam?
