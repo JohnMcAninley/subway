@@ -242,6 +242,12 @@ signs' details are from memory, not from a source checked for this.
   `terminals` in `LedFont.js`.
 - At 125 St there is an arrow before the line number, pointing to the
   train's side, as on the LCD clocks. Not shown, for the same reason.
-- Our bullets are 15 dots across with the route 9 dots tall; the real ones'
-  size and the shape of the express diamond are guesses.
+- Our bullets are 15 dots across with the route 9 dots tall. At 125 St
+  (John's photo, October 2026) the bullet is a green disc with the route
+  unlit, about a third taller than a capital, which is the same proportion;
+  its dots couldn't be counted. The express diamond is still a guess.
+- In that photo a terminal's name takes about half the sign's width, where
+  ours takes about 60% of 192 dots: the signs may be wider than 192 dots, or
+  the letters narrower. The photo was taken from below and at an angle, so
+  this is a rough measure.
 - No messages. An idle sign shows the date and time.

@@ -18,7 +18,8 @@ clocks with a strip), **LED** (the dot-matrix signs).
 | File | Station | Direction | Screen | When | Showed |
 |---|---|---|---|---|---|
 | `125st-lex-portrait-both.jpg` | 125 St (4/5/6) | both | portrait | Oct 2026 | Grouped under "The Bronx" and "Downtown", three trains each |
-| `125st-lex-led-bronx.jpg` | 125 St (4/5/6) | Bronx | LED | Oct 2026 | Parkchester, Eastchester-Dyre Av; too far to count dots |
+| `125st-lex-led-bronx.jpg` | 125 St (4/5/6) | Bronx | LED | Oct 2026 | Parkchester, Eastchester-Dyre Av; broken up by the sign's flicker |
+| `125st-lex-led-bronx-2.jpg` | 125 St (4/5/6) | Bronx | LED | Oct 2026 | A clear frame of the same Live Photo: "→1. (6) Parkchester 1min", "←4. (5) Eastchester-Dyre Av 5min"; still too small to count dots |
 | `125st-lex-led-downtown.jpg` | 125 St (4/5/6) | downtown | LED | Oct 2026 | A 4 to Crown Hts-Utica Av in full, an arrow before the number; blurred |
 | `dekalb-av-clock-south.jpg` | DeKalb Av | south | clock | Oct 2026 | Q "Coney Island / Stillwell Av", R "Bay Ridge / 95 St", track numbers and arrows |
 | `dekalb-av-portrait-south.jpg` | DeKalb Av | south | portrait | Oct 2026 | R, B, Q: six trains, the last at 16 min |
@@ -68,13 +69,21 @@ time the next train turns up; a classic or LED clock's last rotating train.
 ## C1: the LED signs
 
 - [ ] a line close enough to count the dots (rows and columns of one letter)
-- [ ] the letter shapes, especially narrow ones (`i`, `l`, `1`) and digits
-- [ ] a route bullet, close enough to see its size and the route inside it
+- [ ] the letter shapes, especially narrow ones (`i`, `l`, `1`) and digits. Seen at
+  125 St: bold, with lowercase about two thirds the height of a capital, as ours;
+  the dots themselves still uncounted
+- [ ] how many dots across a sign is: at 125 St a name takes a smaller share of
+  the sign than ours does of 192 dots, so either the sign is wider or the letters
+  narrower. A photo from straight on would settle it
+- [x] a route bullet's size: a green disc with the route unlit, about a third
+  taller than a capital, as ours (125 St)
+- [ ] a route bullet close enough to count its dots
 - [ ] the express diamond
 - [ ] an arriving train's colour, at a station other than Times Sq and Nevins St
 - [ ] an idle sign (the date and time)
 - [x] long terminals shown whole: Crown Hts-Utica Av, Eastchester-Dyre Av
-- [x] an arrow before the line number, at 125 St
+- [x] an arrow before the line number, at 125 St, pointing each train's way
+- [x] the rotating line numbered by its train ("4."), and `1min` with no space
 
 ## Terminal names
 
