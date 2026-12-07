@@ -159,14 +159,20 @@ KEYHOLE_SLOT_L = 10.0     # head hole centre to slot end centre
 KEYHOLE_HEAD_ROOM = 3.5   # depth behind the cover for the screw head
 KEYHOLE_WALL = 2.0
 
-# Desk foot: two brackets hung on the keyholes with a #8 (or M4) screw and
-# nut each, the case's bottom edge on a ledge.
-FOOT_TILT = 12.0          # degrees the case leans back
-FOOT_W = 14.0             # bracket thickness (x)
-FOOT_LIFT = 24.0          # case's bottom above the desk, room for the plug
-FOOT_BASE = 70.0          # depth of its footprint
-FOOT_T = 5.0
-FOOT_SCREW_D = 4.6
+# Kickstand, for the desk. The clock stands upside down on the desk, so the
+# cord leaves from the top and nothing is under it (the picture and touch
+# turn 90 deg instead of 270). One printed piece: two triangular legs behind
+# the keyholes, joined by a rail along the desk. Each leg is bolted through
+# its keyhole with an M4 bolt (head inside the keyhole's box) and a nut, and
+# its toe goes under the case's back edge, which rests on it.
+STAND_TILT = 12.0         # degrees the case leans back
+STAND_W = 14.0            # each leg's width (x)
+STAND_T = 5.0             # its frame's thickness
+STAND_HEIGHT = 52.0       # how far up the case's back the legs reach
+STAND_REACH = 50.0        # the feet's back end, behind the case's back edge
+STAND_TOE = (4.0, 2.5)    # under the case's edge: how far in, how thick
+STAND_RAIL = (10.0, 6.0)  # the rail joining the feet: depth, height
+STAND_SCREW_D = 4.6
 
 # Paper drilling template.
 TEMPLATE_PAGE = (279.4, 215.9)    # US Letter, landscape

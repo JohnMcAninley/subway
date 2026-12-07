@@ -28,9 +28,9 @@ It checks that each part fits the 256 x 256 bed and that the case clears
 the panel, the driver board and a stand-in for the Pi. Then it writes these
 to `enclosure/build/`, which git ignores:
 
-- `shell`, `cover`, `foot`: `.stl` and `.3mf` files, each lying as it should print
+- `shell`, `cover`, `stand`: `.stl` and `.3mf` files, each lying as it should print
 - renders: `case_front.png`, `case_back.png`, `inside_cover_off.png`,
-  `exploded.png`, `cover_inside.png`, `on_desk.png`, `on_desk_back.png`,
+  `exploded.png`, `cover_inside.png`, `on_desk.png`, `on_desk_back.png`, `on_desk_side.png`,
   `window_corner.png` (a close-up of the window's bevel), `cord_slot.png`
   (the cord's plug going into the Pi through the bottom wall)
 - `drilling_template.pdf`: print it at 100% and check its 100 mm bar
@@ -46,7 +46,7 @@ them, `build.py --no-step` still builds the parts.
 |---|---|---|
 | `shell` | 1, face down | The lip over the glass, the walls, vents top and bottom, a slot in the bottom wall for the cord's plug, straight into the Pi, pin holes in the bottom wall over the board's three buttons (the backlight on/off and brightness up and down). 247.1 x 82.6 x 37.5; 8.9 mm to spare on the bed, so no brim along its length. |
 | `cover` | 1, outside down | Keyholes, eight pads that press the panel forward through foam, and four posts with pins into the driver board's corner stand-offs. |
-| `foot` | 2, on its side | Desk brackets. Each hangs on a keyhole with an M4 x 12 (or #8 x ½") bolt and nut, and the case's bottom edge rests on its ledge. |
+| `stand` | 1, as it stands on the desk | The kickstand: two triangular legs joined by a rail along the desk. Each leg bolts through a keyhole with an M4 x 12 bolt and nut; its toe goes under the case's back edge, which rests on it. The clock stands upside down on it (below). |
 
 The case is 247.1 x 82.6 x 40.0 mm. Its window follows the picture, not
 the glass. At the glass it is 1.29 mm outside the picture's edge on every
@@ -80,7 +80,7 @@ pins go into the driver board's corner stand-offs.
   sideways (+x, towards the ribbon), not backwards, so cutting the back
   away over them wouldn't let a plug in. It would only save the back wall
   over part of the case and spoil the flat back that the keyholes and the
-  feet need. For setup, take the cover off (six screws), or use SSH.
+  kickstand need. For setup, take the cover off (six screws), or use SSH.
 - **The case holds the glass.** The STEP file shows the driver board on two
   strips of EVA foam on the panel's back. Its corner stand-offs (M2.5 x 1.5)
   point backwards and don't reach the panel. So the panel and board are
@@ -99,8 +99,15 @@ pins go into the driver board's corner stand-offs.
     picture and the touch turn 270° instead of 90°.
   - **What you get:** any cable, full current, the Pi's own protection,
     and no socket or stub.
-  - **On the desk:** the feet lift the case 24 mm; the plug's end is about
-    14 mm above the desk.
+- **On the desk, the clock stands upside down on a kickstand.** The cord
+  then leaves from the top, so nothing is under the clock, and it sits on
+  the kickstand's toes, 2.5 mm above the desk, leaning back 12°
+  (`STAND_TILT`). A right-angle USB-C cable whose plug points backwards
+  drops the cord down behind it. The picture and the touch turn 90° on the
+  desk and 270° on the wall, so moving it means changing that setting. The
+  board's buttons come out on top. Upside down, the keyhole slots run
+  towards the desk, so the case can't hang on the bolts; the toes carry it
+  and the bolts only hold it to the legs.
 
 ## To measure when the parts arrive (~16 December)
 

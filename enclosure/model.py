@@ -5,8 +5,8 @@ Parts:
               cord's slot; printed face down
     cover()   the back: keyholes, the pads that press the panel forward,
               posts under the driver board; printed outside down
-    foot()    one desk bracket (print two), in place on the case
-    foot_for_print()   the same, lying on its side for the bed
+    stand()   the kickstand for the desk, where it stands behind the case
+    stand_for_print()  the same, on the bed
     pi4()     a stand-in for the Raspberry Pi 4, to check room and to render
     plug()    a stand-in for the cord's USB-C plug in the Pi
     turned()  a shape in the panel's coordinates, moved to the case's
@@ -14,8 +14,8 @@ Parts:
 
 from math import asin, cos, radians, sin, tan
 
-from build123d import (Box, Compound, Cylinder, Plane, Polygon, Pos, RectangleRounded,
-                       Rot, SlotOverall, extrude)
+from build123d import (Box, Compound, Cylinder, Kind, Plane, Polygon, Pos, RectangleRounded,
+                       Rot, SlotOverall, extrude, offset)
 
 import params as P
 
@@ -184,54 +184,75 @@ def cover():
     return plate
 
 
-# --- The desk foot ----------------------------------------------------------------
-def _foot_profile():
-    """The bracket's side profile as (u, v): u backwards from the case's
-    bottom-back edge, v up from the desk. Also returns the screw's line."""
-    t = radians(P.FOOT_TILT)
+# --- The kickstand --------------------------------------------------------------
+def _stand_frame():
+    """at(n, s): a point n out of the case's back and s up it from its
+    back edge on the desk side, as (u, v): u backwards, v up from the desk."""
+    t = radians(P.STAND_TILT)
     up = (sin(t), cos(t))          # along the case's back, upwards
     back = (cos(t), -sin(t))       # out of the case's back
-    s_screw = keyhole_screw_y() + OY - 1.0   # a little below the slot's end,
-    #                                          so the ledge takes the weight
-    s_top = s_screw + 10.0
-    ledge = 16.0
+    lift = P.STAND_TOE[1]
 
     def at(n, s):
-        return (n * back[0] + s * up[0], P.FOOT_LIFT + n * back[1] + s * up[1])
-
-    a = at(-ledge, 0)
-    b = at(0, 0)
-    c = at(0, s_top)
-    d = at(P.FOOT_T, s_top)
-    g = at(P.FOOT_T, s_screw - 8.0)
-    f = (min(a[0], at(-ledge, -P.FOOT_T)[0]) - 4.0, 0.0)
-    e = (f[0] + P.FOOT_BASE, 0.0)
-    return [f, a, b, c, d, g, e], at, s_screw
+        return (n * back[0] + s * up[0], lift + n * back[1] + s * up[1])
+    return at
 
 
-def foot_for_print():
-    pts, at, s_screw = _foot_profile()
-    part = extrude(Polygon(*pts, align=None), P.FOOT_W)
-    part = Pos(0, 0, -part.bounding_box().min.Z) * part   # z 0..FOOT_W whatever the winding
-    # The screw hole, across the upright (lies flat on the bed: horizontal).
-    p0, p1 = at(-2, s_screw), at(P.FOOT_T + 2, s_screw)
+def stand_screw_s():
+    """How far up the back the bolt sits: just off the keyhole slot's end
+    (the case being upside down, the end nearer the desk), so the toe, not
+    the bolt, carries the case."""
+    return OY - keyhole_screw_y() + 1.0
+
+
+def _stand_leg():
+    """One leg, its profile in (u, v) extruded STAND_W along z."""
+    at = _stand_frame()
+    toe_in = P.STAND_TOE[0]
+    b = at(-toe_in, 0)                       # the toe's tip, under the case
+    a = (b[0] - 1.0, 0.0)
+    c = at(0, 0)                             # the case's back edge
+    d = at(0, P.STAND_HEIGHT)
+    e = at(P.STAND_T, P.STAND_HEIGHT)
+    f = (P.STAND_REACH, 0.0)
+    outer = Polygon(a, b, c, d, e, f, align=None)
+    frame = (c, d, e, f, (c[0], 0.0))
+    hole = offset(offset(Polygon(*frame, align=None), -(P.STAND_T + 2.0)), 2.0, kind=Kind.ARC)
+    leg = extrude(outer, P.STAND_W) - extrude(Pos(0, 0, -1) * hole, P.STAND_W + 2)
+    leg = Pos(0, 0, -leg.bounding_box().min.Z) * leg   # z 0..STAND_W whatever the winding
+    # The bolt's hole, square to the case's back.
+    s = stand_screw_s()
+    p0, p1 = at(-2, s), at(P.STAND_T + 2, s)
     mid = ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2)
-    angle = -P.FOOT_TILT
-    hole = Pos(mid[0], mid[1], P.FOOT_W / 2) * Rot(0, 0, angle) * Rot(0, 90, 0) * \
-        Cylinder(P.FOOT_SCREW_D / 2, P.FOOT_T + 4)
-    return part - hole
+    bolt = Pos(mid[0], mid[1], P.STAND_W / 2) * Rot(0, 0, -P.STAND_TILT) * Rot(0, 90, 0) *         Cylinder(P.STAND_SCREW_D / 2, P.STAND_T + 4)
+    return leg - bolt
+
+
+def stand():
+    """The kickstand in the desk frame of on_desk(): the desk is y = 0,
+    the case's back is towards -z. This is also how it prints."""
+    leg = _stand_leg()
+    part = None
+    for x in P.KEYHOLES_X:
+        one = Pos(x - P.STAND_W / 2, 0, 0) * Rot(0, 90, 0) * leg
+        part = one if part is None else part + one
+    rd, rh = P.STAND_RAIL
+    x0, x1 = min(P.KEYHOLES_X) - P.STAND_W / 2, max(P.KEYHOLES_X) + P.STAND_W / 2
+    part += _box(x0, x1, 0, rh, -P.STAND_REACH + 1.0, -P.STAND_REACH + rd)
+    return part
+
+
+def stand_for_print():
+    """The kickstand standing on the bed as on the desk."""
+    return Rot(90, 0, 0) * stand()
 
 
 def on_desk(shape):
     """Move a part of the case (in case coordinates) to where it stands on
-    the feet: the desk is y = 0, the case leans back by FOOT_TILT."""
-    return Pos(0, P.FOOT_LIFT, 0) * Rot(-P.FOOT_TILT, 0, 0) * Pos(0, OY, -Z_COVER) * shape
-
-
-def foot(x):
-    """A bracket in the same desk frame as on_desk(), centred on x. Its
-    profile's u (backwards) becomes -z, v stays up, its width runs along x."""
-    return Pos(x - P.FOOT_W / 2, 0, 0) * Rot(0, 90, 0) * foot_for_print()
+    the kickstand: upside down, so the cord leaves from the top, its back
+    edge on the stand's toes, leaning back by STAND_TILT."""
+    return (Pos(0, P.STAND_TOE[1], 0) * Rot(-P.STAND_TILT, 0, 0) * Pos(0, OY, -Z_COVER)
+            * Rot(0, 0, 180) * shape)
 
 
 # --- A stand-in for the Pi 4 -------------------------------------------------------

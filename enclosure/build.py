@@ -70,13 +70,13 @@ def export(parts):
 
 def print_poses():
     """Each part as it lies on the bed: the shell face down, the cover
-    outside down, the foot on its side."""
+    outside down, the kickstand standing as on the desk."""
     from build123d import Pos, Rot
     shell = Rot(180, 0, 0) * M.shell()           # face on the plate
     shell = Pos(0, 0, -shell.bounding_box().min.Z) * shell
     cover = Pos(0, 0, -M.Z_COVER) * M.cover()     # outside on the plate
-    foot = M.foot_for_print()
-    return {"shell": shell, "cover": cover, "foot": foot}
+    stand = M.stand_for_print()
+    return {"shell": shell, "cover": cover, "stand": stand}
 
 
 # --- Renders ----------------------------------------------------------------------------
@@ -174,9 +174,11 @@ def scenes(shell, cover, pi, panel, plug):
     }
     desk = [(M.on_desk(shell), dark, 1.0), (M.on_desk(cover), dark, 1.0)]
     desk += [(M.on_desk(p), c, o) for p, c, o in panel_items]
-    desk += [(M.foot(x), grey, 1.0) for x in P.KEYHOLES_X]
+    desk += [(M.on_desk(pi), red, 1.0), (M.on_desk(plug), plug_item[1], 1.0)]
+    desk += [(M.stand(), grey, 1.0)]
     out["on_desk.png"] = (desk, ((-300, 160, 420), (0, 40, 0), 1.2))
     out["on_desk_back.png"] = (desk, ((300, 160, -420), (0, 40, 0), 1.2))
+    out["on_desk_side.png"] = (desk, ((-600, 45, -20), (0, 45, -20), 1.3))
     return out
 
 
@@ -265,6 +267,9 @@ def main():
     else:
         ok &= check_fit({"shell": shell, "cover": cover},
                         {"Pi 4 (stand-in)": pi, "cord's plug (stand-in)": plug})
+
+    ok &= check_fit({"stand": M.stand()},
+                    {"shell on the desk": M.on_desk(shell), "cover on the desk": M.on_desk(cover)})
 
     if not args.no_render:
         render(scenes(shell, cover, pi, panel, plug))
