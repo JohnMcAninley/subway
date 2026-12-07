@@ -203,7 +203,8 @@ with the ribbon at the right; check them against the part once it is here:
   the glass's left end. Four M2.5 holes 101.00 x 57.00 apart, 4.00 in from
   its left edge, carry stand-offs 1.5 long (H1.5) that point backwards,
   away from the panel (STEP). Its own USB-C is at its left edge, facing
-  left. Three buttons sit on its top edge (function not known).
+  left. Three buttons sit on its top edge: the backlight on/off and
+  brightness up and down.
 - **The Pi** goes on four M2.5 stand-offs 8 mm high (H8) on that board, at
   the Pi's own 58.00 x 49.00, the first column 15.50 from the board's left
   edge. The Pi 4 is 85 x 56, so it lies within the glass's 68 of height:
@@ -327,7 +328,7 @@ measure):
   - the Pi's tallest part;
   - the USB-C socket's cut-out and screw pitch;
   - the foam's thickness;
-  - what the three buttons do.
+  - which button is which.
 
 ## Sources
 

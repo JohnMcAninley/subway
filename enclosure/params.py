@@ -45,7 +45,8 @@ BOARD_CORNER_STANDOFFS = [(-47.80, -28.50), (-47.80, 28.50),
 BOARD_CORNER_STANDOFF_Z = -3.55
 # Its own USB-C, at the -x edge, opening towards -x, z -5.21 .. -1.15.
 BOARD_USBC = (-51.80, -14.5, -3.2)
-# Three side buttons on its +y edge, pressed towards -y (function unknown).
+# Three side buttons on its +y edge, pressed towards -y: the backlight on/off
+# and brightness up and down (John; which is which, not yet known).
 BOARD_BUTTONS_X = [29.20, 37.20, 45.20]
 BOARD_BUTTONS_Z = -2.75
 

@@ -133,7 +133,8 @@ Check each against `params.py`, change the number there, and rebuild.
    - the panel thickness it wants (`SOCKET_PANEL_T`).
 7. **The foam:** its thickness (`FOAM_T`), and how hard the pads press.
    Aim for the panel to sit firmly against the lip without bowing.
-8. **The three buttons** on the board's top edge: what do they do? If none
-   is needed, set `BUTTON_HOLES = False`.
+8. **The three buttons** on the board's top edge are the backlight on/off
+   and brightness up and down. Which is which, and does a pin through the
+   wall press them cleanly?
 
 Print the shell first and test-fit the bare panel before printing the rest.
