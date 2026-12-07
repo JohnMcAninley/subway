@@ -3,6 +3,15 @@
 
 export const BOROUGH_NAMES = { M: "Manhattan", Bk: "Brooklyn", Q: "Queens", Bx: "The Bronx", SI: "Staten Island" }
 
+// Terminals the screens shorten: the name as the headline, and the rest of it,
+// which goes under it then. As the detail, only the short name is shown.
+export const SHORT_TERMINALS = {
+    "Coney Island-Stillwell Av": ["Coney Island", "Stillwell Av"],
+    "Bay Ridge-95 St": ["Bay Ridge", "95 St"],
+    "Brooklyn Bridge-City Hall": ["Brooklyn Bridge", "City Hall"],
+    "Whitehall St-South Ferry": ["Whitehall St", "South Ferry"],
+}
+
 // [headline, detail] for a train.
 //
 // label: the platform's direction label, e.g. "Uptown & The Bronx", or ""
@@ -11,9 +20,10 @@ export const BOROUGH_NAMES = { M: "Manhattan", Bk: "Brooklyn", Q: "Queens", Bx: 
 //     terminal's; empty if they aren't known
 // destination: the terminal's name
 export function headline(label, here, ahead, destination) {
+    const [short, rest] = Object.hasOwn(SHORT_TERMINALS, destination) ? SHORT_TERMINALS[destination] : [destination, ""]
     if (!here || !ahead.length) {
         // Not enough to go on: the platform's label if it has one
-        return label ? [label, destination] : [destination, ""]
+        return label ? [label, short] : [short, rest]
     }
 
     const crossing = [...new Set(ahead.filter(b => b !== here))]  // other boroughs it will enter, in order
@@ -21,12 +31,14 @@ export function headline(label, here, ahead, destination) {
     const base = label.split(" ")[0]
     if (base === "Uptown" || base === "Downtown") {
         // Within Manhattan: the direction, and the borough it goes on to, if any
-        return [crossing.length ? base + " & " + BOROUGH_NAMES[crossing[0]] : base, destination]
+        return [crossing.length ? base + " & " + BOROUGH_NAMES[crossing[0]] : base, short]
     }
     if (crossing.includes("M")) {
-        // Heading into Manhattan, and perhaps out the other side
-        return [ends === "M" ? "Manhattan" : "Manhattan & " + BOROUGH_NAMES[ends], destination]
+        // Heading into Manhattan, and perhaps out the other side. From Brooklyn the
+        // screens say only "Manhattan", wherever the train goes after.
+        if (ends === "M" || here === "Bk") return ["Manhattan", short]
+        return ["Manhattan & " + BOROUGH_NAMES[ends], short]
     }
     // Past Manhattan, or never going there: the terminal is what tells trains apart
-    return [destination, BOROUGH_NAMES[ends]]
+    return [short, rest || BOROUGH_NAMES[ends]]
 }

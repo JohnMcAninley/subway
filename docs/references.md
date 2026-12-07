@@ -112,17 +112,51 @@ seconds of each other.
 - When two screens are paired, the right one shows the next train's stops as
   a strip map. Out of scope here.
 
-### Where our headlines differ from the real ones
+### Headlines seen on real screens
 
-- At 75 Av a Manhattan-bound F reads "Manhattan" over "Coney Island via Court
-  Square"; we say "Manhattan & Brooklyn" over "Coney Island-Stillwell Av".
-- At Franklin Av a 2 to Wakefield reads "Manhattan"; we say "Manhattan & The
-  Bronx". Yet at Broadway in Astoria an N reads "Manhattan & Brooklyn", as we
-  have it.
-- The real screens shorten terminals ("Bay Ridge – 95 St", "Whitehall St",
-  "Coney Island") and add notes we can't derive: an airplane and "JFK" for
-  trains serving the airport, and "via Court Square" for the F's weekday
-  route since the F and M swapped in December 2025.
+John's photos (October 2026), with what each screen showed:
+
+- **125 St (4/5/6)**, a wall screen covering both directions, under the
+  headings "The Bronx" and "Downtown": a 5 "Eastchester-Dyre Av" over "The
+  Bronx", a 4 "Woodlawn" and a 6 "Parkchester" the same; a 5 "Downtown &
+  Brooklyn" over "Flatbush Av-Brooklyn College", a 4 the same over "Crown
+  Hts-Utica Av", and a 6 with the express diamond "Downtown" over "Brooklyn
+  Bridge". The heading is "Downtown" though the platform's label is
+  "Downtown & Brooklyn"; ours uses the label. One sighting, so left as it is.
+- **DeKalb Av**, southbound, on a portrait screen and on a two-line clock
+  (with the track number and an arrow before each bullet): a Q "Coney Island"
+  over "Stillwell Av", an R "Bay Ridge" over "95 St", a B "Brighton Beach"
+  over "Brooklyn".
+- **36 St (Brooklyn)**, Manhattan-bound: a D "Manhattan" over "Norwood-205
+  St", an R over "Forest Hills-71 Av" and an N over "Astoria-Ditmars Blvd",
+  all "Manhattan" alone.
+- Earlier: at Franklin Av a 2 to Wakefield read "Manhattan"; at Broadway in
+  Astoria an N read "Manhattan & Brooklyn"; at 75 Av a Manhattan-bound F read
+  "Manhattan" over "Coney Island via Court Square".
+
+So `core/headline.py` says only "Manhattan" for a train from Brooklyn into
+Manhattan, wherever it goes after (five trains seen, none otherwise), and
+keeps "Manhattan & ..." from Queens (the N in Astoria). It also has a short
+table of terminals the screens shorten: "Coney Island" over "Stillwell Av",
+"Bay Ridge" over "95 St", and the short name alone where the terminal is the
+line of detail ("Brooklyn Bridge", "Coney Island"). "Whitehall St" was seen
+without noting where; "Bay Ridge" as a line of detail and "Whitehall St" as a
+headline are guesses.
+
+Where we still differ:
+
+- At 75 Av the F reads "Manhattan", where we say "Manhattan & Brooklyn".
+- Notes we can't derive: an airplane and "JFK" for trains serving the
+  airport, and "via Court Square" for the F's weekday route since the F and
+  M swapped in December 2025.
+
+## How far ahead the screens list trains
+
+From John's photos (October 2026): portrait screens at DeKalb Av and 36 St
+listed trains up to 16 minutes away. At 36 St five trains filled a screen
+with room for a sixth, which suggests a cutoff not far above 16 minutes, but
+the next train may simply have been far off. Not enough to change
+`max_minutes` (30) yet.
 
 ## When a train has left
 
@@ -201,10 +235,13 @@ signs' details are from memory, not from a source checked for this.
   at Times Sq and to red at Nevins St. We use amber.
 - Line 2 rotates as on the classic clocks (photos show it numbered `3.`).
 - Long terminals are abbreviated ("Flatbush Av-Bklyn Col"). That is the only
-  one we have seen. For the rest we use the MTA's usual short forms ("Bklyn",
+  one we have seen. "Crown Hts-Utica Av" and "Eastchester-Dyre Av" are shown
+  whole (John's photos at 125 St, October 2026), as they fit in ours. For the rest we use the MTA's usual short forms ("Bklyn",
   "Ctr", "Hts") only as far as needed, then drop a final "Av" or "St", then
   the part after the last hyphen ("Whitehall St"). The table of real ones is
   `terminals` in `LedFont.js`.
+- At 125 St there is an arrow before the line number, pointing to the
+  train's side, as on the LCD clocks. Not shown, for the same reason.
 - Our bullets are 15 dots across with the route 9 dots tall; the real ones'
   size and the shape of the express diamond are guesses.
 - No messages. An idle sign shows the date and time.

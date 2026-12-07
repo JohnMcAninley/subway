@@ -498,7 +498,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 3,
         "arriving": false
       }
@@ -585,7 +585,7 @@
         "destination": "Coney Island-Stillwell Av",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Coney Island-Stillwell Av",
+        "detail": "Coney Island",
         "minutes": 3,
         "arriving": false
       }
@@ -672,7 +672,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 3,
         "arriving": false
       }
@@ -759,7 +759,7 @@
         "destination": "Coney Island-Stillwell Av",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Coney Island-Stillwell Av",
+        "detail": "Coney Island",
         "minutes": 3,
         "arriving": false
       }
@@ -846,7 +846,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 2,
         "arriving": false
       },
@@ -857,7 +857,7 @@
         "destination": "Coney Island-Stillwell Av",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Coney Island-Stillwell Av",
+        "detail": "Coney Island",
         "minutes": 3,
         "arriving": false
       },
@@ -966,7 +966,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 2,
         "arriving": false
       },
@@ -977,7 +977,7 @@
         "destination": "Coney Island-Stillwell Av",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Coney Island-Stillwell Av",
+        "detail": "Coney Island",
         "minutes": 3,
         "arriving": false
       },
@@ -1086,7 +1086,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 2,
         "arriving": false
       }
@@ -1149,7 +1149,7 @@
             "destination": "Bay Ridge-95 St",
             "direction": "Manhattan",
             "headline": "Manhattan & Brooklyn",
-            "detail": "Bay Ridge-95 St",
+            "detail": "Bay Ridge",
             "minutes": 2,
             "arriving": false
           }
@@ -1244,7 +1244,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 2,
         "arriving": false
       }
@@ -1318,7 +1318,7 @@
             "destination": "Bay Ridge-95 St",
             "direction": "Manhattan",
             "headline": "Manhattan & Brooklyn",
-            "detail": "Bay Ridge-95 St",
+            "detail": "Bay Ridge",
             "minutes": 2,
             "arriving": false
           }

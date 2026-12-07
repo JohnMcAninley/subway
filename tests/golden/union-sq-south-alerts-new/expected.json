@@ -10,7 +10,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 0,
         "arriving": true
       },
@@ -21,7 +21,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 3,
         "arriving": false
       }
@@ -131,7 +131,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 0,
         "arriving": true
       },
@@ -252,7 +252,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 0,
         "arriving": true
       },
@@ -263,7 +263,7 @@
         "destination": "Coney Island-Stillwell Av",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
-        "detail": "Coney Island-Stillwell Av",
+        "detail": "Coney Island",
         "minutes": 6,
         "arriving": false
       }
@@ -373,7 +373,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 0,
         "arriving": true
       }
@@ -483,7 +483,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 0,
         "arriving": true
       }
@@ -593,7 +593,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 0,
         "arriving": true
       }
@@ -703,7 +703,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 0,
         "arriving": true
       }
@@ -813,7 +813,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 0,
         "arriving": true
       }
@@ -923,7 +923,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 0,
         "arriving": true
       }
@@ -1033,7 +1033,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 0,
         "arriving": true
       },
@@ -1044,7 +1044,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 2,
         "arriving": false
       }
@@ -1154,7 +1154,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 0,
         "arriving": true
       },
@@ -1275,7 +1275,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
-        "detail": "Bay Ridge-95 St",
+        "detail": "Bay Ridge",
         "minutes": 0,
         "arriving": true
       },
@@ -1286,7 +1286,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 1,
         "arriving": false
       }

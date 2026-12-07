@@ -79,7 +79,7 @@ One entry per `board` step:
   "style": "classic",
   "rows": [
     {"number": 1, "route": "6", "bullet": "6", "destination": "Brooklyn Bridge-City Hall",
-     "direction": "Downtown & Brooklyn", "headline": "Downtown", "detail": "Brooklyn Bridge-City Hall",
+     "direction": "Downtown & Brooklyn", "headline": "Downtown", "detail": "Brooklyn Bridge",
      "minutes": 0, "arriving": true}
   ],
   "stale": false,
@@ -150,20 +150,31 @@ What the cases test, for anyone implementing the core:
   `here` be the borough of the matched stop's parent. Take the trip's stop
   time updates after the matched one, up to and including the destination
   stop (the last with a name); `ahead` is their parents' boroughs in order,
-  leaving out stops with no borough. If `here` is unknown, the destination
-  stop has no borough, or there are no such stops: `headline` is `direction`
-  and `detail` is `destination`; or, with no `direction`, `headline` is
-  `destination` and `detail` is `""`. Otherwise, with `crossing` the distinct
-  boroughs in `ahead` other than `here`, in order of first appearance, and
-  borough names Manhattan, Brooklyn, Queens, The Bronx and Staten Island:
+  leaving out stops with no borough. Some terminals have a short name and a
+  rest, which the screens use in place of the whole name:
+
+  | destination | short | rest |
+  |---|---|---|
+  | Coney Island-Stillwell Av | Coney Island | Stillwell Av |
+  | Bay Ridge-95 St | Bay Ridge | 95 St |
+  | Brooklyn Bridge-City Hall | Brooklyn Bridge | City Hall |
+  | Whitehall St-South Ferry | Whitehall St | South Ferry |
+
+  For any other terminal, `short` is `destination` and `rest` is `""`. If
+  `here` is unknown, the destination stop has no borough, or there are no
+  such stops: `headline` is `direction` and `detail` is `short`; or, with no
+  `direction`, `headline` is `short` and `detail` is `rest`. Otherwise, with
+  `crossing` the distinct boroughs in `ahead` other than `here`, in order of
+  first appearance, and borough names Manhattan, Brooklyn, Queens, The Bronx
+  and Staten Island:
   - if the first word of `direction` is `Uptown` or `Downtown`: `headline`
     is that word, plus ` & ` and the name of the first borough in `crossing`
-    if there is one; `detail` is `destination`;
+    if there is one; `detail` is `short`;
   - else if `crossing` includes Manhattan: `headline` is `Manhattan`, plus
     ` & ` and the name of the last borough in `ahead` unless that is
-    Manhattan; `detail` is `destination`;
-  - else `headline` is `destination` and `detail` is the name of the last
-    borough in `ahead`.
+    Manhattan or `here` is Brooklyn; `detail` is `short`;
+  - else `headline` is `short` and `detail` is `rest`, or if that is `""`,
+    the name of the last borough in `ahead`.
 
 **The lines**
 

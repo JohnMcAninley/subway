@@ -10,7 +10,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 9,
         "arriving": false
       },
@@ -21,7 +21,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 18,
         "arriving": false
       }
@@ -59,7 +59,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 9,
         "arriving": false
       },
@@ -70,7 +70,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 18,
         "arriving": false
       }
@@ -108,7 +108,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 9,
         "arriving": false
       },
@@ -119,7 +119,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 18,
         "arriving": false
       }
@@ -157,7 +157,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 9,
         "arriving": false
       },
@@ -168,7 +168,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 18,
         "arriving": false
       }
@@ -206,7 +206,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 9,
         "arriving": false
       },
@@ -217,7 +217,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 18,
         "arriving": false
       }
@@ -255,7 +255,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 8,
         "arriving": false
       },
@@ -266,7 +266,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 17,
         "arriving": false
       }
@@ -304,7 +304,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 5,
         "arriving": false
       },
@@ -315,7 +315,7 @@
         "destination": "Brooklyn Bridge-City Hall",
         "direction": "Downtown",
         "headline": "Downtown",
-        "detail": "Brooklyn Bridge-City Hall",
+        "detail": "Brooklyn Bridge",
         "minutes": 14,
         "arriving": false
       }

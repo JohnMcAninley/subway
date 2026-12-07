@@ -7,3 +7,6 @@ settings.json
 
 # The page with the JavaScript core, as plain files (scripts/build_site.py)
 build/
+
+# Reference photos of real clocks: never committed
+photos/

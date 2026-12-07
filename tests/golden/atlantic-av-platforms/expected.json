@@ -9,7 +9,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -62,7 +62,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -73,7 +73,7 @@
         "bullet": "5",
         "destination": "Eastchester-Dyre Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
         "minutes": 4,
         "arriving": false
@@ -115,7 +115,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -126,7 +126,7 @@
         "bullet": "4",
         "destination": "Woodlawn",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Woodlawn",
         "minutes": 5,
         "arriving": false
@@ -168,7 +168,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -179,7 +179,7 @@
         "bullet": "4",
         "destination": "Woodlawn",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Woodlawn",
         "minutes": 9,
         "arriving": false
@@ -221,7 +221,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -274,7 +274,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -327,7 +327,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -380,7 +380,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -402,7 +402,7 @@
         "bullet": "5",
         "destination": "Eastchester-Dyre Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
         "minutes": 3,
         "arriving": false
@@ -413,7 +413,7 @@
         "bullet": "4",
         "destination": "Woodlawn",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Woodlawn",
         "minutes": 4,
         "arriving": false
@@ -455,7 +455,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -477,7 +477,7 @@
         "bullet": "5",
         "destination": "Eastchester-Dyre Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
         "minutes": 3,
         "arriving": false
@@ -488,7 +488,7 @@
         "bullet": "4",
         "destination": "Woodlawn",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Woodlawn",
         "minutes": 8,
         "arriving": false
@@ -530,7 +530,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -552,7 +552,7 @@
         "bullet": "5",
         "destination": "Eastchester-Dyre Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
         "minutes": 3,
         "arriving": false
@@ -563,7 +563,7 @@
         "bullet": "4",
         "destination": "Woodlawn",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Woodlawn",
         "minutes": 4,
         "arriving": false
@@ -605,7 +605,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -627,7 +627,7 @@
         "bullet": "5",
         "destination": "Eastchester-Dyre Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
         "minutes": 3,
         "arriving": false
@@ -638,7 +638,7 @@
         "bullet": "4",
         "destination": "Woodlawn",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Woodlawn",
         "minutes": 8,
         "arriving": false
@@ -680,7 +680,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -702,7 +702,7 @@
         "bullet": "5",
         "destination": "Eastchester-Dyre Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
         "minutes": 3,
         "arriving": false
@@ -713,7 +713,7 @@
         "bullet": "4",
         "destination": "Woodlawn",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Woodlawn",
         "minutes": 3,
         "arriving": false
@@ -724,7 +724,7 @@
         "bullet": "4",
         "destination": "Woodlawn",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Woodlawn",
         "minutes": 8,
         "arriving": false
@@ -746,7 +746,7 @@
         "bullet": "5",
         "destination": "Eastchester-Dyre Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
         "minutes": 9,
         "arriving": false
@@ -788,7 +788,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -810,7 +810,7 @@
         "bullet": "5",
         "destination": "Eastchester-Dyre Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
         "minutes": 3,
         "arriving": false
@@ -821,7 +821,7 @@
         "bullet": "4",
         "destination": "Woodlawn",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Woodlawn",
         "minutes": 3,
         "arriving": false
@@ -832,7 +832,7 @@
         "bullet": "4",
         "destination": "Woodlawn",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Woodlawn",
         "minutes": 8,
         "arriving": false
@@ -854,7 +854,7 @@
         "bullet": "5",
         "destination": "Eastchester-Dyre Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
         "minutes": 9,
         "arriving": false
@@ -896,7 +896,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -907,7 +907,7 @@
         "bullet": "5",
         "destination": "Eastchester-Dyre Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
         "minutes": 3,
         "arriving": false
@@ -949,7 +949,7 @@
             "bullet": "5",
             "destination": "Nereid Av",
             "direction": "Manhattan",
-            "headline": "Manhattan & The Bronx",
+            "headline": "Manhattan",
             "detail": "Nereid Av",
             "minutes": 0,
             "arriving": true
@@ -960,7 +960,7 @@
             "bullet": "5",
             "destination": "Eastchester-Dyre Av",
             "direction": "Manhattan",
-            "headline": "Manhattan & The Bronx",
+            "headline": "Manhattan",
             "detail": "Eastchester-Dyre Av",
             "minutes": 3,
             "arriving": false
@@ -1026,7 +1026,7 @@
         "bullet": "5",
         "destination": "Nereid Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Nereid Av",
         "minutes": 0,
         "arriving": true
@@ -1037,7 +1037,7 @@
         "bullet": "5",
         "destination": "Eastchester-Dyre Av",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
         "minutes": 3,
         "arriving": false
@@ -1048,7 +1048,7 @@
         "bullet": "4",
         "destination": "Woodlawn",
         "direction": "Manhattan",
-        "headline": "Manhattan & The Bronx",
+        "headline": "Manhattan",
         "detail": "Woodlawn",
         "minutes": 3,
         "arriving": false
@@ -1090,7 +1090,7 @@
             "bullet": "5",
             "destination": "Nereid Av",
             "direction": "Manhattan",
-            "headline": "Manhattan & The Bronx",
+            "headline": "Manhattan",
             "detail": "Nereid Av",
             "minutes": 0,
             "arriving": true
@@ -1101,7 +1101,7 @@
             "bullet": "5",
             "destination": "Eastchester-Dyre Av",
             "direction": "Manhattan",
-            "headline": "Manhattan & The Bronx",
+            "headline": "Manhattan",
             "detail": "Eastchester-Dyre Av",
             "minutes": 3,
             "arriving": false
@@ -1112,7 +1112,7 @@
             "bullet": "4",
             "destination": "Woodlawn",
             "direction": "Manhattan",
-            "headline": "Manhattan & The Bronx",
+            "headline": "Manhattan",
             "detail": "Woodlawn",
             "minutes": 3,
             "arriving": false

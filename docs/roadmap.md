@@ -123,8 +123,8 @@ Sizes are rough: S is an hour or two, M a day, L several days.
 | ID | Package | Size | Notes |
 |---|---|---|---|
 | A1 | **Arriving trains: check against a real clock** | S | The clock drops a train when the feeds stop listing it at the stop; see "When a train has left" in `docs/references.md` for what was measured. Open: compare with a real clock at a station (H2), and change the rule or the default `departed_seconds` if they disagree. |
-| A2 | **Headline override table** | M | A hand-made table for what the borough rule gets wrong or can't know: the F at 75 Av and the 2 at Franklin Av ("Manhattan", not "Manhattan & ..."), short terminal names ("Coney Island", "Whitehall St"), the JFK plane, "via Court Square", and the H train ending at Broad Channel. Needs photos (P1) for the uncertain cases. |
-| A4 | **Calibrate `max_minutes`** | S | Compare against real clocks: how far ahead do they list trains? Needs observation (P1). |
+| A2 | **Headline override table** | M | What the borough rule still gets wrong or can't know: the F at 75 Av ("Manhattan", not "Manhattan & Brooklyn"), the JFK plane, "via Court Square", and the H train ending at Broad Channel. Trains from Brooklyn now say "Manhattan" alone, and the short terminal names are in (`docs/references.md`). Also seen once: a grouped screen at 125 St headed "Downtown" where the label, and ours, is "Downtown & Brooklyn"; another sighting would settle it. |
+| A4 | **Calibrate `max_minutes`** | S | Compare against real clocks: how far ahead do they list trains? Photos so far show trains up to 16 minutes away, and one screen with room for more than it listed (`docs/references.md`). Needs a screen with spare rows and the time the next train turned up (P1). |
 
 ### B. Starting up and failing well
 
@@ -136,7 +136,7 @@ Sizes are rough: S is an hour or two, M a day, L several days.
 
 | ID | Package | Size | Notes |
 |---|---|---|---|
-| C1 | **led: check the font and bullets against photos** | S | `LedFont.js` was drawn from measurements, without a close-up. Once photos come in (P1): the letter shapes, the size of the bullets (the 6 and the Q are hard to read on a small screen), the express diamond, and what the signs show for long terminals other than "Flatbush Av-Bklyn Col" (e.g. Van Cortlandt Park-242 St, which we show as "Van Cortlandt Park"). |
+| C1 | **led: check the font and bullets against photos** | S | `LedFont.js` was drawn from measurements, without a close-up; the photos so far (125 St) are too far away to count dots. Once a close-up comes in (P1): the letter shapes, the size of the bullets (the 6 and the Q are hard to read on a small screen), the express diamond, and what the signs show for long terminals other than "Flatbush Av-Bklyn Col" (e.g. Van Cortlandt Park-242 St, which we show as "Van Cortlandt Park"). |
 | C4 | **classic: weather in the strip** | S | The real strip shows the temperature beside the time. Needs a weather source with no key and a location setting; decide whether it is worth it. |
 | C5 | **Polish at the chosen screen's size** | S | Add the screen's own size to the `--dev` presets if it isn't one (the 8.8" bar is 1920x480, which is; the Touch Display 2 is 720x1280, which isn't), check every style and the menu there with captures, and fix what looks wrong at that size. |
 
@@ -216,5 +216,5 @@ it and a product, as read on 2026-10-11; none of it is legal advice.
 | H3 | **What a home view should be**, beyond naming the station. | D2 |
 | H4 | **The header's direction at Union Sq downtown.** It is left empty, because the L's platform is labelled "Brooklyn" and the others "Downtown & Brooklyn". Should it pick one instead (the commonest, or the first stop's)? | |
 | H5 | **Qt or web on the device.** The web is assumed from 2026-12-06, to be confirmed by the kiosk test. Decided by running the web page in a kiosk browser on the Pi and comparing it with the Qt app; `docs/architecture.md` says what to look at and what follows from each answer. Meanwhile the QML is frozen. | |
-| P1 | **Photos**, collected over the next couple of weeks of riding: the newer clocks (especially an F at 75 Av and a 2 at Franklin Av), LED signs close up (a line near enough to count the dots, a bullet, an express diamond if one turns up, and long terminals such as Van Cortlandt Park-242 St and Brooklyn Bridge-City Hall), anything showing an alert, and how far ahead the last train listed is. | A2, A4, C1 |
+| P1 | **Photos**, collected over the next couple of weeks of riding: LED signs close up (a line near enough to count the dots, a bullet, an express diamond if one turns up, and long terminals such as Van Cortlandt Park-242 St and Brooklyn Bridge-City Hall); a newer screen with spare rows, with the time the next train turned up; a grouped screen's headings; and the newer clocks for a train to JFK or the H. Keep them in `photos/`, which git ignores. | A2, A4, C1 |
 | S1 | **Whether to sell it**, and if so, writing to IMG Licensing or the Transit Museum. | S |

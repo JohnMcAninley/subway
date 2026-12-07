@@ -4,10 +4,20 @@ They head each train with its direction as announced ("Downtown & Brooklyn")
 over its terminal, rather than the terminal alone, which may mean nothing to
 riders at the other end of the line. The MTA's own table of these isn't
 public, so this works them out from the platform's direction label and the
-boroughs the train has left to visit.
+boroughs the train has left to visit, with the short names below for the
+terminals seen shortened on real screens (docs/references.md).
 """
 
 BOROUGH_NAMES = {"M": "Manhattan", "Bk": "Brooklyn", "Q": "Queens", "Bx": "The Bronx", "SI": "Staten Island"}
+
+# Terminals the screens shorten: the name as the headline, and the rest of it,
+# which goes under it then. As the detail, only the short name is shown.
+SHORT_TERMINALS = {
+    "Coney Island-Stillwell Av": ("Coney Island", "Stillwell Av"),
+    "Bay Ridge-95 St": ("Bay Ridge", "95 St"),
+    "Brooklyn Bridge-City Hall": ("Brooklyn Bridge", "City Hall"),
+    "Whitehall St-South Ferry": ("Whitehall St", "South Ferry"),
+}
 
 
 def headline(label, here, ahead, destination):
@@ -19,18 +29,22 @@ def headline(label, here, ahead, destination):
         terminal's; empty if they aren't known
     destination: the terminal's name
     """
+    short, rest = SHORT_TERMINALS.get(destination, (destination, ""))
     if not here or not ahead:
         # Not enough to go on: the platform's label if it has one
-        return (label, destination) if label else (destination, "")
+        return (label, short) if label else (short, rest)
 
     crossing = list(dict.fromkeys(b for b in ahead if b != here))  # other boroughs it will enter, in order
     ends = ahead[-1]
     base = label.split(" ")[0]
     if base in ("Uptown", "Downtown"):
         # Within Manhattan: the direction, and the borough it goes on to, if any
-        return (f"{base} & {BOROUGH_NAMES[crossing[0]]}" if crossing else base, destination)
+        return (f"{base} & {BOROUGH_NAMES[crossing[0]]}" if crossing else base, short)
     if "M" in crossing:
-        # Heading into Manhattan, and perhaps out the other side
-        return ("Manhattan" if ends == "M" else f"Manhattan & {BOROUGH_NAMES[ends]}", destination)
+        # Heading into Manhattan, and perhaps out the other side. From Brooklyn the
+        # screens say only "Manhattan", wherever the train goes after.
+        if ends == "M" or here == "Bk":
+            return ("Manhattan", short)
+        return (f"Manhattan & {BOROUGH_NAMES[ends]}", short)
     # Past Manhattan, or never going there: the terminal is what tells trains apart
-    return (destination, BOROUGH_NAMES[ends])
+    return (short, rest or BOROUGH_NAMES[ends])
