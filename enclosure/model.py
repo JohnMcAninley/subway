@@ -2,18 +2,20 @@
 
 Parts:
     shell()   the front: the lip over the glass, the walls, vents, the
-              socket's cut-out; printed face down
+              cord's slot; printed face down
     cover()   the back: keyholes, the pads that press the panel forward,
               posts under the driver board; printed outside down
     foot()    one desk bracket (print two), in place on the case
     foot_for_print()   the same, lying on its side for the bed
     pi4()     a stand-in for the Raspberry Pi 4, to check room and to render
+    plug()    a stand-in for the cord's USB-C plug in the Pi
+    turned()  a shape in the panel's coordinates, moved to the case's
 """
 
 from math import asin, cos, radians, sin, tan
 
-from build123d import (Box, Circle, Compound, Cylinder, Polygon, Pos, Rectangle,
-                       RectangleRounded, Rot, extrude)
+from build123d import (Box, Compound, Cylinder, Plane, Polygon, Pos, RectangleRounded,
+                       Rot, SlotOverall, extrude)
 
 import params as P
 
@@ -33,6 +35,17 @@ LENGTH, HEIGHT, DEPTH = 2 * OX, 2 * OY, Z_FRONT - Z_COVER
 _inside = asin(sin(radians(P.VIEW_ANGLE)) / P.GLASS_N)
 WINDOW_MARGIN = P.PIXEL_DEPTH * tan(_inside) + P.WINDOW_PLAY
 WINDOW_BEVEL = P.LIP_T * tan(radians(P.VIEW_ANGLE))   # its widening to the face
+
+
+def turned(shape):
+    """A shape given in the panel's coordinates, in the case's: turned over
+    with the panel if PANEL_TURNED."""
+    return Rot(0, 0, 180) * shape if P.PANEL_TURNED else shape
+
+
+def pp(x, y):
+    """A point in the panel's coordinates, in the case's."""
+    return (-x, -y) if P.PANEL_TURNED else (x, y)
 
 
 def _slab(w, h, r, z0, z1):
@@ -76,41 +89,28 @@ def shell():
         for y in (wy, -wy):
             body -= _cyl_z(x, y, P.COVER_SCREW_PILOT_D, Z_BACK - 1, Z_BACK + P.COVER_SCREW_DEPTH)
 
-    # Vents through the top and bottom walls; none in the top over the plug's pocket.
-    px0, px1 = plug_pocket()[:2]
+    # Vents through the top and bottom walls; none beside the cord's slot.
+    sx, sy = pp(P.PI_USBC_X, 1.0)
+    px0, px1 = sx - P.CORD_SLOT[0] / 2, sx + P.CORD_SLOT[0] / 2
     for x0, x1 in P.VENT_GROUPS:
         n = int((x1 - x0 - P.VENT_W) // P.VENT_PITCH) + 1
         start = (x0 + x1) / 2 - (n - 1) * P.VENT_PITCH / 2
         for i in range(n):
             x = start + i * P.VENT_PITCH
             for sign in (1, -1):
-                if sign == 1 and px0 - 1.5 < x + P.VENT_W / 2 and x - P.VENT_W / 2 < px1 + 1.5:
+                if sign == sy and px0 - 1.5 < x + P.VENT_W / 2 and x - P.VENT_W / 2 < px1 + 1.5:
                     continue
                 body -= _box(x - P.VENT_W / 2, x + P.VENT_W / 2,
                              sign * (IY - 1), sign * (OY + 1), *P.VENT_Z)
 
-    # The pocket for the right-angle plug in the Pi's USB-C, open to the back.
-    x0, x1, y1, z0, z1 = plug_pocket()
-    body -= _box(x0, x1, IY - 1, y1, Z_BACK - 1, z1)
-
-    # Pin holes over the driver board's three buttons.
+    # What goes through the wall by the panel's top edge (the bottom, the
+    # panel being turned): the cord's slot to the Pi's USB-C, and pin holes
+    # over the board's buttons.
+    cut = _cord_slot()
     if P.BUTTON_HOLES:
         for x in P.BOARD_BUTTONS_X:
-            body -= _cyl_y(x, P.BOARD_BUTTONS_Z, P.BUTTON_HOLE_D, IY - 1, OY + 1)
-
-    # The USB-C socket in the bottom wall: a pocket inside thins the wall,
-    # then the cut-out and its two screw holes go through.
-    px, pz = P.SOCKET_POCKET
-    # (open to the back, so printing face down needs no bridge over it)
-    body -= _box(P.SOCKET_X - px / 2, P.SOCKET_X + px / 2,
-                 -OY + P.SOCKET_PANEL_T, -IY + 1, Z_BACK - 1, P.SOCKET_Z + pz / 2)
-    sw, sh = P.SOCKET_CUT
-    body -= _box(P.SOCKET_X - (sw - sh) / 2, P.SOCKET_X + (sw - sh) / 2,
-                 -OY - 1, -IY + 1, P.SOCKET_Z - sh / 2, P.SOCKET_Z + sh / 2)
-    for dx in (-(sw - sh) / 2, (sw - sh) / 2):
-        body -= _cyl_y(P.SOCKET_X + dx, P.SOCKET_Z, sh, -OY - 1, -IY + 1)
-    for dx in (-P.SOCKET_HOLE_PITCH / 2, P.SOCKET_HOLE_PITCH / 2):
-        body -= _cyl_y(P.SOCKET_X + dx, P.SOCKET_Z, P.SOCKET_HOLE_D, -OY - 1, -IY + 1)
+            cut += _cyl_y(x, P.BOARD_BUTTONS_Z, P.BUTTON_HOLE_D, IY - 1, OY + 1)
+    body -= turned(cut)
     return body
 
 
@@ -118,30 +118,23 @@ def usbc_face_y():
     return P.PI_Y1 + P.PI_USBC_FACE
 
 
-def plug_pocket():
-    """The pocket's x0, x1, its depth into the top wall (y1), and its z
-    extent (it runs open from z1 to the back)."""
-    c = P.PLUG_CLEAR
-    x0, x1 = P.PI_USBC_X - P.PLUG_W / 2 - c, P.PI_USBC_X + P.PLUG_W / 2 + c
-    y1 = usbc_face_y() + P.PLUG_HEAD + c
-    z1 = P.PI_USBC_Z + P.PLUG_T / 2 + c
-    return x0, x1, y1, Z_BACK, z1
-
-
-def plug_head_max():
-    """The longest plug head the top wall can take, from the socket's face."""
-    return OY - P.TOP_SKIN_MIN - P.PLUG_CLEAR - usbc_face_y()
+def _cord_slot():
+    """The slot for the cord's plug, in the panel's coordinates: through
+    the wall over the Pi's USB-C, round-ended, chamfered outside."""
+    w, h = P.CORD_SLOT
+    c = P.CORD_SLOT_CHAMFER
+    outside = Plane(origin=(P.PI_USBC_X, OY + 0.01, P.PI_USBC_Z), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
+    slot = extrude(outside * SlotOverall(w, h), OY - IY + 1.02)
+    slot += extrude(outside * SlotOverall(w + 2 * c, h + 2 * c), c + 0.01, taper=45)
+    return slot
 
 
 def plug():
-    """A stand-in for the right-angle plug's head, and its cable leaving
-    towards the back, to check the fit and to render."""
-    y0, y1 = usbc_face_y(), usbc_face_y() + P.PLUG_HEAD
-    head = _box(P.PI_USBC_X - P.PLUG_W / 2, P.PI_USBC_X + P.PLUG_W / 2, y0, y1,
-                P.PI_USBC_Z - P.PLUG_T / 2, P.PI_USBC_Z + P.PLUG_T / 2)
-    yc = (y0 + y1) / 2
-    cable = _cyl_z(P.PI_USBC_X, yc, 3.8, Z_BACK + 0.6, P.PI_USBC_Z - P.PLUG_T / 2)
-    return head + cable
+    """A stand-in for the moulding of the cord's plug, from the Pi's socket
+    out through the slot, in the case's coordinates."""
+    w, t, length = P.PLUG_MOULD
+    face = Plane(origin=(P.PI_USBC_X, usbc_face_y(), P.PI_USBC_Z), x_dir=(1, 0, 0), z_dir=(0, 1, 0))
+    return turned(extrude(face * RectangleRounded(w, t, t / 2 - 0.5), length))
 
 
 def keyhole_screw_y():
@@ -165,13 +158,13 @@ def cover():
     # Pads, standing in towards the panel; foam goes on their tips.
     pad_top = -(P.FOAM_T - P.FOAM_SQUEEZE)
     s = P.PAD_SIZE / 2
-    for x, y in P.PADS:
+    for x, y in (pp(*xy) for xy in P.PADS):
         plate += _box(x - s, x + s, y - s, y + s, Z_BACK - 0.5, pad_top)
 
     # Posts under the driver board's corner stand-offs, each with a pin.
     if P.BOARD_POSTS:
         top = P.BOARD_CORNER_STANDOFF_Z - P.BOARD_POST_GAP
-        for x, y in P.BOARD_CORNER_STANDOFFS:
+        for x, y in (pp(*xy) for xy in P.BOARD_CORNER_STANDOFFS):
             plate += _cyl_z(x, y, P.BOARD_POST_D, Z_BACK - 0.5, top)
             plate += _cyl_z(x, y, P.BOARD_PIN_D, top - 0.1, top + P.BOARD_PIN_L)
 
@@ -243,7 +236,8 @@ def foot(x):
 
 # --- A stand-in for the Pi 4 -------------------------------------------------------
 def pi4():
-    """The Pi 4's board and its biggest parts, placed as on the panel.
+    """The Pi 4's board and its biggest parts, placed as on the panel (and
+    turned with it).
 
     The Pi's own drawing is used with x along its 85 and y along its 56,
     the GPIO along the far edge; here its local (lx, ly) maps to
@@ -265,4 +259,4 @@ def pi4():
               blk(53.5 - 3.5, 53.5 + 3.5, -1.0, 12.0, 6.0),       # audio
               blk(7.1, 57.9, 49.7, 54.8, 8.5),                    # GPIO header
               blk(22.0, 37.0, 22.0, 37.0, 2.4)]                   # SoC
-    return Compound(children=parts)
+    return turned(Compound(children=parts))

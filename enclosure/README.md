@@ -31,8 +31,8 @@ to `enclosure/build/`, which git ignores:
 - `shell`, `cover`, `foot`: `.stl` and `.3mf` files, each lying as it should print
 - renders: `case_front.png`, `case_back.png`, `inside_cover_off.png`,
   `exploded.png`, `cover_inside.png`, `on_desk.png`, `on_desk_back.png`,
-  `window_corner.png` (a close-up of the window's bevel), `usbc_pocket.png`
-  (the plug in the Pi's USB-C, seen from behind with the cover off)
+  `window_corner.png` (a close-up of the window's bevel), `cord_slot.png`
+  (the cord's plug going into the Pi through the bottom wall)
 - `drilling_template.pdf`: print it at 100% and check its 100 mm bar
 
 The fit check and the renders need Waveshare's STEP file in
@@ -44,7 +44,7 @@ them, `build.py --no-step` still builds the parts.
 
 | Part | Prints | Notes |
 |---|---|---|
-| `shell` | 1, face down | The lip over the glass, the walls, vents top and bottom, the USB-C socket's cut-out in the bottom wall, a pocket in the top wall for the plug in the Pi's USB-C, pin holes over the board's three buttons. 247.1 x 82.6 x 37.5; 8.9 mm to spare on the bed, so no brim along its length. |
+| `shell` | 1, face down | The lip over the glass, the walls, vents top and bottom, a slot in the bottom wall for the cord's plug, straight into the Pi, pin holes in the bottom wall over the board's three buttons (the backlight on/off and brightness up and down). 247.1 x 82.6 x 37.5; 8.9 mm to spare on the bed, so no brim along its length. |
 | `cover` | 1, outside down | Keyholes, eight pads that press the panel forward through foam, and four posts with pins into the driver board's corner stand-offs. |
 | `foot` | 2, on its side | Desk brackets. Each hangs on a keyhole with an M4 x 12 (or #8 x ½") bolt and nut, and the case's bottom edge rests on its ledge. |
 
@@ -64,8 +64,8 @@ ends are 3 mm thick so that the case fits the bed.
 - six M3 x 10 screws for the cover, self-tapping into the walls (or M3
   heat-set inserts: set `COVER_SCREW_PILOT_D = 4.0`)
 - foam for the pads: about 3 mm thick, 8 mm squares (EVA or neoprene)
-- the panel-mount USB-C socket and its two screws, and a right-angle
-  USB-C extension to the Pi whose head fits the pocket (see below)
+- a USB-C power cable whose plug's moulding passes a 14 x 8.5 mm slot
+  (most do), and a good 5.1 V, 3 A supply
 - for the wall: two #6 or #8 screws and plugs
 - for the desk: two M4 x 12 bolts with nuts
 
@@ -90,9 +90,17 @@ pins go into the driver board's corner stand-offs.
 - **Cover screws in thick top and bottom walls.** Bosses inside the case
   are impossible because the glass fills the whole inside and goes in from
   the back.
-- **The cord leaves at the bottom**, from a socket at x = -65, between the
-  driver board and the left keyhole. The feet lift the case 24 mm, so a
-  straight plug fits under it on a desk.
+- **The screen is turned over** (`PANEL_TURNED`), so the Pi's USB-C faces
+  the bottom wall, and the cord plugs straight into the Pi through a slot
+  there.
+  - **Why:** the Pi powers the display. As Waveshare draws it, the Pi's
+    USB-C faces the top wall 2 mm away, with no room for a plug.
+  - **What it costs:** nothing in software. The panel is upright, so the
+    picture and the touch turn 270° instead of 90°.
+  - **What you get:** any cable, full current, the Pi's own protection,
+    and no socket or stub.
+  - **On the desk:** the feet lift the case 24 mm; the plug's end is about
+    14 mm above the desk.
 
 ## To measure when the parts arrive (~16 December)
 
@@ -105,36 +113,31 @@ Check each against `params.py`, change the number there, and rebuild.
    it centred: 10.31 at each end and 6.14 at the top and bottom. The
    window clears the picture by only 1.29 on each side, so if the picture
    is off-centre, move the window with it.
-2. **Power.** The Pi powers the display, so the stub must power the Pi,
-   through a right-angle plug in the Pi's own USB-C. That socket faces the
-   top wall, so the plug's head sits in a pocket inside the top wall, and
-   its cable turns towards the back and runs inside to the bottom socket.
-   - **Buying the plug:** the build prints how much room there is; now
-     6.6 mm past the socket's face, 12.5 wide, 6.5 thick. A low-profile or
-     flat (FPC) right-angle extension fits; most moulded ones don't.
-   - **Once it's here:** set `PLUG_HEAD`, `PLUG_W`, `PLUG_T`, and
-     `PI_USBC_FACE` (how far the Pi's socket stands past its board, 1.0
-     guessed).
-   - **If it is longer than 6.6:** the pocket has to go through the wall,
-     with a printed cap.
+2. **The cord's plug and the Pi's USB-C.**
+   - **The plug's moulding:** it must pass the 14 x 8.5 slot (`CORD_SLOT`).
+     Measure the cable that will be used.
+   - **The Pi's socket:** how far it stands past the Pi's board
+     (`PI_USBC_FACE`, 1.0 guessed).
+   - **The fit:** with the panel in, check that the slot lines up with the
+     socket and the plug goes fully home.
 3. **Which way the Pi sits.** The model has the Pi's USB/Ethernet facing
    +x, the ribbon's end, because the board's DSI socket is by the -x
-   stand-offs. If it is the other way round, the walls and pads still
-   clear it, but its ports hit the cover's two -x board posts (drop them
-   from `BOARD_CORNER_STANDOFFS`), and they then face the USB-C socket
-   (check `SOCKET_X`).
+   stand-offs. If it is the other way round:
+   - its ports hit two of the cover's board posts (drop them from
+     `BOARD_CORNER_STANDOFFS`);
+   - its USB-C is on the other long edge, so it already faces the bottom
+     with the panel as Waveshare draws it. Set `PANEL_TURNED = False` and
+     move the cord's slot to the USB-C's new place (`PI_USBC_X`, and the
+     slot's wall).
 4. **The Pi's tallest part** above its board (`PI_TALLEST`, 16.0). This sets
    the depth.
 5. **Is the driver board screwed to the panel**, or only stuck by the foam?
    If it is screwed, the posts' pins still do no harm.
-6. **The USB-C socket bought:**
-   - the cut-out (`SOCKET_CUT`);
-   - the screw pitch (`SOCKET_HOLE_PITCH`, 28 guessed);
-   - the panel thickness it wants (`SOCKET_PANEL_T`).
-7. **The foam:** its thickness (`FOAM_T`), and how hard the pads press.
+6. **The foam:** its thickness (`FOAM_T`), and how hard the pads press.
    Aim for the panel to sit firmly against the lip without bowing.
-8. **The three buttons** on the board's top edge are the backlight on/off
-   and brightness up and down. Which is which, and does a pin through the
-   wall press them cleanly?
+7. **The three buttons** on the board's top edge (under the case, the
+   screen being turned over) are the backlight on/off and brightness up
+   and down. Which is which, and does a pin through the wall press them
+   cleanly?
 
 Print the shell first and test-fit the bare panel before printing the rest.

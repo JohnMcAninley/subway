@@ -162,8 +162,8 @@ def scenes(shell, cover, pi, panel, plug):
         "case_front.png": ([(shell, dark, 1.0)] + panel_items + [pi_item, (cover, dark, 1.0)], front),
         "case_back.png": ([(shell, dark, 1.0), (cover, dark, 1.0)] + panel_items + [pi_item], back),
         "inside_cover_off.png": ([(shell, dark, 1.0)] + panel_items + [pi_item, plug_item], back),
-        "usbc_pocket.png": ([(shell, dark, 1.0)] + panel_items + [pi_item, plug_item],
-                            ((-5, -15, -80), (-28.6, 34, -18), 1.0, 30)),
+        "cord_slot.png": ([(shell, dark, 1.0), (cover, dark, 1.0)] + panel_items + [pi_item, plug_item],
+                          ((95, -120, 70), (28.6, -40, -13), 1.0, 26)),
         "exploded.png": ([(Pos(0, 0, 60) * shell, dark, 1.0)]
                          + [(p, c, o) for p, c, o in panel_items] + [pi_item] + [plug_item]
                          + [(Pos(0, 0, -70) * cover, grey, 1.0)],
@@ -245,30 +245,26 @@ def main():
           f"(front z {M.Z_FRONT:.2f}, back z {M.Z_COVER:.2f})")
     shell, cover, pi = M.shell(), M.cover(), M.pi4()
     plug = M.plug()
-    room = M.plug_head_max()
-    print(f"Pi's USB-C: a right-angle plug's head may stand {room:.1f} mm past the socket's face "
-          f"(the model's is {P.PLUG_HEAD:.1f}), {P.PLUG_W:.1f} wide, {P.PLUG_T:.1f} thick")
-    plug_ok = P.PLUG_HEAD <= room + 1e-6
-    if not plug_ok:
-        print("  PLUG_HEAD is longer than the top wall allows")
+    print("Panel " + ("turned over: the Pi's USB-C faces the bottom wall" if P.PANEL_TURNED
+                      else "as Waveshare draws it: the Pi's USB-C faces the top wall"))
     poses = print_poses()
-    ok = check_bed(poses) and plug_ok
+    ok = check_bed(poses)
     export(poses)
     template()
 
     panel = {}
     if not args.no_step and STEP.exists():
         asm = import_step(str(STEP))
-        panel = {ch.label: ch for ch in asm.children}
+        panel = {ch.label: M.turned(ch) for ch in asm.children}
         panel["Pi 4 (stand-in)"] = pi
-        panel["right-angle plug (stand-in)"] = plug
+        panel["cord's plug (stand-in)"] = plug
         ok &= check_fit({"shell": shell, "cover": cover}, panel)
-        del panel["Pi 4 (stand-in)"], panel["right-angle plug (stand-in)"]
+        del panel["Pi 4 (stand-in)"], panel["cord's plug (stand-in)"]
     elif not args.no_step:
         print("No STEP file in enclosure/vendor/: skipped the fit check")
     else:
         ok &= check_fit({"shell": shell, "cover": cover},
-                        {"Pi 4 (stand-in)": pi, "right-angle plug (stand-in)": plug})
+                        {"Pi 4 (stand-in)": pi, "cord's plug (stand-in)": plug})
 
     if not args.no_render:
         render(scenes(shell, cover, pi, panel, plug))

@@ -165,21 +165,31 @@ to measure and test-fit, so the screen's delivery is the critical path.
 - **Hanging:** the real countdown clocks hang from the ceiling; a bracket for
   that would be the most faithful mount for the bar, if there is somewhere
   to hang it.
-- **Power:** a panel-mount USB-C socket in the case, rated 3 A or more (5 A
-  is better), with a stub of 10–20 cm to the Pi, so any cable and charger
-  will do and a tug on the cord pulls on the case, not the Pi's socket. A
-  power-only socket is fine. A Pi 4 wants a steady 5.1 V at 3 A, and every
-  connector loses a little: use a good 3 A supply (the official one gives
-  5.1 V), and check with `vcgencmd get_throttled` while the clock runs. The
-  socket usually needs two M3 holes and a rectangular cut-out; measure the
-  one bought. The fallback is the cord straight through a slot, with a
-  printed clamp inside so a pull can't reach the Pi.
-- **The cord leaves at the bottom**, routed inside the case with a short
-  right-angle cable, rather than by turning the screen over. Turning it over
-  means rotating the picture in the Pi's display settings and the touch to
-  match, and the boot messages upside down. The clock has no screen-rotation
-  setting of its own (its `rotation` is which trains the last line goes
-  through). Turn it over only if the parts leave no cleaner way.
+- **Power, and the screen turned over** (decided 2026-12-07; first planned
+  as a panel-mount socket with a stub inside):
+  - **The Pi powers the display**, so the cord must feed the Pi. As
+    Waveshare draws it, the Pi's USB-C faces the top wall 2 mm away, with
+    no room for a plug.
+  - **So the panel, its board and the Pi are turned over** (180°), and the
+    Pi's USB-C faces the bottom wall. The cord's plug goes straight into it
+    through a slot in the bottom wall. That means:
+    - no socket, stub or extension;
+    - any USB-C cable, at full current;
+    - the Pi's own fuse and protection.
+  - **The tradeoff:** a tug on the cord reaches the Pi's socket. The slot
+    fits closely round the plug's moulding, so a sideways pull bears on the
+    case; a straight pull just unplugs it. The cable hanging down the wall
+    pulls straight along the plug.
+  - **Turning it over costs nothing in software:** the panel is upright, so
+    the picture, the touch and the boot console must be turned anyway. It
+    is 270° instead of 90° in the same settings. The clock has no
+    screen-rotation setting of its own (its `rotation` is which trains the
+    last line goes through).
+  - **Supply:** a Pi 4 wants a steady 5.1 V at 3 A. Use a good 3 A supply
+    (the official one gives 5.1 V), and check with `vcgencmd
+    get_throttled` while the clock runs.
+- **The cord leaves at the bottom**, about 29 right of the middle seen from
+  the front.
 - **Vents** at the top and bottom: a Pi 4 behind a screen gets warm, more so
   flat against a wall.
 
@@ -283,8 +293,11 @@ and how to build and print it in `enclosure/README.md`. What it settles:
   (`drilling_template.pdf`) marks the holes and a level line. For the desk, two
   printed brackets hang on the same keyholes with M4 bolts. They lean the
   clock back 12° and lift it 24 so a straight plug fits under it.
-- **Power:** the panel-mount USB-C socket is in the bottom wall, between
-  the driver board and the left keyhole.
+- **Power:** the cord plugs straight into the Pi through a 14 x 8.5 slot,
+  round-ended and chamfered, in the bottom wall. The Pi's socket is 8.3
+  inside the case's bottom face. The screen is turned over for it (above):
+  the ribbon's end is at the left seen from the front, and the board's
+  buttons are under the bottom edge.
 - **Printing:** three parts:
   - **shell:** face down;
   - **cover:** outside down;
@@ -293,40 +306,21 @@ and how to build and print it in `enclosure/README.md`. What it settles:
 Open, until the parts are here (`enclosure/README.md` lists what to
 measure):
 
-- **Power:** the Pi powers the display (John, 2026-12-07), so the stub from
-  the bottom socket must power the Pi. The Pi's own USB-C faces the top
-  wall, 2 mm from it. Chosen (2026-12-07): **a right-angle plug in the
-  Pi's own socket**, keeping the Pi's fuse and protection. The model has a
-  pocket for its head inside the top wall (option 2 below), with the top
-  vents left out over it. The head may stand at most **6.6 mm** past the
-  socket's face, 12.5 wide and 6.5 thick, with the cable turning towards
-  the back. So buy a low-profile or flat (FPC) right-angle USB-C
-  extension, ideally ending in a panel-mount female for the bottom socket.
-  If the plug bought is longer, the pocket would have to go through the
-  wall and wear a printed cap. The two ways that were weighed:
-  1. **The GPIO pins.** Use a panel-mount USB-C socket with
-     wire leads, ending in a 2-pin Dupont housing on pins 4 (5 V) and 6
-     (GND).
-     - **No change to the case:** the header is on the Pi's bottom edge,
-       about 40 mm from the socket.
-     - **Fewer joints:** it loses less voltage than a USB-C plug and its
-       cable.
-     - **The cost:** it skips the fuse and protection behind the Pi's own
-       USB-C. That's fine with a good 5.1 V, 3 A supply, and the Pi still
-       reports under-voltage.
-  2. **A right-angle USB-C plug into the Pi's own socket (chosen).** A
-     pocket from inside the 7 mm top wall, leaving a 1.2 mm skin, gives
-     the plug 6.6 mm of room. Then a USB-C extension whose male end turns
-     towards the back runs round inside to the bottom. This keeps the
-     Pi's protection, but the plug must fit in 6.6 mm.
-- **The Pi's orientation:** inferred, as above. If it is turned round, its
-  ports hit two of the cover's posts.
+- **The cord's plug:** most USB-C mouldings pass the 14 x 8.5 slot; check
+  the cable that will be used (`CORD_SLOT`). Also check how far the Pi's
+  socket stands past its board (`PI_USBC_FACE`, 1.0 guessed).
+- **The Pi's orientation:** inferred, as above. If it is turned round,
+  three things change:
+  - its ports hit two of the cover's posts;
+  - its USB-C is on the other long edge, facing the bottom with the panel
+    as Waveshare draws it;
+  - so the panel needn't be turned over (`PANEL_TURNED = False`), and the
+    cord's slot moves to the USB-C's new place.
 - **The board:** is it screwed to the panel, or only stuck on with foam?
 - **To measure:**
   - where the picture really sits on the glass: the window clears it by
     only 1.29 on each side;
   - the Pi's tallest part;
-  - the USB-C socket's cut-out and screw pitch;
   - the foam's thickness;
   - which button is which.
 

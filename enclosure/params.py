@@ -9,10 +9,19 @@ glass, x runs along its length (+x is the end the panel's flex ribbons
 leave from), y is up, and z points out of the screen at the viewer. z = 0
 is the back of the LCD panel.
 
+PANEL_TURNED turns the panel, its board and the Pi over (180 degrees in
+the plane of the screen), so that the Pi's USB-C faces the bottom wall.
+Everything tied to the panel (the Pi, the pads, the posts, the button
+holes, the cord's slot) is given here in the panel's own coordinates and
+turned with it; the case's own features (walls, screws, vents, keyholes)
+are in the case's.
+
 "STEP" below marks a number read from Waveshare's 3D model
 (enclosure/vendor/, 2024-10-25); "drawing" one from its PDF; "Pi" one from
 the Raspberry Pi 4's mechanical drawing; "guess" one to measure.
 """
+
+PANEL_TURNED = True       # the picture is turned 270 deg in software, not 90
 
 # --- The panel (STEP and drawing) -------------------------------------------
 GLASS_L = 240.50          # cover glass, x
@@ -119,31 +128,23 @@ VENT_W = 2.0
 VENT_PITCH = 5.0
 VENT_Z = (-26.0, -8.0)
 
-# Button holes in the top wall over the board's three buttons, for a pin.
+# Pin holes through the wall over the board's three buttons (in the bottom
+# wall, the panel being turned over).
 BUTTON_HOLES = True
 BUTTON_HOLE_D = 2.2
 
-# Power: the Pi powers the display, so the Pi must be fed. Its own USB-C
-# faces the top wall; a right-angle plug goes in it, its head in a pocket
-# cut into the top wall from inside, its cable turning towards the back.
-# The pocket is open to the back, so it prints face down with no bridge.
+# Power: the Pi powers the display, so the Pi is fed through its own USB-C.
+# With the panel turned over, that socket faces the bottom wall, and the
+# cord's plug goes straight in through a slot in it. The numbers below are
+# in the panel's coordinates, like the Pi's.
 PI_USBC_X = -28.6         # the Pi's USB-C, 11.2 from its DSI end (Pi)
 PI_USBC_Z = -13.1         # its middle: 1.65 above the Pi's board
 PI_USBC_FACE = 1.0        # how far its face stands past the Pi's edge (measure)
-PLUG_HEAD = 6.5           # the plug's head, from the socket's face (buy to fit)
-PLUG_W = 12.5             # its width (x)
-PLUG_T = 6.5              # its thickness (z), centred on the socket
-PLUG_CLEAR = 0.5          # round the head in the pocket
-TOP_SKIN_MIN = 1.2        # the least wall left outside the pocket
-
-# Panel-mount USB-C socket in the bottom wall (measure the one bought).
-SOCKET_X = -65.0
-SOCKET_Z = -16.0
-SOCKET_CUT = (9.6, 4.0)           # x, z; corner radius half of z
-SOCKET_HOLE_PITCH = 28.0          # its two M3 holes, along x (guess)
-SOCKET_HOLE_D = 3.2
-SOCKET_PANEL_T = 2.5              # wall left under the socket's flange
-SOCKET_POCKET = (36.0, 14.0)      # x, z of the inside pocket that thins it (takes the screws too)
+CORD_SLOT = (14.0, 8.5)   # x, z: passes most USB-C plugs' mouldings (measure
+                          #   the cable's); round-ended
+CORD_SLOT_CHAMFER = 0.8   # on its outside edge
+PLUG_MOULD = (12.0, 6.5, 22.0)   # a typical plug's moulding, x, z, length,
+                                 #   for the fit check and renders
 
 # Keyholes in the cover, for #6 or #8 wall screws.
 KEYHOLES_X = [-92.0, 92.0]
