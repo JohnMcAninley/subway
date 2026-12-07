@@ -219,35 +219,38 @@ signs' details are from memory, not from a source checked for this.
 
 ## LED style (numbered lines)
 
+Measured from John's photos of the downtown sign at 125 St (October 2026), a
+Live Photo frame sharp enough to map the dots of a line; the photo was taken
+from below and at an angle, so the counts are to within a few dots.
+
 - A matrix of dots that can each be red, green or amber. A platform sign has
-  2 lines, about 16 rows of dots each and roughly 192 dots across;
-  mezzanine signs have 4 lines.
-- Each line: `1.` bullet, terminal, `2min` (no space). Letters are about 11
-  dots tall with strokes 2 dots wide. Our font (`ui/qml/LedFont.js`) is drawn
-  to those measurements, not copied dot for dot: there is no close-up photo
-  yet.
+  2 lines of 16 rows each and about 256 dots across (we measured 250 to 260;
+  256 by 32 is a usual panel size); mezzanine signs have 4 lines. The page
+  draws 256; the QML, frozen, keeps the 192 it was drawn with.
+- Each line: an arrow, `1.`, bullet, terminal, `2min` (no space), with the
+  minutes against the right edge. The arrow points to the train's side, as on
+  the LCD clocks; we leave it out, as there.
+- Letters: capitals 11 dots tall, lowercase 8, strokes 2 dots wide, as in our
+  font (`ui/qml/LedFont.js`). The real letters are wider than ours, about 15%
+  over a name ("Crown Hts-Utica Av" is about 124 dots; ours is 108), and
+  round letters such as C and o look 7 or 8 dots wide where ours are 6. Not
+  redrawn yet: the photos show too few letters to redraw the set evenly.
 - Text is green. The bullet is a filled disc (a diamond for express) with
   the route unlit inside it. The bullet is green like the text, whatever the
   route's colour (John, 2026-10-11; these notes used to say red for 1, 2 and
-  3), and stays green for an arriving train (John, 2026-10-15; they said it
-  turned with the line).
-- **Arriving train**: `0min` and the rest of the line changes colour, to amber
-  at Times Sq and to red at Nevins St. We use amber.
-- Line 2 rotates as on the classic clocks (photos show it numbered `3.`).
-- Long terminals are abbreviated ("Flatbush Av-Bklyn Col"). That is the only
-  one we have seen. "Crown Hts-Utica Av" and "Eastchester-Dyre Av" are shown
-  whole (John's photos at 125 St, October 2026), as they fit in ours. `docs/photo-coverage.md` tracks the terminals seen so far. For the rest we use the MTA's usual short forms ("Bklyn",
-  "Ctr", "Hts") only as far as needed, then drop a final "Av" or "St", then
-  the part after the last hyphen ("Whitehall St"). The table of real ones is
-  `terminals` in `LedFont.js`.
-- At 125 St there is an arrow before the line number, pointing to the
-  train's side, as on the LCD clocks. Not shown, for the same reason.
-- Our bullets are 15 dots across with the route 9 dots tall. At 125 St
-  (John's photo, October 2026) the bullet is a green disc with the route
-  unlit, about a third taller than a capital, which is the same proportion;
-  its dots couldn't be counted. The express diamond is still a guess.
-- In that photo a terminal's name takes about half the sign's width, where
-  ours takes about 60% of 192 dots: the signs may be wider than 192 dots, or
-  the letters narrower. The photo was taken from below and at an angle, so
-  this is a rough measure.
+  3), and stays green for an arriving train (John, 2026-10-15, and seen at
+  125 St). The real disc is about 13 dots tall; ours is 15. The express
+  diamond is still a guess.
+- **Arriving train**: `0min` and the rest of the line, arrow and number
+  included, changes colour: to red-orange at 125 St and red at Nevins St,
+  amber at Times Sq. We use red-orange.
+- Line 2 rotates as on the classic clocks, numbered by its train (`3.`, `4.`).
+- Some terminals are shortened, even where the whole name would fit: "Flatbush
+  Av-Bklyn Col", and "Brooklyn Bridge" for Brooklyn Bridge-City Hall (125
+  St). "Crown Hts-Utica Av", "Eastchester-Dyre Av" and "Parkchester" are
+  shown whole. The table of real ones is `terminals` in `LedFont.js`, and
+  `docs/photo-coverage.md` tracks the terminals seen so far. For the rest we
+  use the MTA's usual short forms ("Bklyn", "Ctr", "Hts") only as far as
+  needed, then drop a final "Av" or "St", then the part after the last
+  hyphen ("Whitehall St").
 - No messages. An idle sign shows the date and time.

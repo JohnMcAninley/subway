@@ -20,6 +20,8 @@ clocks with a strip), **LED** (the dot-matrix signs).
 | `125st-lex-portrait-both.jpg` | 125 St (4/5/6) | both | portrait | Oct 2026 | Grouped under "The Bronx" and "Downtown", three trains each |
 | `125st-lex-led-bronx.jpg` | 125 St (4/5/6) | Bronx | LED | Oct 2026 | Parkchester, Eastchester-Dyre Av; broken up by the sign's flicker |
 | `125st-lex-led-bronx-2.jpg` | 125 St (4/5/6) | Bronx | LED | Oct 2026 | A clear frame of the same Live Photo: "→1. (6) Parkchester 1min", "←4. (5) Eastchester-Dyre Av 5min"; still too small to count dots |
+| `125st-lex-led-downtown-2.jpg` | 125 St (4/5/6) | downtown | LED | Oct 2026 | A sharp frame: dots countable on line 2, "→2. (4) Crown Hts-Utica Av 3min"; line 1 an arriving 5, red-orange, "Flatbush Av-Bklyn Col 0min" (the sign is faulty: the bottom half of line 1 never lights) |
+| (not saved yet) | 125 St (4/5/6) | downtown | LED | Oct 2026 | Another frame: "←3. (6) Brooklyn Bridge 3min" |
 | `125st-lex-led-downtown.jpg` | 125 St (4/5/6) | downtown | LED | Oct 2026 | A 4 to Crown Hts-Utica Av in full, an arrow before the number; blurred |
 | `dekalb-av-clock-south.jpg` | DeKalb Av | south | clock | Oct 2026 | Q "Coney Island / Stillwell Av", R "Bay Ridge / 95 St", track numbers and arrows |
 | `dekalb-av-portrait-south.jpg` | DeKalb Av | south | portrait | Oct 2026 | R, B, Q: six trains, the last at 16 min |
@@ -68,20 +70,20 @@ time the next train turns up; a classic or LED clock's last rotating train.
 
 ## C1: the LED signs
 
-- [ ] a line close enough to count the dots (rows and columns of one letter)
-- [ ] the letter shapes, especially narrow ones (`i`, `l`, `1`) and digits. Seen at
-  125 St: bold, with lowercase about two thirds the height of a capital, as ours;
-  the dots themselves still uncounted
-- [ ] how many dots across a sign is: at 125 St a name takes a smaller share of
-  the sign than ours does of 192 dots, so either the sign is wider or the letters
-  narrower. A photo from straight on would settle it
-- [x] a route bullet's size: a green disc with the route unlit, about a third
-  taller than a capital, as ours (125 St)
-- [ ] a route bullet close enough to count its dots
+- [x] a line close enough to count the dots: 125 St downtown. Capitals 11 dots,
+  lowercase 8, strokes 2, as ours
+- [x] how many dots across a sign is: about 256 (125 St), now drawn so
+- [ ] the letter shapes, dot for dot: the real ones are about 15% wider than ours.
+  Wanted: a photo from straight on, with as many different letters and digits as
+  possible (narrow ones too: `i`, `l`, `1`), to redraw the whole set evenly
+- [x] a route bullet's size: about 13 dots tall (ours 15), the route unlit
+- [ ] the route inside a bullet, dot for dot
 - [ ] the express diamond
-- [ ] an arriving train's colour, at a station other than Times Sq and Nevins St
+- [x] an arriving train's colour: red-orange at 125 St (with red at Nevins St and
+  amber at Times Sq); now drawn red-orange
 - [ ] an idle sign (the date and time)
 - [x] long terminals shown whole: Crown Hts-Utica Av, Eastchester-Dyre Av
+- [x] terminals shortened though they would fit: "Brooklyn Bridge" (125 St)
 - [x] an arrow before the line number, at 125 St, pointing each train's way
 - [x] the rotating line numbered by its train ("4."), and `1min` with no space
 
@@ -114,7 +116,7 @@ the long ones, which are the likeliest to be shortened.
 | Broad Channel | H | | |
 | Broad St | J Z | | |
 | Broadway Junction | J | | |
-| Brooklyn Bridge-City Hall | 6 | "Brooklyn Bridge" under "Downtown" (125 St) | |
+| Brooklyn Bridge-City Hall | 6 | "Brooklyn Bridge" under "Downtown" (125 St) | "Brooklyn Bridge" (125 St) |
 | Canarsie-Rockaway Pkwy | L | | |
 | Church Av | F G | | |
 | Coney Island-Stillwell Av | D F N Q | "Coney Island" over "Stillwell Av" (DeKalb Av); "Coney Island" under "Manhattan" (75 Av) | |

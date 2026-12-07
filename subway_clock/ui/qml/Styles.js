@@ -29,10 +29,10 @@ var colors = {
         messageText: "#000000",
     },
     // The LED signs on the numbered lines. Everything is green, bullets included,
-    // whatever the route's colour; an arriving train's line turns amber, all but the bullet.
+    // whatever the route's colour; an arriving train's line turns red-orange, all but the bullet.
     led: {
         background: "#17170d",
         text: "#a8f000",
-        arriving: "#ff9a1f",
+        arriving: "#ff5a1f",
     },
 }

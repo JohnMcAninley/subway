@@ -227,10 +227,11 @@ function bulletRuns(bullet) {
     return result
 }
 
-// What the signs show for terminals too long for them. Only the first is from
-// a photo; add the rest as they are seen.
+// What the signs show for terminals they shorten, even where the whole name
+// would fit. From photos (docs/photo-coverage.md); add the rest as they are seen.
 var terminals = {
     "Flatbush Av-Brooklyn College": "Flatbush Av-Bklyn Col",
+    "Brooklyn Bridge-City Hall": "Brooklyn Bridge",
 }
 
 // For the others, the MTA's usual short forms, tried in this order, one more
@@ -249,14 +250,14 @@ function shortened(name, dots) {
     return width(name) <= dots ? name : ""
 }
 
-// A terminal's name as it fits in `dots`: whole if it can be, then abbreviated,
-// then without its last parts ("Whitehall St" for "Whitehall St-South Ferry"),
-// and cut short as a last resort.
+// A terminal's name as it fits in `dots`: as the signs show it if we know that,
+// else whole if it can be, then abbreviated, then without its last parts
+// ("Whitehall St" for "Whitehall St-South Ferry"), and cut short as a last resort.
 function fit(name, dots) {
-    if (width(name) <= dots)
-        return name
     if (terminals[name] && width(terminals[name]) <= dots)
         return terminals[name]
+    if (width(name) <= dots)
+        return name
     var parts = name.split("-")
     for (var count = parts.length; count > 0; count--) {
         var text = shortened(parts.slice(0, count).join("-"), dots)

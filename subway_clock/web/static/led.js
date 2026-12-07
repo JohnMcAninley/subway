@@ -13,9 +13,10 @@ export function ledBoard(root) {
     const context = matrix.getContext("2d", { willReadFrequently: true })
     const colors = Styles.colors.led
 
-    // The real 2-line signs are about 192 dots wide, and so is this, with black
-    // above and below on a taller screen.
-    const columns = 192, lineDots = 16
+    // The real 2-line signs are about 256 dots wide (measured from a photo at
+    // 125 St), and so is this, with black above and below on a taller screen.
+    // The QML, which is frozen, keeps the 192 it was drawn with.
+    const columns = 256, lineDots = 16
     const DOT = 0.41  // a dot's radius, of the distance between dots (as assets/led-dot.svg)
     const textY = 2  // the top of a capital; descenders reach the line's last row
 

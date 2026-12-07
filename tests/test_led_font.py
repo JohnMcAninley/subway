@@ -14,6 +14,8 @@ GOLDEN = Path(__file__).resolve().parent / "golden"
 
 # The room LedRow.qml leaves for a terminal on a sign 192 dots wide, beside "1." and "00min"
 DESTINATION_DOTS = 125
+# The room led.js leaves on a sign 256 dots wide
+WIDE_DOTS = 184
 
 
 @pytest.fixture(scope="module")
@@ -101,10 +103,17 @@ def test_fit_uses_the_signs_abbreviation(font):
     assert font(f"fit('Flatbush Av-Brooklyn College', {DESTINATION_DOTS})") == "Flatbush Av-Bklyn Col"
 
 
-def test_fit_shortens_only_as_much_as_needed(font):
+def test_fit_uses_the_signs_name_even_where_the_whole_one_fits(font):
+    # The sign at 125 St shows "Brooklyn Bridge", with room for the rest
     name = "Brooklyn Bridge-City Hall"
+    assert font(f"width({js(name)})") <= WIDE_DOTS
+    assert font(f"fit({js(name)}, {WIDE_DOTS})") == "Brooklyn Bridge"
+
+
+def test_fit_shortens_only_as_much_as_needed(font):
+    name = "Kew Gardens-Union Tpke"
     assert font(f"width({js(name)})") > DESTINATION_DOTS
-    assert font(f"fit({js(name)}, {DESTINATION_DOTS})") == "Bklyn Bridge-City Hall"
+    assert font(f"fit({js(name)}, {DESTINATION_DOTS})") == "Kew Gdns-Union Tpke"
 
 
 def test_fit_drops_a_street_type_then_the_last_part(font):
