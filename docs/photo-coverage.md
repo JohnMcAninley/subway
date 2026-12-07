@@ -25,6 +25,8 @@ clocks with a strip), **LED** (the dot-matrix signs).
 | `125st-lex-led-downtown.jpg` | 125 St (4/5/6) | downtown | LED | Oct 2026 | A 4 to Crown Hts-Utica Av in full, an arrow before the number; blurred |
 | `dekalb-av-clock-south.jpg` | DeKalb Av | south | clock | Oct 2026 | Q "Coney Island / Stillwell Av", R "Bay Ridge / 95 St", track numbers and arrows |
 | `dekalb-av-portrait-south.jpg` | DeKalb Av | south | portrait | Oct 2026 | R, B, Q: six trains, the last at 16 min |
+| `14st-union-sq-portrait-downtown.jpg` | 14 St-Union Sq (N/Q/R/W) | downtown | portrait | 7 Dec 2026, 12:10:05 | N, Q, W, R, N at 1, 3, 3, 6, 6 min: "Downtown & Brooklyn" over "Coney Island" and "Bay Ridge-95 St", a W "Downtown" over "Whitehall St"; two alerts under "Happening now" |
+| `14st-union-sq-ours-downtown.jpg` | 14 St-Union Sq (N/Q/R/W) | downtown | ours, on John's phone | 7 Dec 2026, 12:10:08 | Q, R, N, Q at 0, 0, 0, 3 min, "Bay Ridge" where the real one says "Bay Ridge-95 St"; no W; the same two alerts |
 | `36st-bk-portrait-manhattan.jpg` | 36 St (Brooklyn) | Manhattan | portrait | Oct 2026 | D, R, N all "Manhattan"; five trains with room for a sixth, the last at 16 min |
 
 Seen before the log was kept (in `docs/references.md`): a 2 at Franklin Av,
@@ -38,8 +40,8 @@ and what has been seen of each.
 
 | Situation | What we show | Seen | Still wanted |
 |---|---|---|---|
-| Manhattan, staying in Manhattan | "Uptown" or "Downtown" over the terminal | 6 to Brooklyn Bridge at 125 St | an uptown train ending in Manhattan (1 to 137 St, A/C to 168 St) |
-| Manhattan, going on to another borough | "Downtown & Brooklyn" over the terminal | 4 and 5 at 125 St; R at 49 St (write-up) | "Uptown & The Bronx" or "& Queens" on a platform labelled so (1, 2/3, A, D, E, F, N/W, 7) |
+| Manhattan, staying in Manhattan | "Uptown" or "Downtown" over the terminal | 6 to Brooklyn Bridge at 125 St; W to Whitehall St at Union Sq | an uptown train ending in Manhattan (1 to 137 St, A/C to 168 St) |
+| Manhattan, going on to another borough | "Downtown & Brooklyn" over the terminal | 4 and 5 at 125 St; R at 49 St (write-up); N, Q, R at Union Sq | "Uptown & The Bronx" or "& Queens" on a platform labelled so (1, 2/3, A, D, E, F, N/W, 7) |
 | Manhattan, platform labelled with a borough | terminal over the borough | 4, 5, 6 at 125 St ("The Bronx") | |
 | Brooklyn into Manhattan | "Manhattan" alone | 2 at Franklin Av; D, N, R at 36 St | an A/C, F, J/Z, L or Q, to be sure it holds for every line |
 | Queens into Manhattan | "Manhattan & Brooklyn" (or the borough it ends in) | N at Astoria: as ours; F at 75 Av: "Manhattan" alone | an E, M, R, 7 and another F, to tell rule from exception |
@@ -63,6 +65,7 @@ time the next train then appears or arrives.
 |---|---|---|---|---|
 | 125 St (4/5/6) | portrait, grouped | 3 + 3 | 4 min | no (full groups) |
 | DeKalb Av | portrait | 6 | 16 min | no |
+| 14 St-Union Sq | portrait | 5 | 6 min | no (five rows, alerts below) |
 | 36 St (Brooklyn) | portrait | 5 | 16 min | yes, one: the next train was past some cutoff, or far off |
 
 Wanted: a quiet platform or a late-night screen with spare rows, noting the
@@ -108,7 +111,7 @@ the long ones, which are the likeliest to be shortened.
 | 96 St | N Q R | | |
 | Astoria-Ditmars Blvd | N W | whole (36 St, under "Manhattan") | |
 | Bay Pkwy | D R W | | |
-| Bay Ridge-95 St | R | "Bay Ridge" over "95 St" (DeKalb Av) | |
+| Bay Ridge-95 St | R | "Bay Ridge" over "95 St" (DeKalb Av); whole under "Downtown & Brooklyn" (Union Sq) | |
 | Bedford Park Blvd | B | | |
 | Bedford Park Blvd-Lehman College | 4 | | |
 | Bowling Green | 4 5 | | |
@@ -119,7 +122,7 @@ the long ones, which are the likeliest to be shortened.
 | Brooklyn Bridge-City Hall | 6 | "Brooklyn Bridge" under "Downtown" (125 St) | "Brooklyn Bridge" (125 St) |
 | Canarsie-Rockaway Pkwy | L | | |
 | Church Av | F G | | |
-| Coney Island-Stillwell Av | D F N Q | "Coney Island" over "Stillwell Av" (DeKalb Av); "Coney Island" under "Manhattan" (75 Av) | |
+| Coney Island-Stillwell Av | D F N Q | "Coney Island" over "Stillwell Av" (DeKalb Av); "Coney Island" under "Manhattan" (75 Av) and "Downtown & Brooklyn" (Union Sq) | |
 | Court Sq | G | | |
 | Crown Hts-Utica Av | 4 5 | whole (125 St, under "Downtown & Brooklyn") | whole |
 | Delancey St-Essex St | M | | |
@@ -161,7 +164,7 @@ the long ones, which are the likeliest to be shortened.
 | Tottenville | SIR | | |
 | Van Cortlandt Park-242 St | 1 | | |
 | Wakefield-241 St | 2 | seen at Franklin Av, wording not noted | |
-| Whitehall St-South Ferry | R W | "Whitehall St" (where on the screen not noted) | |
+| Whitehall St-South Ferry | R W | "Whitehall St" under "Downtown" (Union Sq) | |
 | Woodlawn | 4 | whole (125 St) | |
 | World Trade Center | E | | |
 
@@ -174,3 +177,7 @@ Things the photos show that no package covers yet:
 - The two-line clock at DeKalb Av has the track number and an arrow before
   each bullet; the LED signs have an arrow before the number. We show
   neither (`docs/references.md` says why).
+- Trains that had left still on our board: at Union Sq ours showed a Q and an
+  R at 0 min that had just gone (John watched them leave), and three trains
+  at 0 min where the platform has two tracks. See "When a train has left" in
+  `docs/references.md`.

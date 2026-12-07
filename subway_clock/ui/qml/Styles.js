@@ -25,6 +25,7 @@ var colors = {
         alertBar: "#fcd116",
         alertCard: "#ffffff",
         alertText: "#000000",
+        alertBadge: "#e3262b",  // the "!" on a suspended route's bullet, in the portrait screens' alerts
         messageBackground: "#fcd116",
         messageText: "#000000",
     },

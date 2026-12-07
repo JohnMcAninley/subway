@@ -100,15 +100,20 @@ seconds of each other.
   sorted by time with track-side arrows (the official design), and split
   under a heading per direction with two trains each (Franklin Av). We do the
   second.
-- Alerts are under "Happening now" or "Upcoming alerts". Each has a small
-  bullet with a badge, a bold title ("Delays", "Planned work", "Stops
-  Skipped"), a line such as "Updated 15 mins ago", and the text beside it.
-  We show one list, as every alert we show is in effect now: the bullets of
-  the routes it is about here, the alert's type as the title ("Delays", "Part
-  Suspended"), and how long ago it was changed. The badge is a yellow "!" on
-  the corner of the last bullet, which is a guess: the description doesn't
-  say what the real one looks like. With no trains coming, the alert saying
-  why has the trains' place at the top.
+- Alerts are under "Happening now" or "Upcoming alerts". Each has small
+  bullets, a bold title ("Delays", "Planned work", "Stops Skipped") and the
+  text beside it, which starts about halfway across. The description also
+  mentions a line such as "Updated 15 mins ago", but John's photo at Union Sq
+  (December 2026) has none: there a "Part Suspended" N had a red "!" on the
+  lower right of its bullet, with the title beside it, and "Delays" for the
+  N, Q, R and W had no badge, its bullets in a row over a yellow warning sign
+  and the title. The list ends "Visit mta.info for more", and "All elevators
+  operational" is at the right of the heading. We show one list under
+  "Happening now", as every alert we show is in effect now, drawn as at
+  Union Sq: the warning sign for "Delays", the red badge for every other
+  title (seen only on "Part Suspended"). Not the elevators, which aren't in
+  the feeds we read. With no trains coming, the alert saying why has the
+  trains' place at the top.
 - When two screens are paired, the right one shows the next train's stops as
   a strip map. Out of scope here.
 
@@ -130,6 +135,11 @@ John's photos (October 2026), with what each screen showed:
 - **36 St (Brooklyn)**, Manhattan-bound: a D "Manhattan" over "Norwood-205
   St", an R over "Forest Hills-71 Av" and an N over "Astoria-Ditmars Blvd",
   all "Manhattan" alone.
+- **14 St-Union Sq**, downtown N/Q/R/W, on a portrait screen: N and Q
+  "Downtown & Brooklyn" over "Coney Island", an R the same over "Bay
+  Ridge-95 St" (whole), and a W "Downtown" over "Whitehall St". Five trains,
+  a second N after the last new route, so the portrait screens don't stop
+  the list there as the two-line clocks do (nor does ours).
 - Earlier: at Franklin Av a 2 to Wakefield read "Manhattan"; at Broadway in
   Astoria an N read "Manhattan & Brooklyn"; at 75 Av a Manhattan-bound F read
   "Manhattan" over "Coney Island via Court Square".
@@ -138,10 +148,9 @@ So `core/headline.py` says only "Manhattan" for a train from Brooklyn into
 Manhattan, wherever it goes after (five trains seen, none otherwise), and
 keeps "Manhattan & ..." from Queens (the N in Astoria). It also has a short
 table of terminals the screens shorten: "Coney Island" over "Stillwell Av",
-"Bay Ridge" over "95 St", and the short name alone where the terminal is the
-line of detail ("Brooklyn Bridge", "Coney Island"). "Whitehall St" was seen
-without noting where; "Bay Ridge" as a line of detail and "Whitehall St" as a
-headline are guesses.
+"Bay Ridge" over "95 St", and, under a direction, "Brooklyn Bridge", "Coney
+Island" and "Whitehall St", but "Bay Ridge-95 St" whole. "Whitehall St" as a
+headline is a guess.
 
 Where we still differ:
 
@@ -153,7 +162,8 @@ Where we still differ:
 ## How far ahead the screens list trains
 
 From John's photos (October 2026): portrait screens at DeKalb Av and 36 St
-listed trains up to 16 minutes away. At 36 St five trains filled a screen
+listed trains up to 16 minutes away (Union Sq, in December, five within 6
+minutes, filling the screen). At 36 St five trains filled a screen
 with room for a sixth, which suggests a cutoff not far above 16 minutes, but
 the next train may simply have been far off. Not enough to change
 `max_minutes` (30) yet.
@@ -170,7 +180,19 @@ feeds list a train for a median of 39 to 51 seconds after its arrival time,
 and up to 166. The vehicle "stopped at" reports aren't consistent between the
 numbered and lettered lines, so nothing depends on them.
 
-When the real clocks remove a train hasn't been checked against this yet.
+Watched again on 2026-12-07, every 15 seconds for N/Q/R/W trains at 14
+St-Union Sq downtown: while a train is at the station the feed keeps moving
+its arrival time up to within about 25 seconds of now, so `departed_seconds`
+never comes into it. The vehicle position moves on at the same refresh as the
+trip drops the station, or up to 15 seconds before, or (a Q) stays "stopped
+at" Union Sq 100 seconds after. Each stop also has a scheduled and an actual
+track (A1 local, A3 express there).
+
+That morning John's photo of ours showed a Q, an R and an N at `0 min`,
+three trains on a two-track platform, where the real screen had the N at 1
+and the Q and R gone (he saw them leave). So the feed listed trains at the
+station after they had left, and the real clocks know better, perhaps from
+signals data the public feeds lag behind.
 
 ## What the alerts feed says
 

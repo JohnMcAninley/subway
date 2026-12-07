@@ -211,22 +211,26 @@ function portraitEntry() {
     return { element, set }
 }
 
-// One of the portrait screen's alerts: the bullets of its routes with a badge on the
-// corner of the last, a title and how long ago it was changed, beside its text.
+// One of the portrait screen's alerts: the bullets of its routes and a title, beside its
+// text. As at Union Sq: "Delays" has a yellow warning sign before its title; the others a
+// red badge on the lower corner of the last bullet, and the title beside a lone bullet.
 function portraitAlert() {
     const marks = el("span", "bullets"), badge = el("div", "badge", el("i", "", "!"))
-    const title = el("div", "title"), updated = el("div", "updated"), text = el("div", "text")
-    const element = el("div", "alert", el("div", "rule"), el("div", "columns",
-        el("div", "about", el("div", "marks", marks, badge), title, updated), text))
+    const warning = el("span", "warning", el("i", "", "!")), name = el("span")
+    const title = el("div", "title", warning, name), text = el("div", "text")
+    const about = el("div", "about", el("div", "marks", marks, badge), title)
+    const element = el("div", "alert", el("div", "rule"), el("div", "columns", about, text))
 
     function set(alert) {
         const routes = alert.routes.slice(0, 4).map(route => route.bullet)
+        const delays = alert.title === "Delays"
         setBullets(marks, routes)
         marks.hidden = routes.length === 0
+        badge.hidden = delays
         badge.classList.toggle("alone", routes.length === 0)
-        setText(title, alert.title)
-        setText(updated, alert.updated)
-        updated.hidden = alert.updated === ""
+        warning.hidden = !delays
+        about.classList.toggle("beside", routes.length === 1 && !delays)
+        setText(name, alert.title)
         setMessage(text, alert.text)
     }
 
@@ -249,7 +253,8 @@ export function newPortraitBoard(root) {
     const filling = noService()
     const alerts = el("div", "alerts")
     root.append(header, entrance, el("div", "below", trains, notice.element, filling.element),
-                el("div", "alert-panel", el("div", "caption", "Service alerts"), alerts))
+                el("div", "alert-panel", el("div", "caption", "Happening now"), alerts,
+                       el("div", "more", "Visit mta.info for more")))
     const alertPanel = alerts.parentElement
     const setTrains = list(trains, portraitEntry)
     const setAlerts = list(alerts, portraitAlert)
@@ -297,15 +302,15 @@ export function newPortraitBoard(root) {
         const fills = takeover(drawn)
         filling.set(fills, unit * 40, unit * 58, unit * 42)
 
-        // The other alerts, as many as fit below the trains at about 230 units each. The
-        // stale data warning comes first.
+        // The other alerts, as many as fit below the trains at about 300 units each, over
+        // the line pointing to mta.info. The stale data warning comes first.
         const trainsHeight = entries.reduce((sum, entry) => sum + (entry.train ? rowHeight : unit * 62), 0)
         const room = Math.max(1, Math.floor(
-            (height - top - Math.max(trainsHeight, fills ? rowHeight * 2.4 : 0) - unit * 200) / (unit * 230)))
-        const shown = (drawn.stale ? [{ title: "Delayed", text: staleMessage, routes: [], updated: "" }] : [])
+            (height - top - Math.max(trainsHeight, fills ? rowHeight * 2.4 : 0) - unit * 260) / (unit * 300)))
+        const shown = (drawn.stale ? [{ title: "Delayed", text: staleMessage, routes: [] }] : [])
             .concat(drawn.messages.filter(message => message !== fills).map(message => ({
                 title: message.title || (message.planned ? "Planned work" : "Service change"), text: message.text,
-                routes: message.routes, updated: Messages.updated(message.updated_minutes) })))
+                routes: message.routes })))
         alertPanel.hidden = shown.length === 0
         setAlerts(shown.slice(0, room))
     }

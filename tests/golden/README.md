@@ -151,28 +151,30 @@ What the cases test, for anyone implementing the core:
   time updates after the matched one, up to and including the destination
   stop (the last with a name); `ahead` is their parents' boroughs in order,
   leaving out stops with no borough. Some terminals have a short name and a
-  rest, which the screens use in place of the whole name:
+  rest, which the screens use in place of the whole name, and a `name`, which
+  is what they show under a direction:
 
-  | destination | short | rest |
-  |---|---|---|
-  | Coney Island-Stillwell Av | Coney Island | Stillwell Av |
-  | Bay Ridge-95 St | Bay Ridge | 95 St |
-  | Brooklyn Bridge-City Hall | Brooklyn Bridge | City Hall |
-  | Whitehall St-South Ferry | Whitehall St | South Ferry |
+  | destination | short | rest | name |
+  |---|---|---|---|
+  | Coney Island-Stillwell Av | Coney Island | Stillwell Av | Coney Island |
+  | Bay Ridge-95 St | Bay Ridge | 95 St | Bay Ridge-95 St |
+  | Brooklyn Bridge-City Hall | Brooklyn Bridge | City Hall | Brooklyn Bridge |
+  | Whitehall St-South Ferry | Whitehall St | South Ferry | Whitehall St |
 
-  For any other terminal, `short` is `destination` and `rest` is `""`. If
+  For any other terminal, `short` and `name` are `destination` and `rest` is
+  `""`. If
   `here` is unknown, the destination stop has no borough, or there are no
-  such stops: `headline` is `direction` and `detail` is `short`; or, with no
+  such stops: `headline` is `direction` and `detail` is `name`; or, with no
   `direction`, `headline` is `short` and `detail` is `rest`. Otherwise, with
   `crossing` the distinct boroughs in `ahead` other than `here`, in order of
   first appearance, and borough names Manhattan, Brooklyn, Queens, The Bronx
   and Staten Island:
   - if the first word of `direction` is `Uptown` or `Downtown`: `headline`
     is that word, plus ` & ` and the name of the first borough in `crossing`
-    if there is one; `detail` is `short`;
+    if there is one; `detail` is `name`;
   - else if `crossing` includes Manhattan: `headline` is `Manhattan`, plus
     ` & ` and the name of the last borough in `ahead` unless that is
-    Manhattan or `here` is Brooklyn; `detail` is `short`;
+    Manhattan or `here` is Brooklyn; `detail` is `name`;
   - else `headline` is `short` and `detail` is `rest`, or if that is `""`,
     the name of the last borough in `ahead`.
 

@@ -498,7 +498,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Bay Ridge",
+        "detail": "Bay Ridge-95 St",
         "minutes": 3,
         "arriving": false
       }
@@ -672,7 +672,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Bay Ridge",
+        "detail": "Bay Ridge-95 St",
         "minutes": 3,
         "arriving": false
       }
@@ -846,7 +846,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Bay Ridge",
+        "detail": "Bay Ridge-95 St",
         "minutes": 2,
         "arriving": false
       },
@@ -966,7 +966,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Bay Ridge",
+        "detail": "Bay Ridge-95 St",
         "minutes": 2,
         "arriving": false
       },
@@ -1086,7 +1086,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Bay Ridge",
+        "detail": "Bay Ridge-95 St",
         "minutes": 2,
         "arriving": false
       }
@@ -1149,7 +1149,7 @@
             "destination": "Bay Ridge-95 St",
             "direction": "Manhattan",
             "headline": "Manhattan & Brooklyn",
-            "detail": "Bay Ridge",
+            "detail": "Bay Ridge-95 St",
             "minutes": 2,
             "arriving": false
           }
@@ -1244,7 +1244,7 @@
         "destination": "Bay Ridge-95 St",
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
-        "detail": "Bay Ridge",
+        "detail": "Bay Ridge-95 St",
         "minutes": 2,
         "arriving": false
       }
@@ -1318,7 +1318,7 @@
             "destination": "Bay Ridge-95 St",
             "direction": "Manhattan",
             "headline": "Manhattan & Brooklyn",
-            "detail": "Bay Ridge",
+            "detail": "Bay Ridge-95 St",
             "minutes": 2,
             "arriving": false
           }

@@ -664,10 +664,21 @@ img {
 
 .new-portrait .alert .about {
     flex: none;
-    width: 30%;
+    width: 44%;  /* the text starts about halfway across, as at Union Sq */
 }
 
-/* Its routes' bullets, small, with a badge on the corner of the last */
+/* A lone bullet has its title beside it */
+.new-portrait .alert .about.beside {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--p) * 14);
+}
+
+.new-portrait .alert .about.beside .title {
+    margin-top: 0;
+}
+
+/* Its routes' bullets, small, with a badge on the lower corner of the last */
 .new-portrait .alert .marks {
     height: calc(var(--p) * 52);
     display: flex;
@@ -692,7 +703,7 @@ img {
 
 .new-portrait .alert .badge i {
     position: absolute;
-    top: 0;
+    bottom: calc(var(--p) * -8);
     left: calc(var(--p) * -22);
     width: calc(var(--p) * 26);
     height: calc(var(--p) * 26);
@@ -702,11 +713,32 @@ img {
     justify-content: center;
     border: max(1px, calc(var(--p) * 2)) solid var(--new-background);
     border-radius: 50%;
-    background: var(--new-alertBar);
-    color: var(--new-alertText);
+    background: var(--new-alertBadge);
+    color: #ffffff;
     font-style: normal;
     font-weight: 700;
     font-size: calc(var(--p) * 26 * 0.75);
+}
+
+/* The yellow warning sign before "Delays" */
+.new-portrait .alert .warning {
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    vertical-align: calc(var(--p) * -4);
+    width: calc(var(--p) * 38);
+    height: calc(var(--p) * 33);
+    margin-right: calc(var(--p) * 14);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: var(--new-alertBar);
+    color: var(--new-alertText);
+}
+
+.new-portrait .alert .warning i {
+    font-style: normal;
+    font-weight: 700;
+    font-size: calc(var(--p) * 24);
+    line-height: 1.15;
 }
 
 .new-portrait .alert .badge.alone i {
@@ -720,17 +752,17 @@ img {
     font-size: calc(var(--p) * 34);
 }
 
-.new-portrait .alert .updated {
-    margin-top: calc(var(--p) * 6);
-    font-size: calc(var(--p) * 24);
-    color: var(--new-number);
+.new-portrait .more {
+    margin-top: calc(var(--p) * 40);
+    font-weight: 700;
+    font-size: calc(var(--p) * 30);
 }
 
 .new-portrait .alert .text {
     flex: 1;
     min-width: 0;
     font-size: calc(var(--p) * 34);
-    --max-lines: 4;
+    --max-lines: 6;
 }
 
 .new-portrait .alert .text .inline-bullet {
