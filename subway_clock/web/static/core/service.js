@@ -182,6 +182,16 @@ export class Service {
             this.menu.back()
         else if (Number.isInteger(action.scroll))
             this.menu.scroll(action.scroll)
+        else if (Array.isArray(action.choose) && action.choose.length === 2 && action.choose.every(Number.isInteger))
+            this.menu.choose(...action.choose)
+        else if (typeof action.browse === "string")
+            this.menu.browse(action.browse)
+        else if (Number.isInteger(action.open))
+            this.menu.openStation(action.open)
+        else if (Number.isInteger(action.tick))
+            this.menu.tick(action.tick)
+        else if (action.close === true)
+            this.menu.close()
         else
             return false
         return true

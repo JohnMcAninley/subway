@@ -11,7 +11,7 @@ export const CHOICES = [
     ["show_station", "Station name", new Map([[false, "Off"], [true, "On"]])],
     ["show_alerts", "Service alerts", new Map([[false, "Off"], [true, "On"]])],
     ["line_alerts", "Alerts along the line", new Map([[false, "Off"], [true, "On"]])],
-    ["rotation", "Last line shows", new Map([["auto", "What the real clocks do"], ["all", "Every train"],
+    ["rotation", "Last line shows", new Map([["auto", "Like the real clocks"], ["all", "Every train"],
                                              ["unique", "Each route once"]])],
     ["fetch_all_feeds", "Fetch every feed", new Map([[false, "Off"], [true, "On"]])],
 ]
@@ -61,6 +61,7 @@ export class Menu {
         this.page = "main"
         this.index = 0  // the selected row of the page
         this.query = ""
+        this.route = ""  // on the stops pages: the route whose stations are listed, if nothing is typed
         this.picker = null
         this.chosen = []  // on the stops pages: the directional stop IDs ticked, in the order to save them
         this.station = null  // on the station page
@@ -104,6 +105,55 @@ export class Menu {
             this.key("escape")
     }
 
+    // What a tap means on a touch screen, which has no keys: see ui/menu.py.
+
+    // On the main page, give the setting at row index the value at place value among its values.
+    choose(index, value) {
+        if (this.open && this.page === "main" && index >= 1 && index <= CHOICES.length) {
+            const [setting, , names] = CHOICES[index - 1]
+            if (value >= 0 && value < names.size) {
+                this.index = index
+                this.apply(replace(this.clock.settings, { [setting]: [...names.keys()][value] }))
+            }
+        }
+    }
+
+    // On the stops pages, list route's stations in order along it; "" lists those with stops ticked.
+    browse(route) {
+        if (this.open && this.page !== "main") {
+            this.page = "search"
+            this.index = 0
+            this.query = ""
+            this.route = route
+        }
+    }
+
+    // On the stops pages, open the station at index in the list of stations.
+    openStation(index) {
+        if (this.open && this.page !== "main" && index >= 0 && index < this._stations().length) {
+            this.page = "search"
+            this.index = index
+            this._searchKey("enter")
+        }
+    }
+
+    // On the station page, tick or untick the direction at index.
+    tick(index) {
+        if (this.open && this.page === "station" && index >= 0 && index < this._rows().length) {
+            this.index = index
+            this._stationKey("enter")
+        }
+    }
+
+    // Close from any page, putting into effect the stops ticked.
+    close() {
+        if (this.open && this.page !== "main")
+            this._leaveStops()
+        this.open = false
+        this.page = "main"
+        this.index = 0
+    }
+
     // Move down by rows (up, if negative), stopping at the ends where the keys would wrap.
     scroll(rows) {
         if (this.open)
@@ -120,6 +170,7 @@ export class Menu {
                 this.page = "search"
                 this.index = 0
                 this.query = ""
+                this.route = ""
             }
         } else if (["left", "right", "enter", " "].includes(key)) {
             const [setting, , names] = CHOICES[this.index - 1]
@@ -133,9 +184,7 @@ export class Menu {
     _searchKey(key) {
         const stations = this._stations()
         if (key === "escape") {
-            const stops = this._collapse()
-            if (this.chosen.length && !sameSet(this.chosen, this._expand(this.clock.settings.stops)))
-                this.apply(replace(this.clock.settings, { stops }))
+            this._leaveStops()
             this.page = "main"
             this.index = 0
         } else if (key === "enter") {
@@ -168,6 +217,12 @@ export class Menu {
             else
                 this.chosen.push(stopId)
         }
+    }
+
+    // Put the stops ticked into effect, if they are new and there are some.
+    _leaveStops() {
+        if (this.chosen.length && !sameSet(this.chosen, this._expand(this.clock.settings.stops)))
+            this.apply(replace(this.clock.settings, { stops: this._collapse() }))
     }
 
     // The picker's Stop for a parent stop ID (parent) or for a direction's, or null if it doesn't have it.
@@ -206,10 +261,17 @@ export class Menu {
         return [...new Set(stops)]
     }
 
-    // The search page's stations: those found, or with nothing typed, those with stops ticked.
+    // The search page's stations: those found, or with nothing typed, the route's or those with stops ticked.
     _stations() {
         if (this.query.trim())
             return this.picker.search(this.query, MAX_RESULTS)
+        if (this.route)
+            return this.picker.line(this.route)
+        return this._ticked()
+    }
+
+    // The stations with stops ticked.
+    _ticked() {
         return [...new Set(this.chosen.map(stopId => this.picker.station_for(stopId)).filter(Boolean))]
     }
 
@@ -221,8 +283,11 @@ export class Menu {
     _rows() {
         if (this.page === "main") {
             const settings = this.clock.settings
-            return [row("Station", this._where()),
-                    ...CHOICES.map(([setting, label, names]) => row(label, names.get(settings[setting])))]
+            return [row("Station", this._where(), "", this._whereRoutes()),
+                    ...CHOICES.map(([setting, label, names]) => ({
+                        ...row(label, names.get(settings[setting])), choices: [...names.values()],
+                        choice: [...names.keys()].indexOf(settings[setting]),
+                    }))]
         }
         if (this.page === "search")
             return this._stations().map(station => this._stationRow(station))
@@ -240,6 +305,14 @@ export class Menu {
         return [board.station, board.direction].filter(Boolean).join(", ") || this.clock.settings.stops.join(", ")
     }
 
+    // The routes at the clock's stops, as the board shows them, without an express beside its local.
+    _whereRoutes() {
+        if (!this.clock.static.ready)
+            return []
+        const routes = this.clock.board().routes.map(route => route.route)
+        return routes.filter(route => !(route.endsWith("X") && routes.includes(route.slice(0, -1))))
+    }
+
     _stationRow(station) {
         // Its directions that are ticked, each said once: "Downtown & Brooklyn" for all three platforms at Union Sq
         const ticked = new Set(station.stops.flatMap(stop => stop.directions)
@@ -254,6 +327,7 @@ export class Menu {
     view() {
         const rows = this.open ? this._rows() : []
         const searching = this.open && this.page === "search"
+        const stops = this.open && this.page !== "main"
         let empty = ""
         if (searching && !rows.length)
             empty = this.query.trim() ? NO_MATCH : NO_STOPS
@@ -268,6 +342,13 @@ export class Menu {
             index: this.index,
             keys: KEYS[this.page],
             back: this.page === "main" ? "Close" : "Back",
+            // For browsing on the stops pages: the routes, the one whose stations are listed, how many
+            // stations have stops ticked, and on the station page, the list it was opened from.
+            routes: stops ? this.picker.routes().map(route => ({ route, bullet: bulletId(route) })) : [],
+            route: this.route,
+            ticked: stops ? this._ticked().length : 0,
+            stations: this.page === "station" ? this._stations().map(station => this._stationRow(station)) : [],
+            found: this.page === "station" ? this._found : -1,
         }
     }
 }

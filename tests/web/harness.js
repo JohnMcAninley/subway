@@ -58,21 +58,28 @@ async function runCase(name) {
 }
 
 // The menu's view after each of keys, and the settings at the end.
-async function runMenu({ case: name, settings, keys }) {
-    const { tables } = await caseFiles(name)
-    const clock = new Clock(Settings(settings), tables)
+async function runMenu({ tables, settings, keys }) {
+    const clock = new Clock(Settings(settings), new StaticTables(tables))
     const menu = new Menu(clock, changed => clock.apply_settings(changed))
+    const taps = { choose: value => menu.choose(...value), browse: value => menu.browse(value),
+                   open: value => menu.openStation(value), tick: value => menu.tick(value), close: () => menu.close() }
     const views = keys.map(function (key) {
-        menu.key(key)
+        if (typeof key === "string")
+            menu.key(key)
+        else
+            Object.entries(key).forEach(([name, value]) => taps[name](value))
         return menu.view()
     })
     return { views, settings: clock.settings }
 }
 
-// The names of the stations each query finds, among the stations in tables.
+// The names of the stations each query finds, among the stations in tables, and along each route.
 async function runSearch({ tables, queries }) {
     const picker = new StationPicker(new StaticTables(tables))
-    return Object.fromEntries(queries.map(query => [query, picker.search(query).map(station => station.name)]))
+    return {
+        found: Object.fromEntries(queries.map(query => [query, picker.search(query).map(station => station.name)])),
+        lines: Object.fromEntries(picker.routes().map(route => [route, picker.line(route).map(station => station.name)])),
+    }
 }
 
 const tables = data => ({ stop_names: data.stop_names, stop_parents: data.stop_parents,

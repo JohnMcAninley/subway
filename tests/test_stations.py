@@ -102,3 +102,30 @@ def test_bundled_complexes():
     complexes = load_complexes()
     assert complexes["635"] == complexes["L03"] == complexes["R20"]  # Union Sq
     assert complexes["R11"] != complexes["B08"]  # Lexington Av/59 St and /63 St: a walk along the street
+
+
+def test_routes_to_browse_in_the_mtas_order(picker):
+    # The 6X is the 6 to whoever is choosing
+    assert picker.routes() == ["2", "3", "4", "5", "6", "A", "C", "E", "F", "L", "Q", "R", "SI"]
+
+
+def test_a_lines_stations_in_order_along_it():
+    static = StaticTables(
+        stop_names={stop + d: name for stop, name, *_ in STOPS for d in ("", "N", "S")},
+        stop_parents={stop + d: stop for stop, *_ in STOPS for d in ("", "N", "S")},
+        stop_routes={stop: routes for stop, _, routes, *_ in STOPS},
+        headsigns={})
+    complexes = {stop: complex_id for stop, *_, complex_id in STOPS}
+    # L01 and L03 are one complex each with A31 and 635; Z99 isn't a stop here, and the 6's order leaves out 635
+    picker = StationPicker(static, complexes, {"L": ["L01", "Z99", "L03"], "6": ["626"]})
+    assert names(picker.line("L")) == ["14 St / 8 Av", "14 St-Union Sq"]
+    assert names(picker.line("6")) == ["86 St", "14 St-Union Sq"]  # The rest by name
+    assert names(picker.line("A")) == ["14 St / 8 Av", "145 St", "W 4 St-Wash Sq"]  # No order: by name
+    assert picker.line("7") == []
+
+
+def test_bundled_lines_run_north_to_south():
+    picker = StationPicker(StaticTables({}, {}, {}, {}))
+    lines = picker._lines
+    assert lines["Q"][0] == "Q05" and lines["Q"][-1] == "D43"  # 96 St to Coney Island
+    assert lines["L"][0] == "L01" and "6X" not in lines

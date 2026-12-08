@@ -31,6 +31,7 @@ ROOT = TESTS_DIR.parent
 GOLDEN_DIR = TESTS_DIR / "golden"
 
 # Scripts of keys for the menu: about every way through its three pages, ending with new settings.
+# A dict is what a tap does instead (see Service.act): {"choose": [row, value]} and so on.
 MENUS = [
     {"case": "union-sq-south", "settings": {"stops": ["635S", "R20S", "L03S"]},
      "keys": ["enter", "down", "right", "right", "down", "enter", "down", "left", "down", "down", "up", "enter",
@@ -47,21 +48,42 @@ MENUS = [
     {"case": "broad-channel", "settings": {"stops": ["H04"]},
      "keys": ["enter", "enter", "enter", "enter", "escape", "b", "r", "o", "a", "d", "enter", "enter", "enter",
               "escape", "escape", "escape", "enter"]},
+    {"case": "union-sq-south", "settings": {"stops": ["635S", "R20S", "L03S"]},
+     "keys": ["enter", {"choose": [1, 2]}, {"choose": [5, 1]}, {"choose": [6, 0]}, {"choose": [9, 0]},
+              {"choose": [2, 7]}, {"browse": "6"}, {"open": 0}, "up", "up", "up", "up", "up", "up", "enter",
+              {"browse": "L"}, {"open": 0}, {"tick": 0}, {"tick": 1}, {"open": 1}, {"browse": "6"}, {"open": 0},
+              {"tick": 0}, {"tick": 99}, {"browse": "Z"}, {"browse": ""}, {"open": 0}, "down", "enter", "1",
+              {"browse": "N"}, "escape", "enter", {"browse": "N"}, {"open": 2}, {"tick": 0}, {"close": True}, "m",
+              "enter", {"browse": "4"}, "u", {"close": True}, {"tick": 0}, {"close": True}]},
 ]
 
 SEARCHES = ["", "14", "union", "14 st", "fourteenth", "86 q", "6", "7", "a", "e", "jackson hts", "roosevelt",
             "west 4th street", "sq", "broad", "Av", "zzz", "h", "1 4", "st'", "times square"]
 
 
+def menu_tables(case):
+    """A case's tables for the menu: a golden case names only the directional stops, and a station needs its parent's."""
+    tables = json.loads((GOLDEN_DIR / case / "static.json").read_text(encoding="utf-8"))
+    names = tables["stop_names"]
+    for stop_id, parent in tables["stop_parents"].items():
+        if stop_id in names:
+            names.setdefault(parent, names[stop_id])
+    return tables
+
+
 def menu_run(script):
     """What harness.js's runMenu gives, from the Python menu."""
-    case_dir = GOLDEN_DIR / script["case"]
-    static = StaticTables(**json.loads((case_dir / "static.json").read_text(encoding="utf-8")))
+    static = StaticTables(**menu_tables(script["case"]))
     clock = Clock(Settings(**script["settings"]), static)
     menu = Menu(clock, clock.apply_settings)
     views = []
     for key in script["keys"]:
-        menu.key(" " if key == "space" else key)
+        if isinstance(key, dict):
+            [(name, value)] = key.items()
+            {"choose": lambda value: menu.choose(*value), "browse": menu.browse, "open": menu.open_station,
+             "tick": menu.tick, "close": lambda _: menu.close()}[name](value)
+        else:
+            menu.key(" " if key == "space" else key)
         views.append(menu.view())
     settings = dataclasses.asdict(clock.settings)
     del settings["data_dir"]  # Not a setting in a browser
@@ -103,8 +125,10 @@ HAVE_ZIPS = len(SEARCH_TABLES) > 1 and all(path.exists() for path in ZIPS.values
 
 
 def search_run(tables):
+    """What harness.js's runSearch gives: what each query finds, and the stations along each route."""
     picker = StationPicker(StaticTables(**tables))
-    return {query: [station.name for station in picker.search(query)] for query in SEARCHES}
+    return {"found": {query: [station.name for station in picker.search(query)] for query in SEARCHES},
+            "lines": {route: [station.name for station in picker.line(route)] for route in picker.routes()}}
 
 
 class HarnessHandler(Handler):
@@ -165,7 +189,8 @@ def js():
     server.RequestHandlerClass = HarnessHandler
     server.job = {
         "golden": [case_dir.name for case_dir in case_dirs()],
-        "menus": [{**script, "keys": [" " if key == "space" else key for key in script["keys"]]} for script in MENUS],
+        "menus": [{**script, "tables": menu_tables(script["case"]),
+                   "keys": [" " if key == "space" else key for key in script["keys"]]} for script in MENUS],
         "searches": [{"tables": tables, "queries": SEARCHES} for tables in SEARCH_TABLES],
         "schedules": HAVE_ZIPS,
     }
@@ -212,7 +237,7 @@ def test_menu(js, index):
 @pytest.mark.parametrize("index", range(len(SEARCH_TABLES)), ids=["golden", "data"][:len(SEARCH_TABLES)])
 def test_search(js, index):
     expected = search_run(SEARCH_TABLES[index])
-    assert any(expected.values())
+    assert any(expected["found"].values()) and expected["lines"]
     assert js["searches"][index] == expected
 
 

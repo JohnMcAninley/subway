@@ -210,8 +210,10 @@ class Service:
         """Pass on to the settings menu what was done on a page. Returns False if that isn't anything it knows.
 
         action: {"key": a key's name or the character typed}, {"click": the index of
-        the row clicked, or None for a click on the clock}, {"back": True} or
-        {"scroll": rows to move down by}; see Menu.key, click, back and scroll.
+        the row clicked, or None for a click on the clock}, {"back": True},
+        {"scroll": rows to move down by}, and for a touch screen, {"choose": [row,
+        value]}, {"browse": a route ID, or ""}, {"open": a station's index},
+        {"tick": a direction's index} or {"close": True}; see Menu.
         """
         with self.lock:
             if isinstance(action.get("key"), str):
@@ -222,6 +224,17 @@ class Service:
                 self.menu.back()
             elif isinstance(action.get("scroll"), int):
                 self.menu.scroll(action["scroll"])
+            elif (isinstance(action.get("choose"), list) and len(action["choose"]) == 2
+                  and all(isinstance(n, int) for n in action["choose"])):
+                self.menu.choose(*action["choose"])
+            elif isinstance(action.get("browse"), str):
+                self.menu.browse(action["browse"])
+            elif isinstance(action.get("open"), int):
+                self.menu.open_station(action["open"])
+            elif isinstance(action.get("tick"), int):
+                self.menu.tick(action["tick"])
+            elif action.get("close") is True:
+                self.menu.close()
             else:
                 return False
             return True

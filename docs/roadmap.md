@@ -6,7 +6,7 @@ Finished packages are taken out; what they built is described in the README,
 `tests/golden/README.md` (the spec for what the core produces). IDs aren't
 reused, so a gap in the numbering is a finished package.
 
-Last updated 2026-12-06.
+Last updated 2026-12-07.
 
 ## Where things stand
 
@@ -35,9 +35,11 @@ Last updated 2026-12-06.
   case; `docs/hardware.md` has the boards, screens and enclosure weighed.
 - Settings are a JSON file, read again whenever it is saved, so changes take
   effect without a restart; `scripts/find_station.py` finds a station's stop
-  IDs by name. A settings menu, opened with Enter or M or a click, changes
-  the usual ones from the keyboard or with a mouse, with a search to choose
-  the stations (which still needs a keyboard to type in). There is no
+  IDs by name. A settings menu, opened with a tap, changes the usual ones by
+  touch, with stations chosen by tapping a route's bullet and then a station
+  along its line, so it needs no keyboard; keys and a mouse work it too (the
+  README's "Settings"). The panel first made for arrow keys is kept behind a
+  button for now (H6). There is no
   device image or update mechanism yet.
 
 ## Working in parallel
@@ -96,7 +98,6 @@ it is named.
 | 2. **Image** | F2, cut down; S4 if Qt wins | `device/` (the service, watchdog, image build) | Lane 1 booting the clock; the parts that don't care which front end can start earlier |
 | 3. **Wi-Fi** | F3, cut down to putting the friend's network on the card | Part of lane 2 | Lane 2 |
 | 4. **Enclosure** | F5 | `enclosure/` (new) | Nothing to start; the parts in hand to finish |
-| 5. **Touch** | E4 | `ui/menu.py` and `core/menu.js` (**core**), `web/static/menu.js` | The screen chosen, for the sizes |
 | 6. **Polish** | B3, C5 | `led.js`, `clock.css`, `scripts/capture.py` | The screen chosen |
 | 7. **Web for a device** | G2's rest, G3 | `web/static/` outside the styles and menu (a service worker, `page.js`, `standalone.js`), `build_site.py`, `.github/workflows/pages.yml` | Nothing |
 
@@ -107,7 +108,7 @@ was for: settings on the clock itself. F3's hotspot and phone page stay
 wanted for a clock without touch, and for changing networks later.
 
 The web is assumed for H5 (`docs/architecture.md`, "The recommendation"):
-lanes 5 and 6 work on the page alone, and lane 7 is needed for the handover.
+lane 6 works on the page alone, and lane 7 is needed for the handover.
 Lane 1's kiosk test confirms it; if it fails, Qt on the Python core is the
 fallback, and the QML is caught up then.
 
@@ -138,7 +139,7 @@ Sizes are rough: S is an hour or two, M a day, L several days.
 |---|---|---|---|
 | C1 | **led: check the font and bullets against photos** | S | The sign's width (256 dots), the arriving colour and "Brooklyn Bridge" are in, from photos at 125 St (`docs/references.md`). Still to do: redraw the letters, which are about 15% wider than ours, and the bullets (13 dots tall, not 15; the 6 and the Q are hard to read on a small screen), from a photo taken from straight on (P1); the express diamond; and what the signs show for other long terminals (e.g. Van Cortlandt Park-242 St). |
 | C4 | **classic: weather in the strip** | S | The real strip shows the temperature beside the time. Needs a weather source with no key and a location setting; decide whether it is worth it. |
-| C5 | **Polish at the chosen screen's size** | S | Add the screen's own size to the `--dev` presets if it isn't one (the 8.8" bar is 1920x480, which is; the Touch Display 2 is 720x1280, which isn't), check every style and the menu there with captures, and fix what looks wrong at that size. |
+| C5 | **Polish at the chosen screen's size** | S | Add the screen's own size to the `--dev` presets if it isn't one (the 8.8" bar is 1920x480, which is; the Touch Display 2 is 720x1280, which isn't), check every style there with captures, and fix what looks wrong at that size. The menu was checked at the presets (all but 360x1080, which `capture.py --web` can't draw) and at 720x1280 (2026-12-07). Still to check on the screen itself: that its targets suit a finger, and that its lists drag smoothly in Chromium on the Pi. |
 
 Out of scope: the arrivals strip under street-entrance ad screens, the
 paired strip-map screen, track-side arrows and the MTA logo.
@@ -152,12 +153,6 @@ first step, the `show_station` header, is in.
 |---|---|---|---|
 | D2 | **A home style of its own** | M | Wants a sketch or a description from John first (H3). Ideas: a station-sign header in the black-band Helvetica style with the route bullets; several stations on one screen, each under its own heading (the grouped board already does this by direction); "leave by" times that allow for the walk to the station. |
 
-### E. Settings without editing JSON
-
-| ID | Package | Size | Notes |
-|---|---|---|---|
-| E4 | **Touch settings** | M | Both screens leaned towards have touch (`docs/hardware.md`), so this is in, for the gift. A touchscreen would let the settings menu do without a keyboard and mouse, and perhaps without the phone page in F3. The menu already takes taps, as they arrive as clicks: tap the clock to open it, a row to change it, Back to go back. What is missing is typing a station's name. Two ways: a keyboard drawn in the menu, feeding it the characters a real one does, which is simple but leaves little room for the results on a bar 480 high; or browsing instead of typing: tap a route's bullet, then a station from that line's list. Browsing first, probably. Also to check on the real screen: that the rows are big enough for a finger (about 52 px high at 1920x480), and dragging a long list to scroll it. |
-
 ### F. The device
 
 Blocked on hardware (H1) except where noted. For the gift, see the lanes
@@ -167,7 +162,7 @@ under "The gift" and `docs/hardware.md`.
 |---|---|---|---|
 | F1 | **Run on a Pi** | M | Bring up the screen and its touch first: the 8.8" bar is an upright panel, and the case turns it over (F5), so the picture and the touch both turn 270° in the Pi's display settings; the Touch Display 2 needs no turning. Then the H5 test, and whichever wins full screen at boot. For Qt: apt PySide6 with eglfs, full screen, check frame rate. The LED style's layer and the classic ticker are the likeliest trouble. Also adjust the loading screen's percentage (`DOWNLOADS_SHARE` in `core/gtfs.py`), which gives the downloads 60% and the indexing 40%: a guess from a PC with a fast connection. |
 | F2 | **Image** | L | Pi OS Lite, a systemd service, read-only root, a watchdog. For the gift, cut down: the service, restart on failure, the watchdog, and pulling the power many times to check it comes back; the read-only root if there is time. A card that can be rebuilt from the repo with a script, so the gift's card can be remade. |
-| F3 | **Wi-Fi setup and phone settings** | L | Provisioning for a device with no keyboard, then a settings page at `subway.local`. The web front end is the start of that page: it serves the settings menu, which takes taps, to any browser that can reach it. Missing for a phone: typing a station's name without a keyboard (E4's question too), a layout for the menu on a small upright screen, and some thought about who on the network may change the settings. For the gift, only the friend's network put on the card when it is made, from a file kept out of the repo; with touch, the settings are changed on the clock. The rest is for a clock without touch, or a new network later: finding no known network, the clock opens a hotspot of its own with a page to choose one, and says so on the screen; and the settings page for a phone. |
+| F3 | **Wi-Fi setup and phone settings** | L | Provisioning for a device with no keyboard, then a settings page at `subway.local`. The web front end is the start of that page: it serves the settings menu, which takes taps, to any browser that can reach it. Missing for a phone: the menu's upright layout checked at a phone's width (it is drawn for 720 wide), and some thought about who on the network may change the settings. For the gift, only the friend's network put on the card when it is made, from a file kept out of the repo; with touch, the settings are changed on the clock. The rest is for a clock without touch, or a new network later: finding no known network, the clock opens a hotspot of its own with a page to choose one, and says so on the screen; and the settings page for a phone. |
 | F5 | **Enclosure** | L | A 3D-printed case holding the bare panel and the Pi, from a parametric model in the repo (build123d, in `enclosure/`) that a machined version can come from later. Two keyholes and a printed drilling template for the wall, flip-down feet for the desk, vents, the cord out of the bottom straight into the Pi (the screen turned over, so the picture turns 270°, not 90°; on the desk the clock stands upside down, the cord out of the top, and the picture turns 90°); VESA 75 on the portrait case only. `docs/hardware.md` has the reasoning. Modelled from Waveshare's STEP file, checked for fit and bed size, exportable (2026-12-06); finished once the parts can be measured and test-fitted (`enclosure/README.md` lists what to measure). Nothing to do with the code, so it runs beside everything. |
 | F4 | **Updates** | L | From GitHub Releases, with rollback if the new version fails to start. The update check and version logic can be written and tested on a PC now. |
 
@@ -211,10 +206,11 @@ it and a product, as read on 2026-10-11; none of it is legal advice.
 
 | ID | What | Blocks |
 |---|---|---|
-| H1 | **Hardware.** The old Pi on hand is an original Model B, too slow to use, and the Zero 2 W is sold out until about March. To buy: a board (leaning to a Pi 4 2 GB) and a screen, either the 4:1 Waveshare 8.8" DSI touch bar (leaned towards for wide) or the upright 7" Raspberry Pi Touch Display 2. See `docs/hardware.md`. | F, E4, C5, the gift |
+| H1 | **Hardware.** The old Pi on hand is an original Model B, too slow to use, and the Zero 2 W is sold out until about March. To buy: a board (leaning to a Pi 4 2 GB) and a screen, either the 4:1 Waveshare 8.8" DSI touch bar (leaned towards for wide) or the upright 7" Raspberry Pi Touch Display 2. See `docs/hardware.md`. | F, C5, the gift |
 | H2 | **A station visit with the clock running**, to compare when the real clock removes an arriving train and moves line 2 up. | A1 |
 | H3 | **What a home view should be**, beyond naming the station. | D2 |
 | H4 | **The header's direction at Union Sq downtown.** It is left empty, because the L's platform is labelled "Brooklyn" and the others "Downtown & Brooklyn". Should it pick one instead (the commonest, or the first stop's)? | |
 | H5 | **Qt or web on the device.** The web is assumed from 2026-12-06, to be confirmed by the kiosk test. Decided by running the web page in a kiosk browser on the Pi and comparing it with the Qt app; `docs/architecture.md` says what to look at and what follows from each answer. Meanwhile the QML is frozen. | |
 | P1 | **Photos**, collected over the next couple of weeks of riding: LED signs from straight on (as many different letters and digits as possible, a bullet, an express diamond if one turns up, and long terminals such as Van Cortlandt Park-242 St); a newer screen with spare rows, with the time the next train turned up; a grouped screen's headings; the newer clocks for a train to JFK or the H; and screens showing alerts, to check the `line_alerts` setting. Keep them in `photos/`, which git ignores; `docs/photo-coverage.md` tracks what has been covered and what is still wanted. | A2, A4, C1 |
+| H6 | **The old menu.** The touch menu replaced the panel made for arrow keys, which is kept behind an "Old menu" button to compare. Once the touch menu has been tried on the screen, say whether the old one can go (its drawing in `web/static/menu.js` and its part of `clock.css`; `SettingsMenu.qml` stays while the QML does). | |
 | S1 | **Whether to sell it**, and if so, writing to IMG Licensing or the Transit Museum. | S |

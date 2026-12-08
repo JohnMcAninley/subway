@@ -10,6 +10,12 @@ name is typed (core/stations.py), and a station opens "station", which lists
 its platforms' directions to tick. The stops ticked take effect on going back
 to the main page, all together, so the clock fetches once rather than at
 every tick; and if none are ticked the clock keeps the stops it had.
+
+A touch screen has no keys, so the page also calls what a tap means directly:
+choose() a setting's value, browse() a route's stations in order along it
+rather than typing, open() a station from the list beside the one open,
+tick() a direction, and close() from any page, which is what the menu does
+by itself when left alone (the page times that).
 """
 import dataclasses
 
@@ -24,7 +30,7 @@ CHOICES = (
     ("show_station", "Station name", {False: "Off", True: "On"}),
     ("show_alerts", "Service alerts", {False: "Off", True: "On"}),
     ("line_alerts", "Alerts along the line", {False: "Off", True: "On"}),
-    ("rotation", "Last line shows", {"auto": "What the real clocks do", "all": "Every train", "unique": "Each route once"}),
+    ("rotation", "Last line shows", {"auto": "Like the real clocks", "all": "Every train", "unique": "Each route once"}),
     ("fetch_all_feeds", "Fetch every feed", {False: "Off", True: "On"}),
 )
 assert tuple(CHOICES[0][2]) == STYLES and set(CHOICES[4][2]) == set(ROTATIONS)
@@ -67,6 +73,7 @@ class Menu:
         self.page = "main"
         self.index = 0  # the selected row of the page
         self.query = ""
+        self.route = ""  # on the stops pages: the route whose stations are listed, if nothing is typed
         self.picker = None
         self.chosen = []  # on the stops pages: the directional stop IDs ticked, in the order to save them
         self.station = None  # on the station page
@@ -103,6 +110,37 @@ class Menu:
         if self.open:
             self.key("escape")
 
+    def choose(self, index, value):
+        """On the main page, give the setting at row index the value at place value among its values."""
+        if self.open and self.page == "main" and 1 <= index <= len(CHOICES):
+            setting, _, names = CHOICES[index - 1]
+            if 0 <= value < len(names):
+                self.index = index
+                self.apply(dataclasses.replace(self.clock.settings, **{setting: list(names)[value]}))
+
+    def browse(self, route):
+        """On the stops pages, list route's stations in order along it; "" lists those with stops ticked."""
+        if self.open and self.page != "main":
+            self.page, self.index, self.query, self.route = "search", 0, "", route
+
+    def open_station(self, index):
+        """On the stops pages, open the station at index in the list of stations."""
+        if self.open and self.page != "main" and 0 <= index < len(self._stations()):
+            self.page, self.index = "search", index
+            self._search_key("enter")
+
+    def tick(self, index):
+        """On the station page, tick or untick the direction at index."""
+        if self.open and self.page == "station" and 0 <= index < len(self._rows()):
+            self.index = index
+            self._station_key("enter")
+
+    def close(self):
+        """Close from any page, putting into effect the stops ticked."""
+        if self.open and self.page != "main":
+            self._leave_stops()
+        self.open, self.page, self.index = False, "main", 0
+
     def scroll(self, rows):
         """Move down by rows (up, if negative), stopping at the ends where the keys would wrap."""
         if self.open:
@@ -115,7 +153,7 @@ class Menu:
             if key in ("enter", "right", " ") and self.clock.static.ready:
                 self.picker = StationPicker(self.clock.static, self.complexes)
                 self.chosen = self._expand(self.clock.settings.stops)
-                self.page, self.index, self.query = "search", 0, ""
+                self.page, self.index, self.query, self.route = "search", 0, "", ""
         elif key in ("left", "right", "enter", " "):
             setting, _, names = CHOICES[self.index - 1]
             values = list(names)
@@ -126,9 +164,7 @@ class Menu:
     def _search_key(self, key):
         stations = self._stations()
         if key == "escape":
-            stops = self._collapse()
-            if self.chosen and set(self.chosen) != set(self._expand(self.clock.settings.stops)):
-                self.apply(dataclasses.replace(self.clock.settings, stops=stops))
+            self._leave_stops()
             self.page, self.index = "main", 0
         elif key == "enter":
             if stations:
@@ -151,6 +187,11 @@ class Menu:
                 self.chosen.remove(stop_id)
             else:
                 self.chosen.append(stop_id)
+
+    def _leave_stops(self):
+        """Put the stops ticked into effect, if they are new and there are some."""
+        if self.chosen and set(self.chosen) != set(self._expand(self.clock.settings.stops)):
+            self.apply(dataclasses.replace(self.clock.settings, stops=self._collapse()))
 
     def _stop(self, stop_id, parent):
         """The picker's Stop for a parent stop ID (parent) or for a direction's, or None if it doesn't have it."""
@@ -185,9 +226,15 @@ class Menu:
         return list(dict.fromkeys(stops))
 
     def _stations(self):
-        """The search page's stations: those found, or with nothing typed, those with stops ticked."""
+        """The search page's stations: those found, or with nothing typed, the route's or those with stops ticked."""
         if self.query.strip():
             return self.picker.search(self.query, MAX_RESULTS)
+        if self.route:
+            return self.picker.line(self.route)
+        return self._ticked()
+
+    def _ticked(self):
+        """The stations with stops ticked."""
         return list(dict.fromkeys(filter(None, map(self.picker.station_for, self.chosen))))
 
     def _directions(self):
@@ -197,8 +244,9 @@ class Menu:
     def _rows(self):
         if self.page == "main":
             settings = self.clock.settings
-            return [row("Station", self._where())] + [
-                row(label, names[getattr(settings, setting)]) for setting, label, names in CHOICES]
+            return [row("Station", self._where(), bullets=self._where_routes())] + [
+                {**row(label, names[getattr(settings, setting)]), "choices": list(names.values()),
+                 "choice": list(names).index(getattr(settings, setting))} for setting, label, names in CHOICES]
         if self.page == "search":
             return [self._station_row(station) for station in self._stations()]
         several = len({stop.name for stop in self.station.stops}) > 1
@@ -212,6 +260,13 @@ class Menu:
         board = self.clock.board()
         return ", ".join(filter(None, (board.station, board.direction))) or ", ".join(self.clock.settings.stops)
 
+    def _where_routes(self):
+        """The routes at the clock's stops, as the board shows them, without an express beside its local."""
+        if not self.clock.static.ready:
+            return ()
+        routes = [route.route for route in self.clock.board().routes]
+        return [route for route in routes if not (route.endswith("X") and route[:-1] in routes)]
+
     def _station_row(self, station):
         # Its directions that are ticked, each said once: "Downtown & Brooklyn" for all three platforms at Union Sq
         ticked = dict.fromkeys(direction.label or direction.stop_id for stop in station.stops
@@ -224,6 +279,7 @@ class Menu:
         """What to draw: see qml/SettingsMenu.qml."""
         rows = self._rows() if self.open else []
         searching = self.open and self.page == "search"
+        stops = self.open and self.page != "main"
         empty = ""
         if searching and not rows:
             empty = NO_MATCH if self.query.strip() else NO_STOPS
@@ -238,4 +294,11 @@ class Menu:
             "index": self.index,
             "keys": KEYS[self.page],
             "back": "Close" if self.page == "main" else "Back",
+            # For browsing on the stops pages: the routes, the one whose stations are listed, how many
+            # stations have stops ticked, and on the station page, the list it was opened from.
+            "routes": [{"route": route, "bullet": bullet_id(route)} for route in self.picker.routes()] if stops else [],
+            "route": self.route,
+            "ticked": len(self._ticked()) if stops else 0,
+            "stations": [self._station_row(station) for station in self._stations()] if self.page == "station" else [],
+            "found": self._found if self.page == "station" else -1,
         }

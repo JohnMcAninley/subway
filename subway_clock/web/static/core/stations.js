@@ -26,6 +26,13 @@ const ABBREVIATIONS = [
 ]
 const WORD_FORMS = new Map(ABBREVIATIONS.flatMap(group => group.map(word => [word, group])))
 
+// Each route's parent stops in order along it (assets/lines.json, from scripts/update_lines.py)
+export const LINES = await (await fetch(new URL("../assets/lines.json", import.meta.url))).json()
+
+// The routes in the order the MTA lists them, trunk line by trunk line: what to browse stations by
+export const ROUTE_ORDER = ["1", "2", "3", "4", "5", "6", "7", "A", "C", "E", "B", "D", "F", "M", "G", "J", "Z", "L",
+                            "N", "Q", "R", "W", "GS", "FS", "H", "SI"]
+
 // A direction trains leave a stop in. stop_id: the directional stop ID, e.g. "635S", or a platform
 // of it, e.g. "235S:1"; label: the MTA's name for the direction, e.g. "Downtown & Brooklyn"; ""
 // if unknown; routes: a platform's routes, empty for the stop's.
@@ -77,9 +84,11 @@ function byName(a, b) {
 // Every station in a gtfs.StaticTables, searchable by name.
 //
 // complexes maps parent stop IDs to complex IDs, by default the bundled
-// list's; a stop it leaves out is a station on its own.
+// list's; a stop it leaves out is a station on its own. lines maps route IDs
+// to their parent stops in order, by default the bundled list's.
 export class StationPicker {
-    constructor(tables, complexes = loadComplexes()) {
+    constructor(tables, complexes = loadComplexes(), lines = LINES) {
+        this._lines = lines
         const grouped = new Map()
         for (const stopId of [...new Set(Object.values(tables.stop_parents))].sort()) {
             if (Object.hasOwn(tables.stop_names, stopId)) {
@@ -146,6 +155,27 @@ export class StationPicker {
         if (nameWords.has(word) || routes.has(word))
             return 2
         return [...nameWords].some(nameWord => nameWord.startsWith(word)) ? 1 : 0
+    }
+
+    // The routes to browse stations by: those with a station here, in the MTA's order, then any others.
+    // An express is left out where its local is here: the 6X's stations are the 6's.
+    routes() {
+        const here = new Set(this.stations.flatMap(station => station.routes))
+        for (const route of [...here]) {
+            if (route.endsWith("X") && here.has(route.slice(0, -1)))
+                here.delete(route)
+        }
+        return [...ROUTE_ORDER.filter(route => here.has(route)),
+                ...[...here].filter(route => !ROUTE_ORDER.includes(route)).sort()]
+    }
+
+    // The stations route stops at, in order along it, then any the bundled order leaves out, by name.
+    line(route) {
+        const stations = (this._lines[route] || []).filter(stopId => this._byStop.has(stopId))
+            .map(stopId => this._byStop.get(stopId))
+        stations.push(...this.stations)
+        return [...new Set(stations.filter(station => station.routes.includes(route)
+                                           || station.routes.includes(route + "X")))]
     }
 
     // The Station a stop ID (directional or parent, or a platform) belongs to, or null.

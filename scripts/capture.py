@@ -15,6 +15,15 @@ browser without a window: Chrome, Chromium or Edge, whichever is found, or
 the one given as --browser.
 
     python scripts/capture.py tests/golden/union-sq-south out.png --web
+
+--keys pictures the settings menu after keys, and taps written name=value as
+the page sends them (see Service.act): choose=ROW,VALUE, browse=ROUTE (browse=
+for the stations ticked), open=INDEX, tick=INDEX and close=. A golden case has
+only the stations its trains stop at; --all-stations gives the menu every
+station in data/'s schedules, as the clock has them.
+
+    python scripts/capture.py tests/golden/union-sq-south out.png --web --all-stations \\
+        --keys "enter enter browse=Q open=10"
 """
 import argparse
 import json
@@ -33,10 +42,21 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from subway_clock.core.clock import Clock  # noqa: E402
-from subway_clock.core.gtfs import StaticTables  # noqa: E402
+from subway_clock.core.gtfs import StaticData, StaticTables  # noqa: E402
 from subway_clock.core.settings import STYLES, Settings  # noqa: E402
 from subway_clock.ui.display import Display, load_fonts  # noqa: E402
 from subway_clock.web.browser import find_browser  # noqa: E402
+
+
+def press(menu, key):
+    """Pass the settings menu a key, or a tap written name=value: see --keys."""
+    name, tapped, value = key.partition("=")
+    if not tapped or not name:
+        menu.key(" " if key == "space" else key)
+        return
+    taps = {"choose": lambda: menu.choose(*map(int, value.split(","))), "browse": lambda: menu.browse(value),
+            "open": lambda: menu.open_station(int(value)), "tick": lambda: menu.tick(int(value)), "close": menu.close}
+    taps[name]()
 
 
 def size(value):
@@ -69,6 +89,8 @@ def capture_web(clock, args):
                 [browser, "--headless", "--hide-scrollbars", "--no-first-run",
                  f"--user-data-dir={profile}", f"--window-size={args.size.width()},{args.size.height()}",
                  "--virtual-time-budget=4000",  # time for the page to ask for the board and draw it
+                 # or the menu's bullets can be missing from the picture, loaded but not yet drawn
+                 "--run-all-compositor-stages-before-draw",
                  f"--screenshot={Path(args.output).resolve()}", f"http://127.0.0.1:{server.server_address[1]}/"],
                 check=True, timeout=120, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -77,7 +99,7 @@ def capture_web(clock, args):
         for _ in range(args.rotate):
             service.rotate()
     for key in args.keys.split():
-        service.menu.key(" " if key == "space" else key)
+        press(service.menu, key)
     shoot()
     return 0
 
@@ -93,7 +115,9 @@ def main():
     parser.add_argument("--rotate", type=int, default=0, help="rotations of the last line first (default 0)")
     parser.add_argument("--keys", default="", metavar="KEYS",
                         help="keys to press first, to picture the settings menu: names or characters with "
-                             "spaces between, e.g. 'enter enter u n i o n'")
+                             "spaces between, e.g. 'enter enter u n i o n', or taps such as browse=Q (see above)")
+    parser.add_argument("--all-stations", action="store_true",
+                        help="give the menu every station in data/'s schedules, not only the case's")
     parser.add_argument("--web", action="store_true", help="draw the web front end, in a browser, instead of Qt's")
     parser.add_argument("--browser", help="with --web, the browser to draw it with (default: one that is found)")
     startup = parser.add_mutually_exclusive_group()
@@ -121,6 +145,8 @@ def main():
     starting = args.loading is not None or args.no_connection or args.loading_trains
     if not starting:
         clock.refresh(now=start)
+    if args.all_stations:
+        clock.static = StaticData(ROOT / "data")  # The board is drawn already, from the case's
 
     # Freeze the clock at the case's time: no live fetches, and every board as at `now`.
     board, rotate = clock.board, clock.rotate
@@ -145,7 +171,7 @@ def main():
         for _ in range(args.rotate):
             display.rotate_last_line()
         for key in args.keys.split():
-            display.menu_model.key(" " if key == "space" else key)
+            press(display.menu_model, key)
         display.menuChanged.emit()
 
     def resize():

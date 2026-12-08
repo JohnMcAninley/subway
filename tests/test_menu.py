@@ -290,3 +290,60 @@ def test_the_wheel_stops_at_the_ends():
     assert menu.view()["index"] == 2
     menu.scroll(99)
     assert menu.view()["index"] == len(CHOICES)
+
+
+def test_a_tap_chooses_a_settings_value():
+    menu, applied = make_menu()
+    view = menu.view()
+    assert [(row["choices"], row["choice"]) for row in view["rows"][1:3]] == [
+        (["Classic", "New", "LED"], 0), (["Off", "On"], 0)]
+    menu.choose(1, 2)
+    assert applied[-1].style == "led" and menu.view()["rows"][1]["choice"] == 2 and menu.view()["index"] == 1
+    menu.choose(1, 3)
+    menu.choose(0, 0)
+    menu.choose(len(CHOICES) + 1, 0)
+    assert len(applied) == 1
+
+
+def test_browsing_a_line_and_ticking_by_tap():
+    menu, applied = make_menu()
+    menu.browse("6")  # Not on the main page
+    assert menu.view()["page"] == "main"
+    menu.click(0)
+    view = menu.view()
+    assert [route["route"] for route in view["routes"]] == ["4", "5", "6", "A", "C", "E", "L"]
+    assert (view["route"], view["ticked"], rows(menu)) == ("", 1, ["28 St"])
+    menu.browse("L")
+    assert rows(menu) == ["14 St / 8 Av", "14 St-Union Sq"]  # 8 Av, then Union Sq: the bundled order
+    menu.open_station(1)
+    view = menu.view()
+    assert (view["page"], view["found"], [row["label"] for row in view["stations"]]) == (
+        "station", 1, ["14 St / 8 Av", "14 St-Union Sq"])
+    menu.tick(1)
+    menu.tick(3)
+    menu.open_station(0)  # The other station in the list, from beside this one
+    assert menu.view()["title"] == "14 St / 8 Av" and menu.view()["found"] == 0
+    menu.tick(9)
+    menu.close()
+    assert not menu.view()["open"] and applied[-1].stops == ["633S", "635S", "L03S"]
+
+
+def test_typing_searches_every_line_and_browsing_clears_it():
+    menu, _ = make_menu()
+    menu.click(0)
+    menu.browse("L")
+    type_in(menu, "28")
+    assert rows(menu) == ["28 St"]
+    menu.browse("L")
+    assert menu.view()["query"] == "" and rows(menu) == ["14 St / 8 Av", "14 St-Union Sq"]
+
+
+def test_closing_with_nothing_ticked_keeps_the_stops():
+    menu, applied = make_menu()
+    menu.click(0)
+    menu.open_station(0)
+    menu.tick(1)  # 28 St downtown, the only stop ticked
+    menu.close()
+    assert not applied and not menu.view()["open"]
+    menu.close()
+    assert not menu.view()["open"]

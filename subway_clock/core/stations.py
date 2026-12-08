@@ -12,6 +12,9 @@ The search is for a picker that narrows as the user types, not for free text:
 every word typed has to start a word of one of the station's names, or be one
 of its routes. So "union" finds 14 St-Union Sq, "86 q" the 86 St on the Q, and
 "west 4th street" finds W 4 St-Wash Sq. It doesn't correct spelling.
+
+A route's stations can also be listed in order along it, for choosing one
+without typing: see StationPicker.line.
 """
 import collections
 import json
@@ -43,6 +46,13 @@ ABBREVIATIONS = [
     {"w", "west"},
 ]
 WORD_FORMS = {word: group for group in ABBREVIATIONS for word in group}
+
+# Each route's parent stops in order along it, from scripts/update_lines.py
+LINES_PATH = STATIONS_PATH.with_name("lines.json")
+
+# The routes in the order the MTA lists them, trunk line by trunk line: what to browse stations by
+ROUTE_ORDER = ("1", "2", "3", "4", "5", "6", "7", "A", "C", "E", "B", "D", "F", "M", "G", "J", "Z", "L",
+               "N", "Q", "R", "W", "GS", "FS", "H", "SI")
 
 
 @dataclass(frozen=True)
@@ -83,6 +93,12 @@ def load_complexes(path=STATIONS_PATH):
         return {stop: station["complex"] for stop, station in json.load(f).items() if "complex" in station}
 
 
+def load_lines(path=LINES_PATH):
+    """Each route's parent stop IDs in order along it, from the bundled list."""
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 def words(text):
     """The words of a name or a query, lower case, without punctuation or ordinal endings ("14th" -> "14")."""
     found = re.findall(r"[a-z0-9]+", text.lower().replace("'", ""))
@@ -98,12 +114,14 @@ class StationPicker:
     """Every station in static (a gtfs.StaticTables), searchable by name.
 
     complexes maps parent stop IDs to complex IDs, by default the bundled
-    list's; a stop it leaves out is a station on its own.
+    list's; a stop it leaves out is a station on its own. lines maps route IDs
+    to their parent stops in order, by default the bundled list's.
     """
 
-    def __init__(self, static, complexes=None):
+    def __init__(self, static, complexes=None, lines=None):
         if complexes is None:
             complexes = load_complexes()
+        self._lines = load_lines() if lines is None else lines
         grouped = collections.defaultdict(list)
         for stop_id in sorted(set(static.stop_parents.values())):
             if stop_id in static.stop_names:
@@ -160,6 +178,22 @@ class StationPicker:
         if word in name_words or word in routes:
             return 2
         return 1 if any(name_word.startswith(word) for name_word in name_words) else 0
+
+    def routes(self):
+        """The routes to browse stations by: those with a station here, in the MTA's order, then any others.
+
+        An express is left out where its local is here: the 6X's stations are the 6's.
+        """
+        here = {route for station in self.stations for route in station.routes}
+        here -= {route for route in here if route.endswith("X") and route[:-1] in here}
+        return [route for route in ROUTE_ORDER if route in here] + sorted(here - set(ROUTE_ORDER))
+
+    def line(self, route):
+        """The stations route stops at, in order along it, then any the bundled order leaves out, by name."""
+        stations = [self._by_stop[stop_id] for stop_id in self._lines.get(route, ()) if stop_id in self._by_stop]
+        stations += self.stations  # by name
+        on = [station for station in stations if route in station.routes or route + "X" in station.routes]
+        return list(dict.fromkeys(on))
 
     def station_for(self, stop_id):
         """The Station a stop ID (directional or parent, or a platform) belongs to, or None."""

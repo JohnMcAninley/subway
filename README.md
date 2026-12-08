@@ -107,8 +107,8 @@ the Python server serves it too, at `http://127.0.0.1:8000/standalone.html`.
 
 Settings are kept in the browser, and can be given in the address, which the menu keeps up to
 date: `?stops=635S,R20S,L03S&style=new` is a whole clock, so each clock wanted can be a
-bookmark. The names are those of `settings.json`. On a phone, tap the clock for the menu, and tap
-the search's line to bring up the keyboard.
+bookmark. The names are those of `settings.json`. On a phone or a touch screen, tap the clock
+for the menu.
 
 The trains come straight from the MTA, which lets a page read its feeds. The schedules don't:
 a page can't read the MTA's schedule zips. So `build_site.py --schedules data` reads them in
@@ -155,21 +155,34 @@ phone's data plan may be worth turning off in the menu.
 
 ## Settings
 
-The settings menu, opened with Enter or M, covers the usual ones: the station,
-the style, the station name, alerts, what the last line shows, and whether to
-fetch every feed. Up and Down move, Left and Right change the setting selected,
-and Esc closes it. Changes show at once and are saved to `settings.json`.
-With a mouse, click the clock to open the menu and a setting to change it; the
-wheel moves up and down, and the button at the top right, or a click beside the
-menu, does what Esc does.
+The settings menu covers the usual ones: the station, the style, the station
+name, alerts, what the last line shows, and whether to fetch every feed.
+Changes show at once and are saved to `settings.json` (in a browser, to the
+browser). It is made for a finger on the clock's own touch screen, and works
+with a mouse and keys too.
 
-"Station" leads to a search: type part of a station's name or one of its routes
-("union", "86 q", "west 4th"), and Enter opens the station found, which lists
-each of its platforms' directions with a box to tick. Tick as many as you like,
-at as many stations as you like. With nothing typed, the search lists the
-stations that have something ticked. Esc goes back a page, and the clock changes
-stops on getting back to the first one; if nothing is ticked it keeps the stops
-it had.
+Tap (or click) the clock to open it. It fills the screen: the station on the
+left, and each setting with all its values beside it, so one tap chooses one.
+"Done" closes it, and so does leaving it alone for a minute, as nobody stands at
+a clock on a wall to close it. On an upright screen the same parts are stacked.
+
+"Change" leads to the stations. Tap a route's bullet for its stations in order
+along the line, north to south (`subway_clock/assets/lines.json`), drag the list
+to scroll it, and tap a station to open it beside the list (below it, upright),
+with a box to tick for each direction of each of its platforms. Tick as many as
+you like, at as many stations as you like; "Yours" lists the stations that have
+something ticked. The clock changes stops on leaving the stations, by "Settings",
+"Done" or by itself; if nothing is ticked it keeps the stops it had.
+
+With keys: Enter or M opens it, Up and Down move, Left and Right change the
+setting selected, Enter opens a page or ticks a box, and Esc goes back a page
+and closes it. Typing on the stations page searches every line by name or route
+("union", "86 q", "west 4th"), and Backspace takes it back. A mouse can drag a
+list, or turn it with the wheel.
+
+For now the panel first made for arrow keys is kept beside it, to compare: the
+"Old menu" button changes to it, and its "Touch menu" button back. The browser
+remembers which, and `?menu=old` in the address asks for it.
 
 Everything is in `settings.json` (or the `--settings` path), which can also be
 edited by hand. Any setting left out uses its default, and the file is
@@ -263,7 +276,9 @@ OS) packages.
 
 `scripts/capture.py` draws a golden case to a PNG, in any style and size
 (and with `--station`, the station header), without the live feeds, and with `--loading 42`,
-`--no-connection` or `--loading-trains` what a start shows before it has trains; the pictures above were made with it. Qt only prints
+`--no-connection` or `--loading-trains` what a start shows before it has trains; the pictures above were made with it.
+`--keys` opens the settings menu first, with keys or taps (`enter enter browse=Q open=10`), and
+`--all-stations` gives it every station in `data/` rather than the golden case's few. Qt only prints
 QML warnings to the terminal with `QT_FORCE_STDERR_LOGGING=1` set.
 
 With `--web` the picture is of the web page instead, drawn by Chrome, Chromium or Edge without a
@@ -272,8 +287,8 @@ classic style's ticker, which doesn't move there, and a window narrower than abo
 which those browsers don't allow.
 
 `tests/test_js_core.py` runs the JavaScript core in the same browser, without a window, on every
-golden case, and checks it against the Python core on scripts of keys for the settings menu and
-queries for the station search; with the schedules in `data/`, also that it reads them into the
+golden case, and checks it against the Python core on scripts of keys and taps for the settings
+menu, queries for the station search and each route's stations in order; with the schedules in `data/`, also that it reads them into the
 same tables. It is skipped if no browser is found. Node isn't needed.
 
 ## Layout
@@ -287,8 +302,10 @@ same tables. It is skipped if no browser is found. Node isn't needed.
   the page is served `ui/qml/Styles.js`, `Messages.js` and `LedFont.js` themselves. `page.js`
   draws whatever core it is given: the server's (`main.js`), or the JavaScript port in
   `static/core` (`standalone.js`), a module for each of the Python core's and the menu's.
-- `subway_clock/assets/`: route bullets, the Roboto font, and the direction labels,
-  boroughs and complexes (`stations.json`, regenerated by `scripts/update_stations.py`).
+- `subway_clock/assets/`: route bullets, the Roboto font, the direction labels,
+  boroughs and complexes (`stations.json`, regenerated by `scripts/update_stations.py`), and
+  each route's stations in order (`lines.json`, regenerated from the schedules in `data/` by
+  `scripts/update_lines.py`).
 - `tests/`: run with `pytest`. `tests/golden/` holds golden cases (captured live feeds and the
   boards they must produce), which double as the spec for other implementations of the core; see
   [tests/golden/README.md](tests/golden/README.md).
