@@ -127,10 +127,16 @@ seconds of each other.
   `human_readable_active_period`). It left out alerts for its routes starting
   4 days or more away, so ours lists those starting within a day, soonest
   first, when nothing is in effect. The two it showed were about stops
-  further up the line in the Bronx, not 125 St; ours, which takes only alerts
-  naming the clock's stops or whole routes, leaves those out (and at 125 St
-  that evening listed a 6 express running local, starting at 1 pm, which the
-  real screen didn't, perhaps for want of room).
+  further up the line in the Bronx, not 125 St. The feed has a list of
+  stations for each alert, besides the stops it is about (field 10 of the
+  MTA's extension): "Downtown [1] skips 125 St" lists 96 St to 242 St
+  southbound, where riders would be headed there. Both alerts the screen
+  showed list 125 St, and are the soonest that do; a 6 express running local,
+  which names 125 St itself but starts later, came third and didn't fit.
+  Route-wide delays list no stations. With the `line_alerts` setting ("Alerts
+  along the line" in the menu) ours counts the list too, and at 125 St then
+  shows what the real screen did. Off by default until another station bears
+  it out, for alerts in effect as well as upcoming.
 - When two screens are paired, the right one shows the next train's stops as
   a strip map. Out of scope here.
 

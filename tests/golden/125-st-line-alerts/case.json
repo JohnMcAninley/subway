@@ -1,0 +1,45 @@
+{
+  "description": "125 St (4/5/6) as in 125-st-upcoming-alerts, with line_alerts: the planned work the MTA lists for 125 St though it skips stops in the Bronx, as the real screen showed it.",
+  "captured_at": "2026-12-08T02:40:02+00:00",
+  "settings": {
+    "stops": [
+      "621"
+    ],
+    "style": "new",
+    "line_alerts": true
+  },
+  "steps": [
+    {
+      "action": "refresh",
+      "now": 1796697602
+    },
+    {
+      "action": "grouped",
+      "grouped": true
+    },
+    {
+      "action": "lines",
+      "lines": 4
+    },
+    {
+      "action": "board",
+      "now": 1796697602
+    },
+    {
+      "action": "lines",
+      "lines": 6
+    },
+    {
+      "action": "board",
+      "now": 1796697607
+    },
+    {
+      "action": "refresh",
+      "now": 1796697662
+    },
+    {
+      "action": "board",
+      "now": 1796697662
+    }
+  ]
+}

@@ -464,6 +464,16 @@ def test_upcoming_alerts_start_within_a_day_soonest_first():
                        show_alerts=False).board(now=NOW).upcoming == ()
 
 
+def test_line_alerts_adds_the_alerts_listed_for_the_station():
+    # As at 125 St: Bronx stops skipped, listed for 125 St, which the alert doesn't name
+    skips = alert("a", "Manhattan-bound [6] skips Buhre Av", ("6", "601", 1), listed=[("6", "633", 1)])
+    elsewhere = alert("b", "[6] skips 23 St", ("6", "634", None), listed=[("6", "635", 1)])
+    uptown = alert("c", "Uptown [6] skips Buhre Av", ("6", "601", 0), listed=[("6", "633", 0)])
+    assert texts(alert_clock(skips, elsewhere, uptown).messages(NOW)) == ()
+    assert texts(alert_clock(skips, elsewhere, uptown, line_alerts=True).messages(NOW)) == (
+        "Manhattan-bound [6] skips Buhre Av",)
+
+
 def test_alerts_happening_now_come_before_planned_work_and_repeats_are_dropped():
     clock = alert_clock(alert("lmm:planned_work:1", "Planned", ("6", "", None)),
                         alert("lmm:alert:2:26", "Delays", ("6", "", None)),

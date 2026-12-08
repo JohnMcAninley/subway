@@ -16,6 +16,7 @@ export const DEFAULTS = Object.freeze({
     rotation: "auto",
     fetch_all_feeds: true,
     show_alerts: true,
+    line_alerts: false,
     show_station: false,
     departed_seconds: 300,
     refresh_seconds: 10,

@@ -220,7 +220,9 @@ as last fetched:
   `Planned - Stops Skipped`, and whose field 8 says when it is in effect in
   words: a message like `header_text`, whose `en` translation, with each run
   of whitespace replaced by one space, is the alert's period text ("Dec 8 -
-  11, Tue to Fri, 9:45 AM to 3:30 PM"). Any of them may be missing.
+  11, Tue to Fri, 9:45 AM to 3:30 PM"). Its field 10, repeated, lists the
+  stations the MTA also gives the alert for, each an `EntitySelector` like
+  those in `informed_entity`. Any of them may be missing.
 - An alert is active if it has no `active_period`, or `start <= now` and
   (`end` is 0 or missing, or `now < end`) for one of them.
 - Call the settings stops' (parent, direction) pairs the shown platforms: a
@@ -234,6 +236,8 @@ as last fetched:
     trains"), and it covers the direction of some shown platform. If it has
     no `direction_id`, that goes by the alert's text at that platform: see
     below.
+  With `line_alerts` on (it is off by default), the entities listed in field
+  10 count too, after the `informed_entity` ones, by the same rules.
   The alert's routes are the `route_id`s of the entities that make it
   relevant, in the order they first appear in the alert.
 - A message has the alert's `text`, and:

@@ -269,7 +269,7 @@ export class Clock {
         const pairs = [...shown.keys()].map(pair => pair.split(" "))
         const routes = new Set([...this.static.routes_for(this.settings.stops), ...onBoard])
         const affected = new Set()
-        for (const [route, stop, direction] of alert.affects) {
+        for (const [route, stop, direction] of alert.affects.concat(this.settings.line_alerts ? alert.listed : [])) {
             if (stop) {
                 const keys = [...(direction || "NS")].map(d => parents.parent(stop) + " " + d)
                 if (keys.some(key => shown.has(key) && (shown.get(key) === null || shown.get(key).has(route))))

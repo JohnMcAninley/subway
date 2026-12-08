@@ -670,7 +670,7 @@ img {
 /* A lone bullet has its title beside it */
 .new-portrait .alert .about.beside {
     display: flex;
-    align-items: center;
+    align-items: flex-start;  /* level with the title, any dates under it below */
     gap: calc(var(--p) * 14);
 }
 

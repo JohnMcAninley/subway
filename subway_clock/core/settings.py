@@ -40,6 +40,10 @@ class Settings:
     fetch_all_feeds: bool = True
     # Show the MTA's service alerts for the stops and their routes (another 500 KB every 2 minutes).
     show_alerts: bool = True
+    # Also show the alerts the MTA lists for the stops' stations though they are about stops
+    # further along the line, such as Bronx stops skipped, at 125 St: as the real screens
+    # seem to (docs/references.md). Off until more screens bear it out.
+    line_alerts: bool = False
     # Head the screen as the sign over a station entrance does: the station's name, the
     # bullets of the routes that stop there, and the direction if the stops share one.
     # A platform clock doesn't need to say where it is; one at home does.

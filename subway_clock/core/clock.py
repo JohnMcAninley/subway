@@ -281,6 +281,9 @@ class Clock:
         or names as a whole when they serve the stops (and it isn't only about
         trains headed the other way).
 
+        With settings.line_alerts, the stations the MTA also lists the alert for count as
+        stops it names.
+
         on_board: the routes of the trains the board can show, which may include rerouted ones
         """
         parents = self.static.stop_parents
@@ -296,7 +299,7 @@ class Clock:
                 shown[key] = None if before is None or not platform else before | set(platform["routes"])
         routes = set(self.static.routes_for(self.settings.stops)) | on_board
         affected = {}
-        for route, stop, direction in alert.affects:
+        for route, stop, direction in alert.affects + (alert.listed if self.settings.line_alerts else ()):
             if stop:
                 keys = [(parents.get(stop, stop), d) for d in direction or "NS"]
                 if any(key in shown and (shown[key] is None or route in shown[key]) for key in keys):

@@ -37,12 +37,13 @@ def feed(*trips):
     return message
 
 
-def alert(alert_id, text, *affects, periods=(), kind="", updated=0):
+def alert(alert_id, text, *affects, periods=(), kind="", updated=0, listed=()):
     """An alert; affects is (route_id, stop_id, direction_id or None), ...; periods is [(start, end), ...].
 
-    kind and updated are the MTA's own alert type and when it last changed the alert.
+    kind and updated are the MTA's own alert type and when it last changed the alert; listed is
+    the stations it also lists the alert for, (route_id, stop_id, direction_id), ...
     """
-    return (alert_id, text, affects, periods, kind, updated)
+    return (alert_id, text, affects, periods, kind, updated, listed)
 
 
 def varint(value):
@@ -54,10 +55,16 @@ def varint(value):
     return bytes(encoded) + bytes([value])
 
 
-def mercury_alert(kind, updated):
-    """The MTA's extension to an alert, as it is in the feed: field 1001, a message with these two among its fields."""
+def mercury_alert(kind, updated, listed=()):
+    """The MTA's extension to an alert, as it is in the feed: field 1001, a message with these among its fields."""
     kind = kind.encode()
     fields = varint(2 << 3) + varint(int(updated)) + varint(3 << 3 | 2) + varint(len(kind)) + kind
+    for route_id, stop_id, direction_id in listed:
+        selector = gtfs_realtime_pb2.EntitySelector(agency_id="MTASBWY", route_id=route_id, stop_id=stop_id)
+        if direction_id is not None:
+            selector.direction_id = direction_id
+        data = selector.SerializeToString()
+        fields += varint(10 << 3 | 2) + varint(len(data)) + data
     return varint(1001 << 3 | 2) + varint(len(fields)) + fields
 
 
@@ -72,10 +79,10 @@ def nyct_stop_time(scheduled, actual):
 
 def alerts_feed(*alerts):
     message = feed()
-    for alert_id, text, affects, periods, kind, updated in alerts:
+    for alert_id, text, affects, periods, kind, updated, listed in alerts:
         entity = message.entity.add(id=alert_id)
-        if kind or updated:
-            entity.alert.MergeFromString(mercury_alert(kind, updated))
+        if kind or updated or listed:
+            entity.alert.MergeFromString(mercury_alert(kind, updated, listed))
         entity.alert.header_text.translation.add(language="en", text=text)
         entity.alert.header_text.translation.add(language="en-html", text=f"<p>{text}</p>")
         for route_id, stop_id, direction_id in affects:

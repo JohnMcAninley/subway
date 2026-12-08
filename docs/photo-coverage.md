@@ -54,6 +54,10 @@ and what has been seen of each.
 | Shuttles and Staten Island | terminal over the borough | none | 42 St, Franklin Av and Rockaway shuttles, the SIR |
 | Grouped headings | the platform's direction label, "Uptown" or "Downtown" alone | "Downtown" at 125 St (twice), where the label is "Downtown & Brooklyn" | another grouped screen in Manhattan, uptown |
 
+Alerts: does the `line_alerts` setting (alerts the MTA lists for a station
+though they are about stops further along) match what other screens show,
+for alerts in effect too? Seen once, at 125 St, for upcoming ones.
+
 Notes we can't work out from the feeds, not yet in:
 
 - [ ] an A or E to the airport: the plane and "JFK"

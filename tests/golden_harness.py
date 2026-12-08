@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from subway_clock.core.clock import Clock  # noqa: E402
-from subway_clock.core.feeds import ALERTS_URL, ALL_FEED_URLS, fetch_feed  # noqa: E402
+from subway_clock.core.feeds import ALERTS_URL, ALL_FEED_URLS, fetch_feed, get_alerts  # noqa: E402
 from subway_clock.core.gtfs import StaticTables, split_track  # noqa: E402
 from subway_clock.core.settings import Settings  # noqa: E402
 
@@ -115,6 +115,12 @@ CASES = {
                        "\"The Bronx\" and \"Downtown\", captured the evening before planned work that skips "
                        "stops, which is upcoming.",
         "settings": {"stops": ["621"], "style": "new"},
+        "steps": portrait_steps,
+    },
+    "125-st-line-alerts": {
+        "description": "125 St (4/5/6) as in 125-st-upcoming-alerts, with line_alerts: the planned work the "
+                       "MTA lists for 125 St though it skips stops in the Bronx, as the real screen showed it.",
+        "settings": {"stops": ["621"], "style": "new", "line_alerts": True},
         "steps": portrait_steps,
     },
     "union-sq-south-alerts-new": {
@@ -222,7 +228,8 @@ def capture(names):
             (case_dir / "feeds" / f"{feed_name(url)}.pb").write_bytes(trimmed.SerializeToString())
 
         if settings.show_alerts:
-            # Keep alerts for the case's stops, or for whole routes scheduled or running there.
+            # Keep alerts for the case's stops, or for whole routes scheduled or running there, and
+            # with line_alerts those listed for the stops' stations.
             case_parents = {static.stop_parents.get(s, s) for s in stops}
             routes = set(static.routes_for(stops))
             for url in feeds:
@@ -231,9 +238,11 @@ def capture(names):
                 routes.update(e.trip_update.trip.route_id for e in trimmed.entity)
             trimmed = gtfs_realtime_pb2.FeedMessage()
             trimmed.header.CopyFrom(alerts.header)
+            listed = {a.id: a.listed for a in get_alerts(alerts)} if settings.line_alerts else {}
             for entity in alerts.entity:
                 if any(e.stop_id in case_parents or (not e.stop_id and e.route_id in routes)
-                       for e in entity.alert.informed_entity):
+                       for e in entity.alert.informed_entity) or any(
+                        static.stop_parents.get(stop, stop) in case_parents for _, stop, _ in listed.get(entity.id, ())):
                     trimmed.entity.add().CopyFrom(entity)
             (case_dir / "feeds" / "subway-alerts.pb").write_bytes(trimmed.SerializeToString())
 

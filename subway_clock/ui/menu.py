@@ -23,10 +23,11 @@ CHOICES = (
     ("style", "Style", {"classic": "Classic", "new": "New", "led": "LED"}),
     ("show_station", "Station name", {False: "Off", True: "On"}),
     ("show_alerts", "Service alerts", {False: "Off", True: "On"}),
+    ("line_alerts", "Alerts along the line", {False: "Off", True: "On"}),
     ("rotation", "Last line shows", {"auto": "What the real clocks do", "all": "Every train", "unique": "Each route once"}),
     ("fetch_all_feeds", "Fetch every feed", {False: "Off", True: "On"}),
 )
-assert tuple(CHOICES[0][2]) == STYLES and set(CHOICES[3][2]) == set(ROTATIONS)
+assert tuple(CHOICES[0][2]) == STYLES and set(CHOICES[4][2]) == set(ROTATIONS)
 
 BOROUGHS = {"M": "Manhattan", "Bk": "Brooklyn", "Q": "Queens", "Bx": "The Bronx", "SI": "Staten Island"}
 

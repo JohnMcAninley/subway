@@ -92,6 +92,9 @@ class Alert:
     toward: tuple[str, ...] = ()  # where its text says the trains are headed: see headings()
     # When it is in effect, in words, e.g. "Dec 8 - 11, Tue to Fri, 9:45 AM to 3:30 PM"; "" if not given
     period_text: str = ""
+    # The stations the MTA also lists it for, further along the line from the stops it is about,
+    # as (route_id, parent stop ID, "N" or "S"); see settings.line_alerts
+    listed: tuple[tuple[str, str, str], ...] = ()
 
     def active(self, now):
         return not self.periods or any(start <= now and (not end or now < end) for start, end in self.periods)
@@ -132,6 +135,9 @@ MERCURY_ALERT = 1001
 MERCURY_UPDATED_AT = 2
 MERCURY_ALERT_TYPE = 3
 MERCURY_ACTIVE_PERIOD_TEXT = 8  # a TranslatedString: translations (1) of text (1) and language (2)
+# Stations it is also listed for, each an EntitySelector: those further along the line where riders
+# are headed for the stops it is about ("Downtown [1] skips 125 St" lists 96 St to 242 St southbound)
+MERCURY_LISTED_STATIONS = 10
 
 _COMPASS = {"uptown": "N", "northbound": "N", "downtown": "S", "southbound": "S"}
 # "Uptown", "southbound" and so on, or a place before "-bound": "Coney Island-bound". Not
@@ -183,16 +189,19 @@ def get_alerts(feed):
             continue
         affects = tuple((e.route_id, e.stop_id, ("N", "S")[e.direction_id] if e.HasField("direction_id") else "")
                         for e in alert.informed_entity)
-        kind, updated, period_text = "", 0, ""
+        kind, updated, period_text, listed = "", 0, "", []
         for data in _unknown(alert, MERCURY_ALERT):
             mercury = empty_pb2.Empty.FromString(data)  # Every field of it is unknown to Empty
             kind = next((value.decode("utf-8") for value in _unknown(mercury, MERCURY_ALERT_TYPE)), "")
             updated = next(iter(_unknown(mercury, MERCURY_UPDATED_AT)), 0)
+            for data in _unknown(mercury, MERCURY_LISTED_STATIONS):
+                e = gtfs_realtime_pb2.EntitySelector.FromString(data)
+                listed.append((e.route_id, e.stop_id, ("N", "S")[e.direction_id] if e.HasField("direction_id") else ""))
             for period in _unknown(mercury, MERCURY_ACTIVE_PERIOD_TEXT):
                 for translation in _unknown(empty_pb2.Empty.FromString(period), 1):
                     translation = empty_pb2.Empty.FromString(translation)
                     if b"en" in _unknown(translation, 2):
                         period_text = b"".join(_unknown(translation, 1)).decode("utf-8")
         alerts.append(Alert(entity.id, text, tuple((p.start, p.end) for p in alert.active_period), affects,
-                            kind, updated, headings(text), " ".join(period_text.split())))
+                            kind, updated, headings(text), " ".join(period_text.split()), tuple(listed)))
     return alerts

@@ -10,12 +10,13 @@ export const CHOICES = [
     ["style", "Style", new Map([["classic", "Classic"], ["new", "New"], ["led", "LED"]])],
     ["show_station", "Station name", new Map([[false, "Off"], [true, "On"]])],
     ["show_alerts", "Service alerts", new Map([[false, "Off"], [true, "On"]])],
+    ["line_alerts", "Alerts along the line", new Map([[false, "Off"], [true, "On"]])],
     ["rotation", "Last line shows", new Map([["auto", "What the real clocks do"], ["all", "Every train"],
                                              ["unique", "Each route once"]])],
     ["fetch_all_feeds", "Fetch every feed", new Map([[false, "Off"], [true, "On"]])],
 ]
 console.assert(String([...CHOICES[0][2].keys()]) === String(STYLES)
-               && String([...CHOICES[3][2].keys()].sort()) === String([...ROTATIONS].sort()))
+               && String([...CHOICES[4][2].keys()].sort()) === String([...ROTATIONS].sort()))
 
 const BOROUGHS = { M: "Manhattan", Bk: "Brooklyn", Q: "Queens", Bx: "The Bronx", SI: "Staten Island" }
 

@@ -32,10 +32,13 @@ const TRIP_UPDATE = {
 // The MTA's extension to GTFS-realtime alerts ("Mercury"): field 1001 of an alert, a message
 // whose own fields include these.
 const TRANSLATED = { translation: [1, [{ text: [1, "string"], language: [2, "string"] }]] }
-const MERCURY = { updated_at: [2, "int"], alert_type: [3, "string"], human_readable_active_period: [8, TRANSLATED] }
+const SELECTOR = { route_id: [2, "string"], stop_id: [5, "string"], direction_id: [6, "int?"] }
+// Field 10 lists the stations it is also shown at: see MERCURY_LISTED_STATIONS in core/feeds.py.
+const MERCURY = { updated_at: [2, "int"], alert_type: [3, "string"], human_readable_active_period: [8, TRANSLATED],
+                  listed: [10, [SELECTOR]] }
 const ALERT = {
     active_period: [1, [{ start: [1, "int"], end: [2, "int"] }]],
-    informed_entity: [5, [{ route_id: [2, "string"], stop_id: [5, "string"], direction_id: [6, "int?"] }]],
+    informed_entity: [5, [SELECTOR]],
     header_text: [10, { translation: [1, [{ text: [1, "string"], language: [2, "string"] }]] }],
     mercury: [1001, MERCURY],
 }
@@ -115,8 +118,9 @@ export class Alert {
     // updated: POSIX time it was last changed; 0 if not given
     // toward: where its text says the trains are headed: see headings()
     // period_text: when it is in effect, in words, e.g. "Dec 8 - 11, Tue to Fri, 9:45 AM to 3:30 PM"; "" if not given
-    constructor(id, text, periods, affects, kind = "", updated = 0, toward = [], period_text = "") {
-        Object.assign(this, { id, text, periods, affects, kind, updated, toward, period_text })
+    // listed: the stations the MTA also lists it for, as affects: see core/feeds.py
+    constructor(id, text, periods, affects, kind = "", updated = 0, toward = [], period_text = "", listed = []) {
+        Object.assign(this, { id, text, periods, affects, kind, updated, toward, period_text, listed })
     }
 
     active(now) {
@@ -185,13 +189,15 @@ export function getAlerts(feed) {
         text = text.split(/\s+/).filter(Boolean).join(" ")
         if (!text)
             continue
-        const affects = alert.informed_entity.map(e => [e.route_id, e.stop_id, e.direction_id === null ? "" : "NS"[e.direction_id]])
+        const selected = e => [e.route_id, e.stop_id, e.direction_id === null ? "" : "NS"[e.direction_id]]
+        const affects = alert.informed_entity.map(selected)
+        const listed = alert.mercury ? alert.mercury.listed.map(selected) : []
         const kind = alert.mercury ? alert.mercury.alert_type : ""
         const updated = alert.mercury ? alert.mercury.updated_at : 0
         const period = alert.mercury && alert.mercury.human_readable_active_period
         const periodText = ((period ? period.translation : []).find(t => t.language === "en") || { text: "" }).text
         alerts.push(new Alert(entity.id, text, alert.active_period.map(p => [p.start, p.end]), affects, kind, updated,
-                              headings(text), periodText.split(/\s+/).filter(Boolean).join(" ")))
+                              headings(text), periodText.split(/\s+/).filter(Boolean).join(" "), listed))
     }
     return alerts
 }
