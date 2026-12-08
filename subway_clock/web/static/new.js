@@ -237,6 +237,23 @@ function portraitAlert() {
     return { element, set }
 }
 
+// What the portrait screens say when there are no alerts: a check mark and "No active
+// alerts" over the bullets of the station's routes, beside where to find out more (33 St).
+function portraitAllClear() {
+    const marks = el("span", "bullets")
+    const element = el("div", "alert all-clear", el("div", "rule"), el("div", "columns",
+        el("div", "about", el("div", "title", el("span", "check", "✓"), el("span", "", "No active alerts")),
+           el("div", "marks", marks)),
+        el("div", "text", "Visit mta.info for service information for other lines or to plan your trip")))
+
+    function set(routes) {
+        setBullets(marks, routes.slice(0, 6).map(route => route.bullet))
+        marks.hidden = routes.length === 0
+    }
+
+    return { element, set }
+}
+
 // The portrait screens in station entrances and mezzanines: the time, a card
 // per train (under a heading per direction when there is more than one), and
 // the service alerts at the bottom. When no trains are coming, the alert
@@ -251,10 +268,9 @@ export function newPortraitBoard(root) {
     const notice = newNotice(false)
     notice.element.classList.add("startup")
     const filling = noService()
-    const alerts = el("div", "alerts")
+    const alerts = el("div", "alerts"), allClear = portraitAllClear(), more = el("div", "more", "Visit mta.info for more")
     root.append(header, entrance, el("div", "below", trains, notice.element, filling.element),
-                el("div", "alert-panel", el("div", "caption", "Happening now"), alerts,
-                       el("div", "more", "Visit mta.info for more")))
+                el("div", "alert-panel", el("div", "caption", "Happening now"), alerts, allClear.element, more))
     const alertPanel = alerts.parentElement
     const setTrains = list(trains, portraitEntry)
     const setAlerts = list(alerts, portraitAlert)
@@ -275,8 +291,10 @@ export function newPortraitBoard(root) {
         const rowHeight = unit * 165
         const entranceHeight = state.showStation && drawn.routes.length > 0 ? unit * 76 : 0
         const top = unit * 105 + entranceHeight
-        // Trains fill about the top half, as on the real screens: 5 lines at 9:16.
-        board.lines = Math.max(2, Math.min(8, Math.floor((height * 0.52 - top) / rowHeight)))
+        // Trains fill about the top half, as on the real screens: at 9:16, 5 lines over
+        // alerts (Union Sq) and 6 when there are none (33 St).
+        const alerting = drawn.stale || drawn.messages.length > 0
+        board.lines = Math.max(2, Math.min(8, Math.floor((height * (alerting ? 0.52 : 0.6) - top) / rowHeight)))
         vars(root, { p: unit, u: rowHeight })
 
         // The station's name shrinks to fit beside the time, down to a point
@@ -311,7 +329,12 @@ export function newPortraitBoard(root) {
             .concat(drawn.messages.filter(message => message !== fills).map(message => ({
                 title: message.title || (message.planned ? "Planned work" : "Service change"), text: message.text,
                 routes: message.routes })))
-        alertPanel.hidden = shown.length === 0
+        // With none, the panel says so, if the clock is showing alerts at all
+        const clear = shown.length === 0 && !fills && !!state.showAlerts && state.startup.state === "ready"
+        alertPanel.hidden = shown.length === 0 && !clear
+        allClear.element.hidden = !clear
+        more.hidden = clear
+        allClear.set(drawn.routes)
         setAlerts(shown.slice(0, room))
     }
 

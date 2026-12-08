@@ -403,7 +403,7 @@ export class Clock {
         ahead = ahead.length && ahead[ahead.length - 1] ? ahead.filter(Boolean) : []
         const [head, detail] = headline(label, tables.borough(pred.stop_id), ahead, name)
         return Row(number, pred.route_id, bulletId(pred.route_id), name, label, head, detail,
-                   Math.max(0, Math.trunc(seconds / 60)), seconds < 60)
+                   Math.max(0, Math.floor(seconds / 60 + 0.5)), seconds < 30)  // to the nearest minute, as core/clock.py
     }
 }
 

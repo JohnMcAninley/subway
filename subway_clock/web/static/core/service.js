@@ -166,6 +166,7 @@ export class Service {
             board: this.clock.board(),
             startup: this.startup,
             showStation: this.clock.settings.show_station,
+            showAlerts: this.clock.settings.show_alerts,
             menu: this.menu.view(),
         }
     }

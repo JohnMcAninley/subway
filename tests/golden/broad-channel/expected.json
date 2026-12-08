@@ -112,7 +112,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan",
         "detail": "Broad Channel",
-        "minutes": 12,
+        "minutes": 13,
         "arriving": false
       }
     ],
@@ -157,7 +157,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan",
         "detail": "Inwood-207 St",
-        "minutes": 15,
+        "minutes": 16,
         "arriving": false
       }
     ],
@@ -202,7 +202,7 @@
         "direction": "Rockaways",
         "headline": "Rockaway Park-Beach 116 St",
         "detail": "Queens",
-        "minutes": 6,
+        "minutes": 7,
         "arriving": false
       }
     ],

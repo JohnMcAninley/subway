@@ -119,7 +119,7 @@
         "direction": "Uptown & The Bronx",
         "headline": "Uptown & The Bronx",
         "detail": "149 St-Hostos",
-        "minutes": 1,
+        "minutes": 2,
         "arriving": false
       }
     ],
@@ -604,8 +604,8 @@
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
         "detail": "Crown Hts-Utica Av",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       }
     ],
     "stale": false,
@@ -701,8 +701,8 @@
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
         "detail": "Crown Hts-Utica Av",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       }
     ],
     "stale": false,
@@ -798,8 +798,8 @@
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
         "detail": "Crown Hts-Utica Av",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       }
     ],
     "stale": false,
@@ -895,8 +895,8 @@
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
         "detail": "Crown Hts-Utica Av",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       }
     ],
     "stale": false,
@@ -992,8 +992,8 @@
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
         "detail": "Crown Hts-Utica Av",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       }
     ],
     "stale": false,

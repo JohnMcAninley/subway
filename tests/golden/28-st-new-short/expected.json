@@ -11,7 +11,7 @@
         "direction": "Downtown",
         "headline": "Downtown",
         "detail": "Brooklyn Bridge",
-        "minutes": 9,
+        "minutes": 10,
         "arriving": false
       },
       {
@@ -22,7 +22,7 @@
         "direction": "Downtown",
         "headline": "Downtown",
         "detail": "Brooklyn Bridge",
-        "minutes": 18,
+        "minutes": 19,
         "arriving": false
       }
     ],
@@ -71,7 +71,7 @@
         "direction": "Downtown",
         "headline": "Downtown",
         "detail": "Brooklyn Bridge",
-        "minutes": 18,
+        "minutes": 19,
         "arriving": false
       }
     ],
@@ -120,7 +120,7 @@
         "direction": "Downtown",
         "headline": "Downtown",
         "detail": "Brooklyn Bridge",
-        "minutes": 18,
+        "minutes": 19,
         "arriving": false
       }
     ],
@@ -169,7 +169,7 @@
         "direction": "Downtown",
         "headline": "Downtown",
         "detail": "Brooklyn Bridge",
-        "minutes": 18,
+        "minutes": 19,
         "arriving": false
       }
     ],
@@ -218,7 +218,7 @@
         "direction": "Downtown",
         "headline": "Downtown",
         "detail": "Brooklyn Bridge",
-        "minutes": 18,
+        "minutes": 19,
         "arriving": false
       }
     ],
@@ -256,7 +256,7 @@
         "direction": "Downtown",
         "headline": "Downtown",
         "detail": "Brooklyn Bridge",
-        "minutes": 8,
+        "minutes": 9,
         "arriving": false
       },
       {
@@ -267,7 +267,7 @@
         "direction": "Downtown",
         "headline": "Downtown",
         "detail": "Brooklyn Bridge",
-        "minutes": 17,
+        "minutes": 18,
         "arriving": false
       }
     ],
@@ -305,7 +305,7 @@
         "direction": "Downtown",
         "headline": "Downtown",
         "detail": "Brooklyn Bridge",
-        "minutes": 5,
+        "minutes": 6,
         "arriving": false
       },
       {
@@ -316,7 +316,7 @@
         "direction": "Downtown",
         "headline": "Downtown",
         "detail": "Brooklyn Bridge",
-        "minutes": 14,
+        "minutes": 15,
         "arriving": false
       }
     ],

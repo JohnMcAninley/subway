@@ -27,6 +27,8 @@ clocks with a strip), **LED** (the dot-matrix signs).
 | `dekalb-av-portrait-south.jpg` | DeKalb Av | south | portrait | Oct 2026 | R, B, Q: six trains, the last at 16 min |
 | `14st-union-sq-portrait-downtown.jpg` | 14 St-Union Sq (N/Q/R/W) | downtown | portrait | 7 Dec 2026, 12:10:05 | N, Q, W, R, N at 1, 3, 3, 6, 6 min: "Downtown & Brooklyn" over "Coney Island" and "Bay Ridge-95 St", a W "Downtown" over "Whitehall St"; two alerts under "Happening now" |
 | `14st-union-sq-ours-downtown.jpg` | 14 St-Union Sq (N/Q/R/W) | downtown | ours, on John's phone | 7 Dec 2026, 12:10:08 | Q, R, N, Q at 0, 0, 0, 3 min, "Bay Ridge" where the real one says "Bay Ridge-95 St"; no W; the same two alerts |
+| `33st-portrait-uptown.jpg` | 33 St (6) | uptown | portrait | 7 Dec 2026, 20:51:10 | Six 6 trains at 1, 6, 12, 16, 21, 26 min, all "Uptown & The Bronx" over Pelham Bay Park or Parkchester; "No active alerts" with a check mark |
+| `33st-ours-uptown.jpg` | 33 St (6) | uptown | ours, on John's phone | 7 Dec 2026, 20:51:05 | Four trains at 1, 5, 11, 16 min, the same headings; no alerts panel |
 | `36st-bk-portrait-manhattan.jpg` | 36 St (Brooklyn) | Manhattan | portrait | Oct 2026 | D, R, N all "Manhattan"; five trains with room for a sixth, the last at 16 min |
 
 Seen before the log was kept (in `docs/references.md`): a 2 at Franklin Av,
@@ -41,7 +43,7 @@ and what has been seen of each.
 | Situation | What we show | Seen | Still wanted |
 |---|---|---|---|
 | Manhattan, staying in Manhattan | "Uptown" or "Downtown" over the terminal | 6 to Brooklyn Bridge at 125 St; W to Whitehall St at Union Sq | an uptown train ending in Manhattan (1 to 137 St, A/C to 168 St) |
-| Manhattan, going on to another borough | "Downtown & Brooklyn" over the terminal | 4 and 5 at 125 St; R at 49 St (write-up); N, Q, R at Union Sq | "Uptown & The Bronx" or "& Queens" on a platform labelled so (1, 2/3, A, D, E, F, N/W, 7) |
+| Manhattan, going on to another borough | "Downtown & Brooklyn" over the terminal | 4 and 5 at 125 St; R at 49 St (write-up); N, Q, R at Union Sq; 6 at 33 St ("Uptown & The Bronx") | "Uptown & The Bronx" or "& Queens" on a platform labelled so (1, 2/3, A, D, E, F, N/W, 7) |
 | Manhattan, platform labelled with a borough | terminal over the borough | 4, 5, 6 at 125 St ("The Bronx") | |
 | Brooklyn into Manhattan | "Manhattan" alone | 2 at Franklin Av; D, N, R at 36 St | an A/C, F, J/Z, L or Q, to be sure it holds for every line |
 | Queens into Manhattan | "Manhattan & Brooklyn" (or the borough it ends in) | N at Astoria: as ours; F at 75 Av: "Manhattan" alone | an E, M, R, 7 and another F, to tell rule from exception |
@@ -66,6 +68,7 @@ time the next train then appears or arrives.
 | 125 St (4/5/6) | portrait, grouped | 3 + 3 | 4 min | no (full groups) |
 | DeKalb Av | portrait | 6 | 16 min | no |
 | 14 St-Union Sq | portrait | 5 | 6 min | no (five rows, alerts below) |
+| 33 St (6) | portrait | 6 | 26 min | no (six rows, no alerts): any cutoff is above 26 |
 | 36 St (Brooklyn) | portrait | 5 | 16 min | yes, one: the next train was past some cutoff, or far off |
 
 Wanted: a quiet platform or a late-night screen with spare rows, noting the
@@ -152,8 +155,8 @@ the long ones, which are the likeliest to be shortened.
 | New Lots Av | 2 3 4 | | |
 | Norwood-205 St | D | whole (36 St, under "Manhattan") | |
 | Ozone Park-Lefferts Blvd | A | | |
-| Parkchester | 6 | whole (125 St) | whole |
-| Pelham Bay Park | 6 | | |
+| Parkchester | 6 | whole (125 St, 33 St) | whole |
+| Pelham Bay Park | 6 | whole (33 St, under "Uptown & The Bronx") | |
 | Prospect Park | S | | |
 | Queens Plaza | R | | |
 | Rockaway Blvd | H | | |

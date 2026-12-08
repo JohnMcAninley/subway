@@ -738,8 +738,8 @@
         "direction": "Flushing",
         "headline": "Flushing-Main St",
         "detail": "Queens",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       },
       {
         "number": 3,
@@ -825,8 +825,8 @@
         "direction": "Flushing",
         "headline": "Flushing-Main St",
         "detail": "Queens",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       },
       {
         "number": 3,
@@ -836,7 +836,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
         "detail": "Bay Ridge-95 St",
-        "minutes": 2,
+        "minutes": 3,
         "arriving": false
       },
       {
@@ -880,7 +880,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan",
         "detail": "World Trade Center",
-        "minutes": 8,
+        "minutes": 9,
         "arriving": false
       }
     ],
@@ -945,8 +945,8 @@
         "direction": "Flushing",
         "headline": "Flushing-Main St",
         "detail": "Queens",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       },
       {
         "number": 3,
@@ -956,7 +956,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
         "detail": "Bay Ridge-95 St",
-        "minutes": 2,
+        "minutes": 3,
         "arriving": false
       },
       {
@@ -1000,7 +1000,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan",
         "detail": "World Trade Center",
-        "minutes": 8,
+        "minutes": 9,
         "arriving": false
       }
     ],
@@ -1076,8 +1076,8 @@
         "direction": "Flushing",
         "headline": "Flushing-Main St",
         "detail": "Queens",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       },
       {
         "number": 1,
@@ -1087,7 +1087,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
         "detail": "Bay Ridge-95 St",
-        "minutes": 2,
+        "minutes": 3,
         "arriving": false
       }
     ],
@@ -1134,8 +1134,8 @@
             "direction": "Flushing",
             "headline": "Flushing-Main St",
             "detail": "Queens",
-            "minutes": 0,
-            "arriving": true
+            "minutes": 1,
+            "arriving": false
           }
         ]
       },
@@ -1150,7 +1150,7 @@
             "direction": "Manhattan",
             "headline": "Manhattan & Brooklyn",
             "detail": "Bay Ridge-95 St",
-            "minutes": 2,
+            "minutes": 3,
             "arriving": false
           }
         ]
@@ -1223,8 +1223,8 @@
         "direction": "Flushing",
         "headline": "Flushing-Main St",
         "detail": "Queens",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       },
       {
         "number": 2,
@@ -1234,7 +1234,7 @@
         "direction": "Flushing",
         "headline": "Flushing-Main St",
         "detail": "Queens",
-        "minutes": 8,
+        "minutes": 9,
         "arriving": false
       },
       {
@@ -1245,7 +1245,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan & Brooklyn",
         "detail": "Bay Ridge-95 St",
-        "minutes": 2,
+        "minutes": 3,
         "arriving": false
       }
     ],
@@ -1292,8 +1292,8 @@
             "direction": "Flushing",
             "headline": "Flushing-Main St",
             "detail": "Queens",
-            "minutes": 0,
-            "arriving": true
+            "minutes": 1,
+            "arriving": false
           },
           {
             "number": 2,
@@ -1303,7 +1303,7 @@
             "direction": "Flushing",
             "headline": "Flushing-Main St",
             "detail": "Queens",
-            "minutes": 8,
+            "minutes": 9,
             "arriving": false
           }
         ]
@@ -1319,7 +1319,7 @@
             "direction": "Manhattan",
             "headline": "Manhattan & Brooklyn",
             "detail": "Bay Ridge-95 St",
-            "minutes": 2,
+            "minutes": 3,
             "arriving": false
           }
         ]

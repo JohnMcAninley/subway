@@ -138,8 +138,8 @@ What the cases test, for anyone implementing the core:
   stops rotating once every route has been shown.)
 
 **Rows**
-- `minutes` is `floor((time - now) / 60)`, but never below 0. `arriving` is
-  `time - now < 60`.
+- `minutes` is `floor((time - now) / 60 + 0.5)`, the nearest minute, but
+  never below 0. `arriving` is `time - now < 30`.
 - `destination` is the name of the last stop in the trip's stop time updates
   that has a name in `stop_names`, else the trip's headsign, else `Unknown`.
 - `bullet`: `GS` is `S`, `FS` is `SF`, `H` is `SR`, `SI` is `SIR`; otherwise

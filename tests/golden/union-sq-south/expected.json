@@ -22,7 +22,7 @@
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
         "detail": "Prospect Park",
-        "minutes": 2,
+        "minutes": 3,
         "arriving": false
       }
     ],
@@ -168,7 +168,7 @@
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
         "detail": "Coney Island",
-        "minutes": 4,
+        "minutes": 5,
         "arriving": false
       }
     ],
@@ -241,7 +241,7 @@
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
         "detail": "Bay Ridge-95 St",
-        "minutes": 7,
+        "minutes": 8,
         "arriving": false
       }
     ],
@@ -387,7 +387,7 @@
         "direction": "Downtown & Brooklyn",
         "headline": "Downtown & Brooklyn",
         "detail": "Prospect Park",
-        "minutes": 1,
+        "minutes": 2,
         "arriving": false
       }
     ],

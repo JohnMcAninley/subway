@@ -22,7 +22,7 @@
         "direction": "Uptown & The Bronx",
         "headline": "Uptown & The Bronx",
         "detail": "Woodlawn",
-        "minutes": 4,
+        "minutes": 5,
         "arriving": false
       }
     ],
@@ -75,7 +75,7 @@
         "direction": "Uptown & The Bronx",
         "headline": "Uptown & The Bronx",
         "detail": "Eastchester-Dyre Av",
-        "minutes": 9,
+        "minutes": 10,
         "arriving": false
       }
     ],
@@ -170,7 +170,7 @@
         "direction": "Uptown & The Bronx",
         "headline": "Uptown & The Bronx",
         "detail": "149 St-Hostos",
-        "minutes": 2,
+        "minutes": 3,
         "arriving": false
       },
       {
@@ -223,7 +223,7 @@
         "direction": "Uptown & The Bronx",
         "headline": "Uptown & The Bronx",
         "detail": "149 St-Hostos",
-        "minutes": 2,
+        "minutes": 3,
         "arriving": false
       },
       {
@@ -287,7 +287,7 @@
         "direction": "Uptown & The Bronx",
         "headline": "Uptown & The Bronx",
         "detail": "Woodlawn",
-        "minutes": 3,
+        "minutes": 4,
         "arriving": false
       }
     ],
@@ -340,8 +340,8 @@
         "direction": "Uptown & The Bronx",
         "headline": "Uptown & The Bronx",
         "detail": "Woodlawn",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       }
     ],
     "stale": true,

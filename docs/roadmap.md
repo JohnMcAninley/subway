@@ -124,7 +124,7 @@ Sizes are rough: S is an hour or two, M a day, L several days.
 |---|---|---|---|
 | A1 | **Arriving trains: check against a real clock** | S | The clock drops a train when the feeds stop listing it at the stop; see "When a train has left" in `docs/references.md` for what was measured. Open: compare with a real clock at a station (H2), and change the rule or the default `departed_seconds` if they disagree. |
 | A2 | **Headline override table** | M | What the borough rule still gets wrong or can't know: the F at 75 Av ("Manhattan", not "Manhattan & Brooklyn"), the JFK plane, "via Court Square", and the H train ending at Broad Channel. Trains from Brooklyn now say "Manhattan" alone, and the short terminal names are in (`docs/references.md`). Also seen once: a grouped screen at 125 St headed "Downtown" where the label, and ours, is "Downtown & Brooklyn"; another sighting would settle it. |
-| A4 | **Calibrate `max_minutes`** | S | Compare against real clocks: how far ahead do they list trains? Photos so far show trains up to 16 minutes away, and one screen with room for more than it listed (`docs/references.md`). Needs a screen with spare rows and the time the next train turned up (P1). |
+| A4 | **Calibrate `max_minutes`** | S | Compare against real clocks: how far ahead do they list trains? Photos so far show trains up to 26 minutes away, so 30 fits, and one screen with room for more than it listed (`docs/references.md`). Needs a screen with spare rows and the time the next train turned up (P1). |
 
 ### B. Starting up and failing well
 

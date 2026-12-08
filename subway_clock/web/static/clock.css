@@ -752,6 +752,31 @@ img {
     font-size: calc(var(--p) * 34);
 }
 
+/* No alerts: a check mark before "No active alerts", the station's bullets under it */
+.new-portrait .all-clear .columns {
+    margin-top: calc(var(--p) * 26);
+}
+
+.new-portrait .all-clear .check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: calc(var(--p) * -6);
+    width: calc(var(--p) * 38);
+    height: calc(var(--p) * 38);
+    margin-right: calc(var(--p) * 14);
+    border-radius: 50%;
+    background: var(--new-allClear);
+    color: #ffffff;
+    font-size: calc(var(--p) * 26);
+}
+
+.new-portrait .all-clear .marks {
+    margin-top: calc(var(--p) * 8);
+    margin-left: calc(var(--p) * 52);
+    height: calc(var(--p) * 44);
+}
+
 .new-portrait .more {
     margin-top: calc(var(--p) * 40);
     font-weight: 700;

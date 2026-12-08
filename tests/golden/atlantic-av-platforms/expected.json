@@ -75,7 +75,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
-        "minutes": 4,
+        "minutes": 5,
         "arriving": false
       }
     ],
@@ -234,7 +234,7 @@
         "direction": "Flatbush - New Lots",
         "headline": "New Lots Av",
         "detail": "Brooklyn",
-        "minutes": 1,
+        "minutes": 2,
         "arriving": false
       }
     ],
@@ -340,8 +340,8 @@
         "direction": "Manhattan",
         "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       }
     ],
     "stale": true,
@@ -404,7 +404,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
-        "minutes": 3,
+        "minutes": 4,
         "arriving": false
       },
       {
@@ -479,7 +479,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
-        "minutes": 3,
+        "minutes": 4,
         "arriving": false
       },
       {
@@ -543,8 +543,8 @@
         "direction": "Flatbush - New Lots",
         "headline": "New Lots Av",
         "detail": "Brooklyn",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       },
       {
         "number": 3,
@@ -554,7 +554,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
-        "minutes": 3,
+        "minutes": 4,
         "arriving": false
       },
       {
@@ -618,8 +618,8 @@
         "direction": "Flatbush - New Lots",
         "headline": "New Lots Av",
         "detail": "Brooklyn",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       },
       {
         "number": 3,
@@ -693,8 +693,8 @@
         "direction": "Flatbush - New Lots",
         "headline": "New Lots Av",
         "detail": "Brooklyn",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       },
       {
         "number": 3,
@@ -715,7 +715,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan",
         "detail": "Woodlawn",
-        "minutes": 3,
+        "minutes": 4,
         "arriving": false
       },
       {
@@ -748,7 +748,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan",
         "detail": "Eastchester-Dyre Av",
-        "minutes": 9,
+        "minutes": 10,
         "arriving": false
       }
     ],
@@ -801,8 +801,8 @@
         "direction": "Flatbush - New Lots",
         "headline": "New Lots Av",
         "detail": "Brooklyn",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       },
       {
         "number": 3,
@@ -823,7 +823,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan",
         "detail": "Woodlawn",
-        "minutes": 3,
+        "minutes": 4,
         "arriving": false
       },
       {
@@ -845,7 +845,7 @@
         "direction": "Flatbush - New Lots",
         "headline": "New Lots Av",
         "detail": "Brooklyn",
-        "minutes": 8,
+        "minutes": 9,
         "arriving": false
       },
       {
@@ -920,8 +920,8 @@
         "direction": "Flatbush - New Lots",
         "headline": "New Lots Av",
         "detail": "Brooklyn",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       },
       {
         "number": 2,
@@ -931,7 +931,7 @@
         "direction": "Flatbush - New Lots",
         "headline": "New Lots Av",
         "detail": "Brooklyn",
-        "minutes": 8,
+        "minutes": 9,
         "arriving": false
       }
     ],
@@ -978,8 +978,8 @@
             "direction": "Flatbush - New Lots",
             "headline": "New Lots Av",
             "detail": "Brooklyn",
-            "minutes": 0,
-            "arriving": true
+            "minutes": 1,
+            "arriving": false
           },
           {
             "number": 2,
@@ -989,7 +989,7 @@
             "direction": "Flatbush - New Lots",
             "headline": "New Lots Av",
             "detail": "Brooklyn",
-            "minutes": 8,
+            "minutes": 9,
             "arriving": false
           }
         ]
@@ -1050,7 +1050,7 @@
         "direction": "Manhattan",
         "headline": "Manhattan",
         "detail": "Woodlawn",
-        "minutes": 3,
+        "minutes": 4,
         "arriving": false
       },
       {
@@ -1061,8 +1061,8 @@
         "direction": "Flatbush - New Lots",
         "headline": "New Lots Av",
         "detail": "Brooklyn",
-        "minutes": 0,
-        "arriving": true
+        "minutes": 1,
+        "arriving": false
       },
       {
         "number": 2,
@@ -1072,7 +1072,7 @@
         "direction": "Flatbush - New Lots",
         "headline": "New Lots Av",
         "detail": "Brooklyn",
-        "minutes": 8,
+        "minutes": 9,
         "arriving": false
       }
     ],
@@ -1114,7 +1114,7 @@
             "direction": "Manhattan",
             "headline": "Manhattan",
             "detail": "Woodlawn",
-            "minutes": 3,
+            "minutes": 4,
             "arriving": false
           }
         ]
@@ -1130,8 +1130,8 @@
             "direction": "Flatbush - New Lots",
             "headline": "New Lots Av",
             "detail": "Brooklyn",
-            "minutes": 0,
-            "arriving": true
+            "minutes": 1,
+            "arriving": false
           },
           {
             "number": 2,
@@ -1141,7 +1141,7 @@
             "direction": "Flatbush - New Lots",
             "headline": "New Lots Av",
             "detail": "Brooklyn",
-            "minutes": 8,
+            "minutes": 9,
             "arriving": false
           }
         ]

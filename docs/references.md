@@ -95,7 +95,13 @@ seconds of each other.
 
 - Header: MTA logo at the left, the time with dimmer seconds at the right.
 - Arrival cards in the top half at eye level, the same as the clock's lines
-  without numbers; alerts in the bottom half.
+  without numbers; alerts in the bottom half. Six cards when there are no
+  alerts (33 St), five over two alerts (Union Sq); ours does the same,
+  scaled to the screen's shape.
+- With no alerts, "Happening now" has a check mark and "No active alerts"
+  over the station's bullets (a 6 and a 6 express at 33 St), beside "Visit
+  mta.info for service information for other lines or to plan your trip".
+  Ours says so too, when it is showing alerts at all.
 - A screen covering both directions has been photographed two ways: one list
   sorted by time with track-side arrows (the official design), and split
   under a heading per direction with two trains each (Franklin Av). We do the
@@ -165,8 +171,19 @@ From John's photos (October 2026): portrait screens at DeKalb Av and 36 St
 listed trains up to 16 minutes away (Union Sq, in December, five within 6
 minutes, filling the screen). At 36 St five trains filled a screen
 with room for a sixth, which suggests a cutoff not far above 16 minutes, but
-the next train may simply have been far off. Not enough to change
-`max_minutes` (30) yet.
+the next train may simply have been far off. At 33 St (December, at 8:51 pm)
+six 6 trains filled the screen, the last 26 minutes away, so any cutoff is
+above 26, and `max_minutes` stays 30.
+
+## Counting the minutes
+
+Side by side with ours, the real screens said one minute more for some
+trains: 6 and 12 where ours said 5 and 11 at 33 St, 1 where ours said 0 at
+Union Sq, with ours a few seconds earlier or later. Rounding to the nearest
+minute explains all of it, so the clock now rounds (it took whole minutes
+before), and a train is "arriving" at 0 for its last 30 seconds. Two
+photos, both of portrait screens; the other styles round the same way
+without having been checked.
 
 ## When a train has left
 

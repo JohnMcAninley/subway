@@ -202,6 +202,7 @@ class Service:
                 "board": dataclasses.asdict(self.clock.board()),
                 "startup": self.startup,
                 "showStation": self.clock.settings.show_station,
+                "showAlerts": self.clock.settings.show_alerts,
                 "menu": self.menu.view(),
             }
 

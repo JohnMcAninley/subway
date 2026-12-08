@@ -40,6 +40,7 @@ def test_state_is_the_board_and_what_goes_with_it():
     assert state["board"]["style"] == "classic"
     assert state["startup"]["state"] == "ready"
     assert state["showStation"] is True
+    assert state["showAlerts"] is True
     assert state["menu"]["open"] is False
     json.dumps(state)  # All of it can go to the page
 

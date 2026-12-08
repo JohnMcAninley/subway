@@ -1,4 +1,5 @@
 import logging
+import math
 import re
 import threading
 import time
@@ -426,6 +427,8 @@ class Clock:
             direction=label,
             headline=head,
             detail=detail,
-            minutes=max(0, int(seconds / 60.0)),
-            arriving=seconds < 60,
+            # To the nearest minute, as the real screens count (docs/references.md), so a
+            # train is "arriving" at 0 for its last 30 seconds
+            minutes=max(0, math.floor(seconds / 60.0 + 0.5)),
+            arriving=seconds < 30,
         )

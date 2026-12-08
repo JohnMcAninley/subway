@@ -197,9 +197,15 @@ def test_station_without_a_name_or_label_is_empty():
     assert station(["633S"], {}) == ("", "")
 
 
-def test_arriving_under_one_minute():
-    clock = make_clock(six("a", 0.5), six("b", 1))
-    assert [r.arriving for r in clock.board(now=NOW).rows] == [True, False]
+def test_arriving_in_the_last_half_minute():
+    clock = make_clock(six("a", 0.4), six("b", 0.6))
+    assert [(r.minutes, r.arriving) for r in clock.board(now=NOW).rows] == [(0, True), (1, False)]
+
+
+def test_minutes_are_rounded_to_the_nearest():
+    # As the real screens count: ours said 5 and 11 where 33 St's said 6 and 12
+    clock = make_clock(six("a", 5.6), six("b", 11.4))
+    assert [r.minutes for r in clock.board(now=NOW).rows] == [6, 11]
 
 
 def test_unknown_headsign():

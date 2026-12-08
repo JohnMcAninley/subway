@@ -70,6 +70,7 @@ export function startPage(source) {
                          station: "", direction: "", routes: [] },
                 startup: { state: "failed", title: "No connection", detail: "Trying again shortly", progress: 0 },
                 showStation: false,
+                showAlerts: false,
                 menu: { open: false },
             }
         } else if (Date.now() - heard > LOST_MS && state.startup.state === "ready") {
