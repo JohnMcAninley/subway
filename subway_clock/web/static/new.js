@@ -214,23 +214,28 @@ function portraitEntry() {
 // One of the portrait screen's alerts: the bullets of its routes and a title, beside its
 // text. As at Union Sq: "Delays" has a yellow warning sign before its title; the others a
 // red badge on the lower corner of the last bullet, and the title beside a lone bullet.
+// An upcoming one, as at 125 St, has a blue badge instead, and when it is in effect under
+// its title.
 function portraitAlert() {
     const marks = el("span", "bullets"), badge = el("div", "badge", el("i", "", "!"))
     const warning = el("span", "warning", el("i", "", "!")), name = el("span")
-    const title = el("div", "title", warning, name), text = el("div", "text")
-    const about = el("div", "about", el("div", "marks", marks, badge), title)
+    const title = el("div", "title", warning, name), period = el("div", "period"), text = el("div", "text")
+    const about = el("div", "about", el("div", "marks", marks, badge), el("div", "", title, period))
     const element = el("div", "alert", el("div", "rule"), el("div", "columns", about, text))
 
     function set(alert) {
         const routes = alert.routes.slice(0, 4).map(route => route.bullet)
-        const delays = alert.title === "Delays"
+        const delays = alert.title === "Delays" && !alert.period
         setBullets(marks, routes)
         marks.hidden = routes.length === 0
         badge.hidden = delays
         badge.classList.toggle("alone", routes.length === 0)
+        badge.classList.toggle("upcoming", !!alert.period)
         warning.hidden = !delays
         about.classList.toggle("beside", routes.length === 1 && !delays)
         setText(name, alert.title)
+        setText(period, alert.period || "")
+        period.hidden = !alert.period
         setMessage(text, alert.text)
     }
 
@@ -269,8 +274,9 @@ export function newPortraitBoard(root) {
     notice.element.classList.add("startup")
     const filling = noService()
     const alerts = el("div", "alerts"), allClear = portraitAllClear(), more = el("div", "more", "Visit mta.info for more")
+    const caption = el("div", "caption")
     root.append(header, entrance, el("div", "below", trains, notice.element, filling.element),
-                el("div", "alert-panel", el("div", "caption", "Happening now"), alerts, allClear.element, more))
+                el("div", "alert-panel", caption, alerts, allClear.element, more))
     const alertPanel = alerts.parentElement
     const setTrains = list(trains, portraitEntry)
     const setAlerts = list(alerts, portraitAlert)
@@ -293,7 +299,7 @@ export function newPortraitBoard(root) {
         const top = unit * 105 + entranceHeight
         // Trains fill about the top half, as on the real screens: at 9:16, 5 lines over
         // alerts (Union Sq) and 6 when there are none (33 St).
-        const alerting = drawn.stale || drawn.messages.length > 0
+        const alerting = drawn.stale || drawn.messages.length > 0 || (drawn.upcoming || []).length > 0
         board.lines = Math.max(2, Math.min(8, Math.floor((height * (alerting ? 0.52 : 0.6) - top) / rowHeight)))
         vars(root, { p: unit, u: rowHeight })
 
@@ -325,10 +331,15 @@ export function newPortraitBoard(root) {
         const trainsHeight = entries.reduce((sum, entry) => sum + (entry.train ? rowHeight : unit * 62), 0)
         const room = Math.max(1, Math.floor(
             (height - top - Math.max(trainsHeight, fills ? rowHeight * 2.4 : 0) - unit * 260) / (unit * 300)))
-        const shown = (drawn.stale ? [{ title: "Delayed", text: staleMessage, routes: [] }] : [])
+        const happening = (drawn.stale ? [{ title: "Delayed", text: staleMessage, routes: [] }] : [])
             .concat(drawn.messages.filter(message => message !== fills).map(message => ({
                 title: message.title || (message.planned ? "Planned work" : "Service change"), text: message.text,
                 routes: message.routes })))
+        // With nothing happening now, what is coming up within a day, as at 125 St
+        const upcoming = happening.length || fills ? [] : (drawn.upcoming || []).map(message => ({
+            title: message.title || "Planned work", text: message.text, routes: message.routes, period: message.period }))
+        const shown = happening.length ? happening : upcoming
+        setText(caption, happening.length || !upcoming.length ? "Happening now" : "Upcoming alerts")
         // With none, the panel says so, if the clock is showing alerts at all
         const clear = shown.length === 0 && !fills && !!state.showAlerts && state.startup.state === "ready"
         alertPanel.hidden = shown.length === 0 && !clear

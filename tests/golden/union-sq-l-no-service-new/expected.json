@@ -16,7 +16,8 @@
             "route": "L",
             "bullet": "L"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "No [L] between Lorimer St, Brooklyn and 8 Av, Manhattan",
@@ -29,7 +30,8 @@
         "route": "L",
         "bullet": "L"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791754333,
@@ -48,7 +50,8 @@
             "route": "L",
             "bullet": "L"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "No [L] between Lorimer St, Brooklyn and 8 Av, Manhattan",
@@ -61,7 +64,8 @@
         "route": "L",
         "bullet": "L"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791754338,
@@ -80,7 +84,8 @@
             "route": "L",
             "bullet": "L"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "No [L] between Lorimer St, Brooklyn and 8 Av, Manhattan",
@@ -93,7 +98,8 @@
         "route": "L",
         "bullet": "L"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791754343,
@@ -112,7 +118,8 @@
             "route": "L",
             "bullet": "L"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "No [L] between Lorimer St, Brooklyn and 8 Av, Manhattan",
@@ -125,7 +132,8 @@
         "route": "L",
         "bullet": "L"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791754348,
@@ -144,7 +152,8 @@
             "route": "L",
             "bullet": "L"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "No [L] between Lorimer St, Brooklyn and 8 Av, Manhattan",
@@ -157,7 +166,8 @@
         "route": "L",
         "bullet": "L"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791754353,
@@ -176,7 +186,8 @@
             "route": "L",
             "bullet": "L"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "No [L] between Lorimer St, Brooklyn and 8 Av, Manhattan",
@@ -189,7 +200,8 @@
         "route": "L",
         "bullet": "L"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791754358,
@@ -208,7 +220,8 @@
             "route": "L",
             "bullet": "L"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "No [L] between Lorimer St, Brooklyn and 8 Av, Manhattan",
@@ -221,7 +234,8 @@
         "route": "L",
         "bullet": "L"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791754363,
@@ -240,7 +254,8 @@
             "route": "L",
             "bullet": "L"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "No [L] between Lorimer St, Brooklyn and 8 Av, Manhattan",
@@ -253,7 +268,8 @@
         "route": "L",
         "bullet": "L"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791754368,
@@ -272,7 +288,8 @@
             "route": "L",
             "bullet": "L"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "No [L] between Lorimer St, Brooklyn and 8 Av, Manhattan",
@@ -285,7 +302,8 @@
         "route": "L",
         "bullet": "L"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791754373,
@@ -304,7 +322,8 @@
             "route": "L",
             "bullet": "L"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "No [L] between Lorimer St, Brooklyn and 8 Av, Manhattan",
@@ -317,7 +336,8 @@
         "route": "L",
         "bullet": "L"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791754378,
@@ -336,7 +356,8 @@
             "route": "L",
             "bullet": "L"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "No [L] between Lorimer St, Brooklyn and 8 Av, Manhattan",
@@ -349,7 +370,8 @@
         "route": "L",
         "bullet": "L"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791754448,
@@ -368,7 +390,8 @@
             "route": "L",
             "bullet": "L"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "No [L] between Lorimer St, Brooklyn and 8 Av, Manhattan",
@@ -381,6 +404,7 @@
         "route": "L",
         "bullet": "L"
       }
-    ]
+    ],
+    "upcoming": []
   }
 ]

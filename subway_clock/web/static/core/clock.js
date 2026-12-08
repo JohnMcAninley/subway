@@ -12,6 +12,8 @@ export const STALE_SECONDS = 90
 // Alerts change slowly and their feed is large, so it is fetched less often than the trains.
 export const ALERTS_SECONDS = 120
 const MAX_MESSAGES = 5
+// How soon an alert has to start to be upcoming: see core/clock.py.
+const UPCOMING_SECONDS = 24 * 3600
 
 // Styles that show alerts in place of the last line, in rotation with its trains.
 // Each alert stays for MESSAGE_ROTATIONS rotations, as it takes longer to read than a train.
@@ -45,6 +47,12 @@ function FetchResult(fetched_at, feeds, scheduled, alerts, stops) {
 }
 
 // See core/clock.py's Clock for how it is driven. Here fetch() and refresh() are async.
+// The heading over a direction's trains: see group_heading in core/clock.py.
+export function groupHeading(label) {
+    const first = label.split(" & ")[0]
+    return first === "Uptown" || first === "Downtown" ? first : label
+}
+
 export class Clock {
     constructor(settings, staticTables, fetch_feed = fetchFeed) {
         this.settings = settings
@@ -217,6 +225,31 @@ export class Clock {
         return [...byText.values()].slice(0, MAX_MESSAGES)
     }
 
+    // The alerts for the stops and their routes that aren't in effect but will be within
+    // UPCOMING_SECONDS, soonest first, each with when it is in effect in words.
+    upcomingAlerts(now) {
+        now = time(now)
+        if (!this.settings.show_alerts)
+            return []
+        const onBoard = new Set(this.predictions(now).map(p => p.route_id))
+        const soon = []
+        for (const alert of this.alerts) {
+            const starts = alert.active(now) ? null : alert.starts(now)
+            if (starts !== null && starts - now <= UPCOMING_SECONDS) {
+                const routes = this._affected(alert, onBoard)
+                if (routes.length)
+                    soon.push([starts, Message(alert.text, alert.planned, alert.title, null, false,
+                                               routes.map(route => Route(route, bulletId(route))), alert.period_text)])
+            }
+        }
+        const byText = new Map()  // Alerts are often repeated per route
+        for (const [, message] of soon.sort((a, b) => a[0] - b[0])) {
+            if (!byText.has(message.text))
+                byText.set(message.text, message)
+        }
+        return [...byText.values()].slice(0, MAX_MESSAGES)
+    }
+
     // The routes alert is about here, in its own order: empty if it isn't about the stops at all.
     // See core/clock.py.
     _affected(alert, onBoard) {
@@ -339,15 +372,16 @@ export class Clock {
 
         const rows = indexes.map(i => this._row(predictions[i], i + 1, now))
         return Board({ style: this.settings.style, rows, stale: this.stale(now), messages: this.messages(now),
-                       message, takeover: this._takeover(now).length > 0, ...this._station() })
+                       message, takeover: this._takeover(now).length > 0, upcoming: this.upcomingAlerts(now),
+                       ...this._station() })
     }
 
     // Every line shows a train; with more than one direction, each gets an equal share of the lines.
     _grouped_board(now) {
         const waiting = this._waiting(now)
-        const byDirection = new Map()  // direction label -> its trains, in order of each direction's next train
+        const byDirection = new Map()  // heading -> its trains, in order of each direction's next train
         for (const pred of waiting) {
-            const label = this.static.direction_label(pred.stop_id)
+            const label = groupHeading(this.static.direction_label(pred.stop_id))
             if (!byDirection.has(label))
                 byDirection.set(label, [])
             byDirection.get(label).push(pred)
@@ -368,7 +402,7 @@ export class Clock {
         const takeover = this._takeover(now)  // Nothing rotates, so the first of them
         return Board({ style: this.settings.style, rows, stale: this.stale(now), messages: this.messages(now),
                        message: takeover.length ? takeover[0].text : "", takeover: takeover.length > 0, groups,
-                       ...this._station() })
+                       upcoming: this.upcomingAlerts(now), ...this._station() })
     }
 
     // The Board's station, direction and routes: where the chosen stops are and what stops there.

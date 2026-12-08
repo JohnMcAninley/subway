@@ -114,12 +114,23 @@ seconds of each other.
   lower right of its bullet, with the title beside it, and "Delays" for the
   N, Q, R and W had no badge, its bullets in a row over a yellow warning sign
   and the title. The list ends "Visit mta.info for more", and "All elevators
-  operational" is at the right of the heading. We show one list under
-  "Happening now", as every alert we show is in effect now, drawn as at
-  Union Sq: the warning sign for "Delays", the red badge for every other
-  title (seen only on "Part Suspended"). Not the elevators, which aren't in
-  the feeds we read. With no trains coming, the alert saying why has the
-  trains' place at the top.
+  operational" is at the right of the heading. We show the alerts in effect
+  under "Happening now", drawn as at Union Sq: the warning sign for
+  "Delays", the red badge for every other title (seen only on "Part
+  Suspended"). Not the elevators, which aren't in the feeds we read. With no
+  trains coming, the alert saying why has the trains' place at the top.
+- With nothing in effect, 125 St (December 2026, at 9 pm) listed planned
+  work starting the next morning under "Upcoming alerts": each bullet with a
+  small blue badge, the title ("Stops Skipped") over when it is in effect
+  ("Dec 8 - 11 and Dec 15 - 18, Tue to Fri, 9:45 AM to 3:30 PM"), and the
+  text beside. The words for when are in the alerts feed (the MTA's field 8,
+  `human_readable_active_period`). It left out alerts for its routes starting
+  4 days or more away, so ours lists those starting within a day, soonest
+  first, when nothing is in effect. The two it showed were about stops
+  further up the line in the Bronx, not 125 St; ours, which takes only alerts
+  naming the clock's stops or whole routes, leaves those out (and at 125 St
+  that evening listed a 6 express running local, starting at 1 pm, which the
+  real screen didn't, perhaps for want of room).
 - When two screens are paired, the right one shows the next train's stops as
   a strip map. Out of scope here.
 
@@ -133,7 +144,10 @@ John's photos (October 2026), with what each screen showed:
   Brooklyn" over "Flatbush Av-Brooklyn College", a 4 the same over "Crown
   Hts-Utica Av", and a 6 with the express diamond "Downtown" over "Brooklyn
   Bridge". The heading is "Downtown" though the platform's label is
-  "Downtown & Brooklyn"; ours uses the label. One sighting, so left as it is.
+  "Downtown & Brooklyn", and was again in December (a 6 "Downtown" over
+  "Brooklyn Bridge" and a 4 "Downtown & Brooklyn" under it). So ours heads a
+  group "Uptown" or "Downtown" alone, as not every train under it goes on to
+  the borough.
 - **DeKalb Av**, southbound, on a portrait screen and on a two-line clock
   (with the track number and an arrow before each bullet): a Q "Coney Island"
   over "Stillwell Av", an R "Bay Ridge" over "95 St", a B "Brighton Beach"

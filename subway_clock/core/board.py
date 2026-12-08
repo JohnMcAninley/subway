@@ -35,6 +35,8 @@ class Message:
     # none of the route's trains are on their way.
     no_service: bool = False
     routes: tuple[Route, ...] = ()  # the routes it is about at the stops
+    # For an upcoming alert: when it is in effect, in words ("Dec 8 - 11, Tue to Fri, ..."); else ""
+    period: str = ""
 
 
 @dataclass(frozen=True)
@@ -64,6 +66,9 @@ class Board:
     station: str = ""
     direction: str = ""
     routes: tuple[Route, ...] = ()
+    # Planned work for the stops and their routes that starts within the next day, soonest
+    # first, each with its period: for the portrait screens' "Upcoming alerts".
+    upcoming: tuple[Message, ...] = ()
 
 
 # Route IDs whose bullet isn't named after the route

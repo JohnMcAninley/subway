@@ -777,6 +777,16 @@ img {
     height: calc(var(--p) * 44);
 }
 
+/* An upcoming alert's badge is blue, and when it is in effect goes under its title */
+.new-portrait .alert .badge.upcoming i {
+    background: var(--new-upcomingBadge);
+}
+
+.new-portrait .alert .period {
+    margin-top: calc(var(--p) * 4);
+    font-size: calc(var(--p) * 30);
+}
+
 .new-portrait .more {
     margin-top: calc(var(--p) * 40);
     font-weight: 700;

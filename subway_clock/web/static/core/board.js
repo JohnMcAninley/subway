@@ -11,8 +11,8 @@ export function Route(route, bullet) {
     return { route, bullet }
 }
 
-export function Message(text, planned, title = "", updated_minutes = null, no_service = false, routes = []) {
-    return { text, planned, title, updated_minutes, no_service, routes }
+export function Message(text, planned, title = "", updated_minutes = null, no_service = false, routes = [], period = "") {
+    return { text, planned, title, updated_minutes, no_service, routes, period }
 }
 
 export function Group(heading, rows) {
@@ -20,8 +20,8 @@ export function Group(heading, rows) {
 }
 
 export function Board({ style, rows, stale = false, messages = [], message = "", takeover = false, groups = [],
-                        station = "", direction = "", routes = [] }) {
-    return { style, rows, stale, messages, message, takeover, groups, station, direction, routes }
+                        station = "", direction = "", routes = [], upcoming = [] }) {
+    return { style, rows, stale, messages, message, takeover, groups, station, direction, routes, upcoming }
 }
 
 // Route IDs whose bullet isn't named after the route

@@ -18,6 +18,8 @@ clocks with a strip), **LED** (the dot-matrix signs).
 | File | Station | Direction | Screen | When | Showed |
 |---|---|---|---|---|---|
 | `125st-lex-portrait-both.jpg` | 125 St (4/5/6) | both | portrait | Oct 2026 | Grouped under "The Bronx" and "Downtown", three trains each |
+| `125st-lex-portrait-both-2.jpg` | 125 St (4/5/6) | both | portrait | 7 Dec 2026, 21:05:13 | "The Bronx": 6 Pelham Bay Park and 5 Eastchester-Dyre Av at 0 over "The Bronx"; "Downtown": 6 "Downtown" over Brooklyn Bridge, 4 "Downtown & Brooklyn" over Crown Hts-Utica Av; two "Stops Skipped" under "Upcoming alerts", starting the next morning, with their dates |
+| `125st-lex-ours-both.jpg` | 125 St (4/5/6) | both | ours, on John's phone (the page before 7 Dec's commits) | 7 Dec 2026, 21:05:42 | The same trains and headlines, under "The Bronx" and "Downtown & Brooklyn"; no alerts |
 | `125st-lex-led-bronx.jpg` | 125 St (4/5/6) | Bronx | LED | Oct 2026 | Parkchester, Eastchester-Dyre Av; broken up by the sign's flicker |
 | `125st-lex-led-bronx-2.jpg` | 125 St (4/5/6) | Bronx | LED | Oct 2026 | A clear frame of the same Live Photo: "→1. (6) Parkchester 1min", "←4. (5) Eastchester-Dyre Av 5min"; still too small to count dots |
 | `125st-lex-led-downtown-2.jpg` | 125 St (4/5/6) | downtown | LED | Oct 2026 | A sharp frame: dots countable on line 2, "→2. (4) Crown Hts-Utica Av 3min"; line 1 an arriving 5, red-orange, "Flatbush Av-Bklyn Col 0min" (the sign is faulty: the bottom half of line 1 never lights) |
@@ -50,7 +52,7 @@ and what has been seen of each.
 | The Bronx into Manhattan | "Manhattan & Brooklyn" for a 2/4/5 | none | a 2, 4, 5, B/D or 6 in the Bronx |
 | Not going to Manhattan | terminal over the borough, or over the rest of a shortened name | B, Q, R at DeKalb Av | a G, an L in Brooklyn, an A or S in the Rockaways |
 | Shuttles and Staten Island | terminal over the borough | none | 42 St, Franklin Av and Rockaway shuttles, the SIR |
-| Grouped headings | the platform's direction label | "Downtown" at 125 St, where the label is "Downtown & Brooklyn" | another grouped screen in Manhattan |
+| Grouped headings | the platform's direction label, "Uptown" or "Downtown" alone | "Downtown" at 125 St (twice), where the label is "Downtown & Brooklyn" | another grouped screen in Manhattan, uptown |
 
 Notes we can't work out from the feeds, not yet in:
 

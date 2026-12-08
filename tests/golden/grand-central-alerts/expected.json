@@ -43,7 +43,8 @@
             "route": "6",
             "bullet": "6"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "[5] runs every 20 minutes and local in both directions between 125 St and Grand Central-42 St",
@@ -56,7 +57,8 @@
             "route": "5",
             "bullet": "5"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "In Manhattan, [4] runs local in both directions between 125 St and Grand Central-42 St",
@@ -69,7 +71,8 @@
             "route": "4",
             "bullet": "4"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "",
@@ -94,7 +97,8 @@
         "route": "6X",
         "bullet": "6d"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791732030,
@@ -140,7 +144,8 @@
             "route": "6",
             "bullet": "6"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "[5] runs every 20 minutes and local in both directions between 125 St and Grand Central-42 St",
@@ -153,7 +158,8 @@
             "route": "5",
             "bullet": "5"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "In Manhattan, [4] runs local in both directions between 125 St and Grand Central-42 St",
@@ -166,7 +172,8 @@
             "route": "4",
             "bullet": "4"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "",
@@ -191,7 +198,8 @@
         "route": "6X",
         "bullet": "6d"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791732035,
@@ -237,7 +245,8 @@
             "route": "6",
             "bullet": "6"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "[5] runs every 20 minutes and local in both directions between 125 St and Grand Central-42 St",
@@ -250,7 +259,8 @@
             "route": "5",
             "bullet": "5"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "In Manhattan, [4] runs local in both directions between 125 St and Grand Central-42 St",
@@ -263,7 +273,8 @@
             "route": "4",
             "bullet": "4"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "",
@@ -288,7 +299,8 @@
         "route": "6X",
         "bullet": "6d"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791732040,
@@ -334,7 +346,8 @@
             "route": "6",
             "bullet": "6"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "[5] runs every 20 minutes and local in both directions between 125 St and Grand Central-42 St",
@@ -347,7 +360,8 @@
             "route": "5",
             "bullet": "5"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "In Manhattan, [4] runs local in both directions between 125 St and Grand Central-42 St",
@@ -360,7 +374,8 @@
             "route": "4",
             "bullet": "4"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "",
@@ -385,7 +400,8 @@
         "route": "6X",
         "bullet": "6d"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791732045,
@@ -431,7 +447,8 @@
             "route": "6",
             "bullet": "6"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "[5] runs every 20 minutes and local in both directions between 125 St and Grand Central-42 St",
@@ -444,7 +461,8 @@
             "route": "5",
             "bullet": "5"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "In Manhattan, [4] runs local in both directions between 125 St and Grand Central-42 St",
@@ -457,7 +475,8 @@
             "route": "4",
             "bullet": "4"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "",
@@ -482,7 +501,8 @@
         "route": "6X",
         "bullet": "6d"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791732050,
@@ -528,7 +548,8 @@
             "route": "6",
             "bullet": "6"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "[5] runs every 20 minutes and local in both directions between 125 St and Grand Central-42 St",
@@ -541,7 +562,8 @@
             "route": "5",
             "bullet": "5"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "In Manhattan, [4] runs local in both directions between 125 St and Grand Central-42 St",
@@ -554,7 +576,8 @@
             "route": "4",
             "bullet": "4"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "",
@@ -579,7 +602,8 @@
         "route": "6X",
         "bullet": "6d"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791732055,
@@ -625,7 +649,8 @@
             "route": "6",
             "bullet": "6"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "[5] runs every 20 minutes and local in both directions between 125 St and Grand Central-42 St",
@@ -638,7 +663,8 @@
             "route": "5",
             "bullet": "5"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "In Manhattan, [4] runs local in both directions between 125 St and Grand Central-42 St",
@@ -651,7 +677,8 @@
             "route": "4",
             "bullet": "4"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "",
@@ -676,7 +703,8 @@
         "route": "6X",
         "bullet": "6d"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791732060,
@@ -722,7 +750,8 @@
             "route": "6",
             "bullet": "6"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "[5] runs every 20 minutes and local in both directions between 125 St and Grand Central-42 St",
@@ -735,7 +764,8 @@
             "route": "5",
             "bullet": "5"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "In Manhattan, [4] runs local in both directions between 125 St and Grand Central-42 St",
@@ -748,7 +778,8 @@
             "route": "4",
             "bullet": "4"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "",
@@ -773,7 +804,8 @@
         "route": "6X",
         "bullet": "6d"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791732065,
@@ -819,7 +851,8 @@
             "route": "6",
             "bullet": "6"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "[5] runs every 20 minutes and local in both directions between 125 St and Grand Central-42 St",
@@ -832,7 +865,8 @@
             "route": "5",
             "bullet": "5"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "In Manhattan, [4] runs local in both directions between 125 St and Grand Central-42 St",
@@ -845,7 +879,8 @@
             "route": "4",
             "bullet": "4"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "",
@@ -870,7 +905,8 @@
         "route": "6X",
         "bullet": "6d"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791732070,
@@ -916,7 +952,8 @@
             "route": "6",
             "bullet": "6"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "[5] runs every 20 minutes and local in both directions between 125 St and Grand Central-42 St",
@@ -929,7 +966,8 @@
             "route": "5",
             "bullet": "5"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "In Manhattan, [4] runs local in both directions between 125 St and Grand Central-42 St",
@@ -942,7 +980,8 @@
             "route": "4",
             "bullet": "4"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "",
@@ -967,7 +1006,8 @@
         "route": "6X",
         "bullet": "6d"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791732075,
@@ -1013,7 +1053,8 @@
             "route": "6",
             "bullet": "6"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "[5] runs every 20 minutes and local in both directions between 125 St and Grand Central-42 St",
@@ -1026,7 +1067,8 @@
             "route": "5",
             "bullet": "5"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "In Manhattan, [4] runs local in both directions between 125 St and Grand Central-42 St",
@@ -1039,7 +1081,8 @@
             "route": "4",
             "bullet": "4"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "",
@@ -1064,7 +1107,8 @@
         "route": "6X",
         "bullet": "6d"
       }
-    ]
+    ],
+    "upcoming": []
   },
   {
     "now": 1791732145,
@@ -1110,7 +1154,8 @@
             "route": "6",
             "bullet": "6"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "[5] runs every 20 minutes and local in both directions between 125 St and Grand Central-42 St",
@@ -1123,7 +1168,8 @@
             "route": "5",
             "bullet": "5"
           }
-        ]
+        ],
+        "period": ""
       },
       {
         "text": "In Manhattan, [4] runs local in both directions between 125 St and Grand Central-42 St",
@@ -1136,7 +1182,8 @@
             "route": "4",
             "bullet": "4"
           }
-        ]
+        ],
+        "period": ""
       }
     ],
     "message": "",
@@ -1161,6 +1208,7 @@
         "route": "6X",
         "bullet": "6d"
       }
-    ]
+    ],
+    "upcoming": []
   }
 ]

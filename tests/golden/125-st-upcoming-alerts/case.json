@@ -1,0 +1,44 @@
+{
+  "description": "125 St (4/5/6), both directions, on a portrait screen in the new style: grouped under \"The Bronx\" and \"Downtown\", captured the evening before planned work that skips stops, which is upcoming.",
+  "captured_at": "2026-12-08T02:15:11+00:00",
+  "settings": {
+    "stops": [
+      "621"
+    ],
+    "style": "new"
+  },
+  "steps": [
+    {
+      "action": "refresh",
+      "now": 1796696111
+    },
+    {
+      "action": "grouped",
+      "grouped": true
+    },
+    {
+      "action": "lines",
+      "lines": 4
+    },
+    {
+      "action": "board",
+      "now": 1796696111
+    },
+    {
+      "action": "lines",
+      "lines": 6
+    },
+    {
+      "action": "board",
+      "now": 1796696116
+    },
+    {
+      "action": "refresh",
+      "now": 1796696171
+    },
+    {
+      "action": "board",
+      "now": 1796696171
+    }
+  ]
+}

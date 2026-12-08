@@ -303,6 +303,14 @@ def test_headline_leaving_manhattan_adds_the_next_borough():
     assert headline_of("4", "M1N", ["X1N"], "Uptown & The Bronx", BOROUGHS) == ("Uptown & The Bronx", "X1N name")
 
 
+def test_group_heading_is_uptown_or_downtown_alone():
+    from subway_clock.core.clock import group_heading
+    assert group_heading("Downtown & Brooklyn") == "Downtown"
+    assert group_heading("Uptown & The Bronx") == "Uptown"
+    assert group_heading("The Bronx") == "The Bronx"
+    assert group_heading("Manhattan & Brooklyn") == "Manhattan & Brooklyn"
+
+
 def test_headline_heading_into_manhattan():
     assert headline_of("W", "Q1S", ["Q2S", "M1S"], "Manhattan", BOROUGHS) == ("Manhattan", "M1S name")
     assert headline_of("N", "Q1S", ["M1S", "B1S"], "Manhattan", BOROUGHS) == ("Manhattan & Brooklyn", "B1S name")
@@ -439,6 +447,21 @@ def test_alert_only_while_active():
     assert texts(clock.messages(NOW)) == ("Open ended",)
     assert texts(clock.messages(NOW + 900)) == ("Later", "Open ended")
     assert texts(clock.messages(NOW + 1200)) == ("Open ended",)
+
+
+def test_upcoming_alerts_start_within_a_day_soonest_first():
+    hour = 3600
+    clock = alert_clock(alert("a", "Tomorrow afternoon", ("6", "", None), periods=[(NOW + 16 * hour, NOW + 19 * hour)]),
+                        alert("b", "Tomorrow morning", ("6", "", None), periods=[(NOW + 12 * hour, NOW + 18 * hour)]),
+                        alert("c", "In four days", ("6", "", None), periods=[(NOW + 96 * hour, NOW + 99 * hour)]),
+                        alert("d", "Now", ("6", "", None), periods=[(NOW - 60, NOW + hour)]),
+                        alert("e", "[A] tomorrow", ("A", "", None), periods=[(NOW + 12 * hour, NOW + 13 * hour)]))
+    board = clock.board(now=NOW)
+    assert texts(board.upcoming) == ("Tomorrow morning", "Tomorrow afternoon")
+    assert texts(board.messages) == ("Now",)
+    assert texts(clock.board(now=NOW + 73 * hour).upcoming) == ("In four days",)
+    assert alert_clock(alert("b", "Tomorrow", ("6", "", None), periods=[(NOW + hour, NOW + 2 * hour)]),
+                       show_alerts=False).board(now=NOW).upcoming == ()
 
 
 def test_alerts_happening_now_come_before_planned_work_and_repeats_are_dropped():

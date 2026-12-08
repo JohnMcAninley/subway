@@ -26,7 +26,8 @@ var colors = {
         alertCard: "#ffffff",
         alertText: "#000000",
         alertBadge: "#e3262b",
-        allClear: "#2fb39a",  // the check mark by "No active alerts", in the portrait screens' alerts  // the "!" on a suspended route's bullet, in the portrait screens' alerts
+        allClear: "#2fb39a",
+        upcomingBadge: "#2d7fd8",  // the badge on an upcoming alert's bullet, in the portrait screens' alerts  // the check mark by "No active alerts", in the portrait screens' alerts  // the "!" on a suspended route's bullet, in the portrait screens' alerts
         messageBackground: "#fcd116",
         messageText: "#000000",
     },

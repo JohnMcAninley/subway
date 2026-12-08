@@ -85,18 +85,19 @@ One entry per `board` step:
   "stale": false,
   "messages": [{"text": "Downtown [4][6] trains are running with delays after ...", "planned": false,
                 "title": "Delays", "updated_minutes": 3, "no_service": false,
-                "routes": [{"route": "4", "bullet": "4"}, {"route": "6", "bullet": "6"}]}],
+                "routes": [{"route": "4", "bullet": "4"}, {"route": "6", "bullet": "6"}], "period": ""}],
   "message": "",
   "takeover": false,
   "groups": [],
   "station": "28 St",
   "direction": "Downtown",
-  "routes": [{"route": "6", "bullet": "6"}, {"route": "6X", "bullet": "6d"}]
+  "routes": [{"route": "6", "bullet": "6"}, {"route": "6X", "bullet": "6d"}],
+  "upcoming": []
 }
 ```
 
 On a grouped board showing more than one direction, `groups` splits the same
-rows by direction: `[{"heading": "Uptown & The Bronx", "rows": [...]}, ...]`.
+rows by direction: `[{"heading": "Uptown", "rows": [...]}, ...]`.
 
 ## Rules
 
@@ -196,9 +197,10 @@ With `lines` = L and n trains shown:
 A renderer with room for a list (a portrait screen) asks for a grouped board.
 Nothing rotates, `message` is `""` (unless an alert takes over: see "Alerts"),
 and `max_trains` doesn't apply:
-- Take every train kept on `refresh` (see "Which trains") and its `direction`.
-  The headings are the distinct directions in order of first appearance, cut
-  to the first L.
+- Take every train kept on `refresh` (see "Which trains") and its heading:
+  its `direction`, but only the part before ` & ` if that is `Uptown` or
+  `Downtown` (so "Downtown & Brooklyn" is headed "Downtown"). The headings
+  are the distinct ones in order of first appearance, cut to the first L.
 - With fewer than two headings, `rows` is the first L trains, numbered from
   1, and `groups` is empty.
 - Otherwise each heading gets `floor(L / headings)` lines, and the first
@@ -214,8 +216,11 @@ as last fetched:
   each run of whitespace replaced by one space. Alerts without one are ignored.
 - The MTA adds to each alert in field 1001, which isn't part of
   GTFS-realtime: a message whose field 2 (a varint) is the time the alert was
-  last changed and whose field 3 (a string) is its type, such as `Delays` or
-  `Planned - Stops Skipped`. Either may be missing.
+  last changed, whose field 3 (a string) is its type, such as `Delays` or
+  `Planned - Stops Skipped`, and whose field 8 says when it is in effect in
+  words: a message like `header_text`, whose `en` translation, with each run
+  of whitespace replaced by one space, is the alert's period text ("Dec 8 -
+  11, Tue to Fri, 9:45 AM to 3:30 PM"). Any of them may be missing.
 - An alert is active if it has no `active_period`, or `start <= now` and
   (`end` is 0 or missing, or `now < end`) for one of them.
 - Call the settings stops' (parent, direction) pairs the shown platforms: a
@@ -246,10 +251,17 @@ as last fetched:
     (Suspensions name the stops at their ends as well, where trains still run
     one way.)
   - `routes`: the alert's routes, each with its `bullet`, as for a row.
+  - `period`: `""`.
 - `messages` is the messages of the active, relevant alerts: those with
   `no_service` first, then the rest that are happening now, then the rest
   that are planned work, each in feed order; with repeated texts dropped
   after the first; and cut to the first 5.
+- `upcoming` (empty if `show_alerts` is off) is the messages of the relevant
+  alerts that aren't active but have an `active_period` starting after `now`
+  and no more than 86400 seconds (a day) after it. They are as above, but
+  `updated_minutes` is `null`, `no_service` false, and `period` the alert's
+  period text. Sorted by the soonest such start (ties in feed order), with
+  repeated texts dropped after the first, and cut to the first 5.
 
 An alert for a whole route rarely has a `direction_id`, but its text often
 says which way its trains are headed: "Downtown [4][6] trains are running

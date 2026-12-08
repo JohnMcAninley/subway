@@ -1,0 +1,540 @@
+[
+  {
+    "now": 1796696111,
+    "style": "new",
+    "rows": [
+      {
+        "number": 1,
+        "route": "5",
+        "bullet": "5",
+        "destination": "Eastchester-Dyre Av",
+        "direction": "The Bronx",
+        "headline": "Eastchester-Dyre Av",
+        "detail": "The Bronx",
+        "minutes": 0,
+        "arriving": true
+      },
+      {
+        "number": 2,
+        "route": "6",
+        "bullet": "6",
+        "destination": "Pelham Bay Park",
+        "direction": "The Bronx",
+        "headline": "Pelham Bay Park",
+        "detail": "The Bronx",
+        "minutes": 1,
+        "arriving": false
+      },
+      {
+        "number": 1,
+        "route": "5",
+        "bullet": "5",
+        "destination": "Bowling Green",
+        "direction": "Downtown & Brooklyn",
+        "headline": "Downtown",
+        "detail": "Bowling Green",
+        "minutes": 2,
+        "arriving": false
+      },
+      {
+        "number": 2,
+        "route": "6",
+        "bullet": "6",
+        "destination": "Brooklyn Bridge-City Hall",
+        "direction": "Downtown & Brooklyn",
+        "headline": "Downtown",
+        "detail": "Brooklyn Bridge",
+        "minutes": 3,
+        "arriving": false
+      }
+    ],
+    "stale": false,
+    "messages": [],
+    "message": "",
+    "takeover": false,
+    "groups": [
+      {
+        "heading": "The Bronx",
+        "rows": [
+          {
+            "number": 1,
+            "route": "5",
+            "bullet": "5",
+            "destination": "Eastchester-Dyre Av",
+            "direction": "The Bronx",
+            "headline": "Eastchester-Dyre Av",
+            "detail": "The Bronx",
+            "minutes": 0,
+            "arriving": true
+          },
+          {
+            "number": 2,
+            "route": "6",
+            "bullet": "6",
+            "destination": "Pelham Bay Park",
+            "direction": "The Bronx",
+            "headline": "Pelham Bay Park",
+            "detail": "The Bronx",
+            "minutes": 1,
+            "arriving": false
+          }
+        ]
+      },
+      {
+        "heading": "Downtown",
+        "rows": [
+          {
+            "number": 1,
+            "route": "5",
+            "bullet": "5",
+            "destination": "Bowling Green",
+            "direction": "Downtown & Brooklyn",
+            "headline": "Downtown",
+            "detail": "Bowling Green",
+            "minutes": 2,
+            "arriving": false
+          },
+          {
+            "number": 2,
+            "route": "6",
+            "bullet": "6",
+            "destination": "Brooklyn Bridge-City Hall",
+            "direction": "Downtown & Brooklyn",
+            "headline": "Downtown",
+            "detail": "Brooklyn Bridge",
+            "minutes": 3,
+            "arriving": false
+          }
+        ]
+      }
+    ],
+    "station": "125 St",
+    "direction": "",
+    "routes": [
+      {
+        "route": "4",
+        "bullet": "4"
+      },
+      {
+        "route": "5",
+        "bullet": "5"
+      },
+      {
+        "route": "6",
+        "bullet": "6"
+      },
+      {
+        "route": "6X",
+        "bullet": "6d"
+      }
+    ],
+    "upcoming": [
+      {
+        "text": "In the Bronx, Pelham Bay Park-bound express [6X] runs local from 3 Av-138 St to Parkchester",
+        "planned": true,
+        "title": "Express to Local",
+        "updated_minutes": null,
+        "no_service": false,
+        "routes": [
+          {
+            "route": "6X",
+            "bullet": "6d"
+          },
+          {
+            "route": "6",
+            "bullet": "6"
+          }
+        ],
+        "period": "Dec 8 - 11 and Dec 15 - 18, Tue to Fri, 1:00 PM to 3:30 PM"
+      }
+    ]
+  },
+  {
+    "now": 1796696116,
+    "style": "new",
+    "rows": [
+      {
+        "number": 1,
+        "route": "5",
+        "bullet": "5",
+        "destination": "Eastchester-Dyre Av",
+        "direction": "The Bronx",
+        "headline": "Eastchester-Dyre Av",
+        "detail": "The Bronx",
+        "minutes": 0,
+        "arriving": true
+      },
+      {
+        "number": 2,
+        "route": "6",
+        "bullet": "6",
+        "destination": "Pelham Bay Park",
+        "direction": "The Bronx",
+        "headline": "Pelham Bay Park",
+        "detail": "The Bronx",
+        "minutes": 1,
+        "arriving": false
+      },
+      {
+        "number": 3,
+        "route": "6",
+        "bullet": "6",
+        "destination": "Pelham Bay Park",
+        "direction": "The Bronx",
+        "headline": "Pelham Bay Park",
+        "detail": "The Bronx",
+        "minutes": 6,
+        "arriving": false
+      },
+      {
+        "number": 1,
+        "route": "5",
+        "bullet": "5",
+        "destination": "Bowling Green",
+        "direction": "Downtown & Brooklyn",
+        "headline": "Downtown",
+        "detail": "Bowling Green",
+        "minutes": 2,
+        "arriving": false
+      },
+      {
+        "number": 2,
+        "route": "6",
+        "bullet": "6",
+        "destination": "Brooklyn Bridge-City Hall",
+        "direction": "Downtown & Brooklyn",
+        "headline": "Downtown",
+        "detail": "Brooklyn Bridge",
+        "minutes": 3,
+        "arriving": false
+      },
+      {
+        "number": 3,
+        "route": "6",
+        "bullet": "6",
+        "destination": "Brooklyn Bridge-City Hall",
+        "direction": "Downtown & Brooklyn",
+        "headline": "Downtown",
+        "detail": "Brooklyn Bridge",
+        "minutes": 8,
+        "arriving": false
+      }
+    ],
+    "stale": false,
+    "messages": [],
+    "message": "",
+    "takeover": false,
+    "groups": [
+      {
+        "heading": "The Bronx",
+        "rows": [
+          {
+            "number": 1,
+            "route": "5",
+            "bullet": "5",
+            "destination": "Eastchester-Dyre Av",
+            "direction": "The Bronx",
+            "headline": "Eastchester-Dyre Av",
+            "detail": "The Bronx",
+            "minutes": 0,
+            "arriving": true
+          },
+          {
+            "number": 2,
+            "route": "6",
+            "bullet": "6",
+            "destination": "Pelham Bay Park",
+            "direction": "The Bronx",
+            "headline": "Pelham Bay Park",
+            "detail": "The Bronx",
+            "minutes": 1,
+            "arriving": false
+          },
+          {
+            "number": 3,
+            "route": "6",
+            "bullet": "6",
+            "destination": "Pelham Bay Park",
+            "direction": "The Bronx",
+            "headline": "Pelham Bay Park",
+            "detail": "The Bronx",
+            "minutes": 6,
+            "arriving": false
+          }
+        ]
+      },
+      {
+        "heading": "Downtown",
+        "rows": [
+          {
+            "number": 1,
+            "route": "5",
+            "bullet": "5",
+            "destination": "Bowling Green",
+            "direction": "Downtown & Brooklyn",
+            "headline": "Downtown",
+            "detail": "Bowling Green",
+            "minutes": 2,
+            "arriving": false
+          },
+          {
+            "number": 2,
+            "route": "6",
+            "bullet": "6",
+            "destination": "Brooklyn Bridge-City Hall",
+            "direction": "Downtown & Brooklyn",
+            "headline": "Downtown",
+            "detail": "Brooklyn Bridge",
+            "minutes": 3,
+            "arriving": false
+          },
+          {
+            "number": 3,
+            "route": "6",
+            "bullet": "6",
+            "destination": "Brooklyn Bridge-City Hall",
+            "direction": "Downtown & Brooklyn",
+            "headline": "Downtown",
+            "detail": "Brooklyn Bridge",
+            "minutes": 8,
+            "arriving": false
+          }
+        ]
+      }
+    ],
+    "station": "125 St",
+    "direction": "",
+    "routes": [
+      {
+        "route": "4",
+        "bullet": "4"
+      },
+      {
+        "route": "5",
+        "bullet": "5"
+      },
+      {
+        "route": "6",
+        "bullet": "6"
+      },
+      {
+        "route": "6X",
+        "bullet": "6d"
+      }
+    ],
+    "upcoming": [
+      {
+        "text": "In the Bronx, Pelham Bay Park-bound express [6X] runs local from 3 Av-138 St to Parkchester",
+        "planned": true,
+        "title": "Express to Local",
+        "updated_minutes": null,
+        "no_service": false,
+        "routes": [
+          {
+            "route": "6X",
+            "bullet": "6d"
+          },
+          {
+            "route": "6",
+            "bullet": "6"
+          }
+        ],
+        "period": "Dec 8 - 11 and Dec 15 - 18, Tue to Fri, 1:00 PM to 3:30 PM"
+      }
+    ]
+  },
+  {
+    "now": 1796696171,
+    "style": "new",
+    "rows": [
+      {
+        "number": 1,
+        "route": "5",
+        "bullet": "5",
+        "destination": "Eastchester-Dyre Av",
+        "direction": "The Bronx",
+        "headline": "Eastchester-Dyre Av",
+        "detail": "The Bronx",
+        "minutes": 0,
+        "arriving": true
+      },
+      {
+        "number": 2,
+        "route": "6",
+        "bullet": "6",
+        "destination": "Pelham Bay Park",
+        "direction": "The Bronx",
+        "headline": "Pelham Bay Park",
+        "detail": "The Bronx",
+        "minutes": 0,
+        "arriving": true
+      },
+      {
+        "number": 3,
+        "route": "6",
+        "bullet": "6",
+        "destination": "Pelham Bay Park",
+        "direction": "The Bronx",
+        "headline": "Pelham Bay Park",
+        "detail": "The Bronx",
+        "minutes": 5,
+        "arriving": false
+      },
+      {
+        "number": 1,
+        "route": "5",
+        "bullet": "5",
+        "destination": "Bowling Green",
+        "direction": "Downtown & Brooklyn",
+        "headline": "Downtown",
+        "detail": "Bowling Green",
+        "minutes": 1,
+        "arriving": false
+      },
+      {
+        "number": 2,
+        "route": "6",
+        "bullet": "6",
+        "destination": "Brooklyn Bridge-City Hall",
+        "direction": "Downtown & Brooklyn",
+        "headline": "Downtown",
+        "detail": "Brooklyn Bridge",
+        "minutes": 2,
+        "arriving": false
+      },
+      {
+        "number": 3,
+        "route": "6",
+        "bullet": "6",
+        "destination": "Brooklyn Bridge-City Hall",
+        "direction": "Downtown & Brooklyn",
+        "headline": "Downtown",
+        "detail": "Brooklyn Bridge",
+        "minutes": 7,
+        "arriving": false
+      }
+    ],
+    "stale": false,
+    "messages": [],
+    "message": "",
+    "takeover": false,
+    "groups": [
+      {
+        "heading": "The Bronx",
+        "rows": [
+          {
+            "number": 1,
+            "route": "5",
+            "bullet": "5",
+            "destination": "Eastchester-Dyre Av",
+            "direction": "The Bronx",
+            "headline": "Eastchester-Dyre Av",
+            "detail": "The Bronx",
+            "minutes": 0,
+            "arriving": true
+          },
+          {
+            "number": 2,
+            "route": "6",
+            "bullet": "6",
+            "destination": "Pelham Bay Park",
+            "direction": "The Bronx",
+            "headline": "Pelham Bay Park",
+            "detail": "The Bronx",
+            "minutes": 0,
+            "arriving": true
+          },
+          {
+            "number": 3,
+            "route": "6",
+            "bullet": "6",
+            "destination": "Pelham Bay Park",
+            "direction": "The Bronx",
+            "headline": "Pelham Bay Park",
+            "detail": "The Bronx",
+            "minutes": 5,
+            "arriving": false
+          }
+        ]
+      },
+      {
+        "heading": "Downtown",
+        "rows": [
+          {
+            "number": 1,
+            "route": "5",
+            "bullet": "5",
+            "destination": "Bowling Green",
+            "direction": "Downtown & Brooklyn",
+            "headline": "Downtown",
+            "detail": "Bowling Green",
+            "minutes": 1,
+            "arriving": false
+          },
+          {
+            "number": 2,
+            "route": "6",
+            "bullet": "6",
+            "destination": "Brooklyn Bridge-City Hall",
+            "direction": "Downtown & Brooklyn",
+            "headline": "Downtown",
+            "detail": "Brooklyn Bridge",
+            "minutes": 2,
+            "arriving": false
+          },
+          {
+            "number": 3,
+            "route": "6",
+            "bullet": "6",
+            "destination": "Brooklyn Bridge-City Hall",
+            "direction": "Downtown & Brooklyn",
+            "headline": "Downtown",
+            "detail": "Brooklyn Bridge",
+            "minutes": 7,
+            "arriving": false
+          }
+        ]
+      }
+    ],
+    "station": "125 St",
+    "direction": "",
+    "routes": [
+      {
+        "route": "4",
+        "bullet": "4"
+      },
+      {
+        "route": "5",
+        "bullet": "5"
+      },
+      {
+        "route": "6",
+        "bullet": "6"
+      },
+      {
+        "route": "6X",
+        "bullet": "6d"
+      }
+    ],
+    "upcoming": [
+      {
+        "text": "In the Bronx, Pelham Bay Park-bound express [6X] runs local from 3 Av-138 St to Parkchester",
+        "planned": true,
+        "title": "Express to Local",
+        "updated_minutes": null,
+        "no_service": false,
+        "routes": [
+          {
+            "route": "6X",
+            "bullet": "6d"
+          },
+          {
+            "route": "6",
+            "bullet": "6"
+          }
+        ],
+        "period": "Dec 8 - 11 and Dec 15 - 18, Tue to Fri, 1:00 PM to 3:30 PM"
+      }
+    ]
+  }
+]

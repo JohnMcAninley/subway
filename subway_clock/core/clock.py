@@ -22,6 +22,9 @@ STALE_SECONDS = 90
 # Alerts change slowly and their feed is large, so it is fetched less often than the trains.
 ALERTS_SECONDS = 120
 MAX_MESSAGES = 5
+# How soon an alert has to start to be upcoming: 125 St listed two starting the next
+# morning, not those starting days later (docs/references.md).
+UPCOMING_SECONDS = 24 * 3600
 
 # Styles that show alerts in place of the last line, in rotation with its trains.
 # Each alert stays for MESSAGE_ROTATIONS rotations, as it takes longer to read than a train.
@@ -40,6 +43,13 @@ class FetchResult:
     scheduled: tuple  # URLs of the feeds for routes scheduled at the stops
     alerts: list | None = None  # Alerts, or None if they weren't fetched this time or fetching failed
     stops: frozenset = frozenset()  # the stops the predictions are for
+
+
+def group_heading(label):
+    """The heading over a direction's trains: its label, but "Downtown" alone for "Downtown &
+    Brooklyn" (and so for "Uptown"), as at 125 St, where not every train goes on to the borough."""
+    first = label.split(" & ")[0]
+    return first if first in ("Uptown", "Downtown") else label
 
 
 class Clock:
@@ -243,6 +253,27 @@ class Clock:
             by_text.setdefault(message.text, message)
         return tuple(by_text.values())[:MAX_MESSAGES]
 
+    def upcoming_alerts(self, now=None):
+        """The alerts for the stops and their routes that aren't in effect but will be within
+        UPCOMING_SECONDS, soonest first, each with when it is in effect in words."""
+        now = time.time() if now is None else now
+        if not self.settings.show_alerts:
+            return ()
+        on_board = {p.route_id for p in self.predictions(now)}
+        soon = []
+        for alert in self.alerts:
+            starts = None if alert.active(now) else alert.starts(now)
+            if starts is not None and starts - now <= UPCOMING_SECONDS:
+                routes = self._affected(alert, on_board)
+                if routes:
+                    soon.append((starts, Message(alert.text, alert.planned, alert.title,
+                                                 routes=tuple(Route(route, bullet_id(route)) for route in routes),
+                                                 period=alert.period_text)))
+        by_text = {}  # Alerts are often repeated per route
+        for _, message in sorted(soon, key=lambda pair: pair[0]):
+            by_text.setdefault(message.text, message)
+        return tuple(by_text.values())[:MAX_MESSAGES]
+
     def _affected(self, alert, on_board):
         """The routes alert is about here, in its own order: empty if it isn't about the stops at all.
 
@@ -367,14 +398,14 @@ class Clock:
         rows = tuple(self._row(predictions[i], i + 1, now) for i in indexes)
         return Board(style=self.settings.style, rows=rows, stale=self.stale(now),
                      messages=self.messages(now), message=message, takeover=bool(self._takeover(now)),
-                     **self._station())
+                     upcoming=self.upcoming_alerts(now), **self._station())
 
     def _grouped_board(self, now):
         """Every line shows a train; with more than one direction, each gets an equal share of the lines."""
         waiting = self._waiting(now)
-        by_direction = {}  # direction label -> its trains, in order of each direction's next train
+        by_direction = {}  # heading -> its trains, in order of each direction's next train
         for pred in waiting:
-            by_direction.setdefault(self.static.direction_label(pred.stop_id), []).append(pred)
+            by_direction.setdefault(group_heading(self.static.direction_label(pred.stop_id)), []).append(pred)
         headings = list(by_direction)[:self.lines]
 
         if len(headings) < 2:
@@ -390,7 +421,7 @@ class Clock:
         takeover = self._takeover(now)  # Nothing rotates, so the first of them
         return Board(style=self.settings.style, rows=rows, stale=self.stale(now), messages=self.messages(now),
                      message=takeover[0].text if takeover else "", takeover=bool(takeover), groups=groups,
-                     **self._station())
+                     upcoming=self.upcoming_alerts(now), **self._station())
 
     def _station(self):
         """The Board's station, direction and routes: where the chosen stops are and what stops there."""

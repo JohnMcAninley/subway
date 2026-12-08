@@ -58,6 +58,15 @@ def more_lines_steps(t):
     return steps
 
 
+def portrait_steps(t):
+    """A portrait screen: grouped by direction on 4 lines, then 6, and again after a refresh."""
+    steps = [{"action": "refresh", "now": t}, {"action": "grouped", "grouped": True}, {"action": "lines", "lines": 4},
+             {"action": "board", "now": t},
+             {"action": "lines", "lines": 6}, {"action": "board", "now": t + 5},
+             {"action": "refresh", "now": t + 60}, {"action": "board", "now": t + 60}]
+    return steps
+
+
 def alerts_steps(t):
     """Refresh, rotate enough to go through the trains and alerts, then refresh with the alerts fetched again."""
     steps = [{"action": "refresh", "now": t}, {"action": "board", "now": t}]
@@ -100,6 +109,13 @@ CASES = {
         "description": "Grand Central-42 St (4/5/6), both directions, with service alerts in the classic style.",
         "settings": {"stops": ["631"]},
         "steps": alerts_steps,
+    },
+    "125-st-upcoming-alerts": {
+        "description": "125 St (4/5/6), both directions, on a portrait screen in the new style: grouped under "
+                       "\"The Bronx\" and \"Downtown\", captured the evening before planned work that skips "
+                       "stops, which is upcoming.",
+        "settings": {"stops": ["621"], "style": "new"},
+        "steps": portrait_steps,
     },
     "union-sq-south-alerts-new": {
         "description": "14 St-Union Sq complex southbound in the new style, where service alerts take turns "
