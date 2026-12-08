@@ -777,9 +777,14 @@ img {
     height: calc(var(--p) * 44);
 }
 
-/* An upcoming alert's badge is blue, and when it is in effect goes under its title */
-.new-portrait .alert .badge.upcoming i {
+/* Planned work's badge is blue, and when it is in effect goes under its title, which is
+   smaller then (Union Sq) */
+.new-portrait .alert .badge.planned i {
     background: var(--new-upcomingBadge);
+}
+
+.new-portrait .alert .about.dated .title {
+    font-size: calc(var(--p) * 30);
 }
 
 .new-portrait .alert .period {

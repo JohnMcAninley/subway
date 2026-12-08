@@ -214,8 +214,8 @@ function portraitEntry() {
 // One of the portrait screen's alerts: the bullets of its routes and a title, beside its
 // text. As at Union Sq: "Delays" has a yellow warning sign before its title; the others a
 // red badge on the lower corner of the last bullet, and the title beside a lone bullet.
-// An upcoming one, as at 125 St, has a blue badge instead, and when it is in effect under
-// its title.
+// Planned work, in effect or upcoming (125 St), has a blue badge instead, and when it is in
+// effect under its title, which is smaller then.
 function portraitAlert() {
     const marks = el("span", "bullets"), badge = el("div", "badge", el("i", "", "!"))
     const warning = el("span", "warning", el("i", "", "!")), name = el("span")
@@ -225,14 +225,15 @@ function portraitAlert() {
 
     function set(alert) {
         const routes = alert.routes.slice(0, 4).map(route => route.bullet)
-        const delays = alert.title === "Delays" && !alert.period
+        const delays = alert.title === "Delays" && !alert.planned
         setBullets(marks, routes)
         marks.hidden = routes.length === 0
         badge.hidden = delays
         badge.classList.toggle("alone", routes.length === 0)
-        badge.classList.toggle("upcoming", !!alert.period)
+        badge.classList.toggle("planned", !!alert.planned)
         warning.hidden = !delays
         about.classList.toggle("beside", routes.length === 1 && !delays)
+        about.classList.toggle("dated", !!alert.period)
         setText(name, alert.title)
         setText(period, alert.period || "")
         period.hidden = !alert.period
@@ -298,9 +299,11 @@ export function newPortraitBoard(root) {
         const entranceHeight = state.showStation && drawn.routes.length > 0 ? unit * 76 : 0
         const top = unit * 105 + entranceHeight
         // Trains fill about the top half, as on the real screens: at 9:16, 5 lines over
-        // alerts (Union Sq) and 6 when there are none (33 St).
+        // alerts (Union Sq) and 6 when there are none (33 St). The alerts are chosen to fit
+        // below that many; then, where that leaves fewer lines than the real screens show,
+        // the trains take what lines fit above the alerts, up to theirs (below).
         const alerting = drawn.stale || drawn.messages.length > 0 || (drawn.upcoming || []).length > 0
-        board.lines = Math.max(2, Math.min(8, Math.floor((height * (alerting ? 0.52 : 0.6) - top) / rowHeight)))
+        const share = Math.max(2, Math.min(8, Math.floor((height * (alerting ? 0.52 : 0.6) - top) / rowHeight)))
         vars(root, { p: unit, u: rowHeight })
 
         // The station's name shrinks to fit beside the time, down to a point
@@ -328,16 +331,19 @@ export function newPortraitBoard(root) {
 
         // The other alerts, as many as fit below the trains at about 300 units each, over
         // the line pointing to mta.info. The stale data warning comes first.
-        const trainsHeight = entries.reduce((sum, entry) => sum + (entry.train ? rowHeight : unit * 62), 0)
+        let counted = 0
+        const trainsHeight = entries.reduce(
+            (sum, entry) => sum + (!entry.train ? unit * 62 : ++counted > share ? 0 : rowHeight), 0)
         const room = Math.max(1, Math.floor(
             (height - top - Math.max(trainsHeight, fills ? rowHeight * 2.4 : 0) - unit * 260) / (unit * 300)))
         const happening = (drawn.stale ? [{ title: "Delayed", text: staleMessage, routes: [] }] : [])
             .concat(drawn.messages.filter(message => message !== fills).map(message => ({
                 title: message.title || (message.planned ? "Planned work" : "Service change"), text: message.text,
-                routes: message.routes })))
+                routes: message.routes, planned: message.planned, period: message.period })))
         // With nothing happening now, what is coming up within a day, as at 125 St
         const upcoming = happening.length || fills ? [] : (drawn.upcoming || []).map(message => ({
-            title: message.title || "Planned work", text: message.text, routes: message.routes, period: message.period }))
+            title: message.title || "Planned work", text: message.text, routes: message.routes, planned: true,
+            period: message.period }))
         const shown = happening.length ? happening : upcoming
         setText(caption, happening.length || !upcoming.length ? "Happening now" : "Upcoming alerts")
         // With none, the panel says so, if the clock is showing alerts at all
@@ -347,6 +353,14 @@ export function newPortraitBoard(root) {
         more.hidden = clear
         allClear.set(drawn.routes)
         setAlerts(shown.slice(0, room))
+
+        // A phone's screen is shorter for its width, but the alerts are often short too: then
+        // as many lines as fit over them, up to the real screens' (5 lines at Union Sq, not 4)
+        const headings = entries.filter(entry => !entry.train).length * unit * 62
+        const over = alertPanel.hidden ? height - unit * 40
+            : alertPanel.getBoundingClientRect().top - root.getBoundingClientRect().top - unit * 50
+        const fit = Math.min(alerting ? 5 : 6, Math.floor((over - top - headings) / rowHeight))
+        board.lines = Math.max(share, fit)
     }
 
     return board

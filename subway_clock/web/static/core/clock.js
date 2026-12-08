@@ -212,8 +212,10 @@ export class Clock {
                 // A suspension often names the stops at its ends too, where trains still run one way.
                 const noService = alert.no_service && !stale && !routes.some(route => coming.has(withoutX(route)))
                 const updated = alert.updated ? Math.max(0, Math.floor((now - alert.updated) / 60)) : null
+                // Planned work says when it is in effect, as at Union Sq
                 messages.push(Message(alert.text, alert.planned, alert.title, updated, noService,
-                                      routes.map(route => Route(route, bulletId(route)))))
+                                      routes.map(route => Route(route, bulletId(route))),
+                                      alert.planned ? alert.period_text : ""))
             }
         }
         const byText = new Map()  // Alerts are often repeated per route

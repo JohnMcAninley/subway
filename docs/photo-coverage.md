@@ -29,6 +29,8 @@ clocks with a strip), **LED** (the dot-matrix signs).
 | `dekalb-av-portrait-south.jpg` | DeKalb Av | south | portrait | Oct 2026 | R, B, Q: six trains, the last at 16 min |
 | `14st-union-sq-portrait-downtown.jpg` | 14 St-Union Sq (N/Q/R/W) | downtown | portrait | 7 Dec 2026, 12:10:05 | N, Q, W, R, N at 1, 3, 3, 6, 6 min: "Downtown & Brooklyn" over "Coney Island" and "Bay Ridge-95 St", a W "Downtown" over "Whitehall St"; two alerts under "Happening now" |
 | `14st-union-sq-ours-downtown.jpg` | 14 St-Union Sq (N/Q/R/W) | downtown | ours, on John's phone | 7 Dec 2026, 12:10:08 | Q, R, N, Q at 0, 0, 0, 3 min, "Bay Ridge" where the real one says "Bay Ridge-95 St"; no W; the same two alerts |
+| `14st-union-sq-portrait-downtown-2.jpg` | 14 St-Union Sq (N/Q/R/W) | downtown | portrait | 8 Dec 2026, 12:06:57 | R, N, R, Q, W at 0, 2, 5, 5, 8 min; the N over "86 St-Gravesend"; "Delays" for the N and W, and a planned "Part Suspended" N with a blue badge over "Dec 8, Tuesday, 9:45 AM to 3:00 PM" |
+| `14st-union-sq-ours-downtown-2.jpg` | 14 St-Union Sq (N/Q/R/W) | downtown | ours, on John's phone | 8 Dec 2026, 12:07:00 | R, N, Q, R at 0, 1, 5, 5 min: four rows over a gap, the N over "86 St"; the same alerts, the planned one with a red badge and no dates |
 | `33st-portrait-uptown.jpg` | 33 St (6) | uptown | portrait | 7 Dec 2026, 20:51:10 | Six 6 trains at 1, 6, 12, 16, 21, 26 min, all "Uptown & The Bronx" over Pelham Bay Park or Parkchester; "No active alerts" with a check mark |
 | `33st-ours-uptown.jpg` | 33 St (6) | uptown | ours, on John's phone | 7 Dec 2026, 20:51:05 | Four trains at 1, 5, 11, 16 min, the same headings; no alerts panel |
 | `36st-bk-portrait-manhattan.jpg` | 36 St (Brooklyn) | Manhattan | portrait | Oct 2026 | D, R, N all "Manhattan"; five trains with room for a sixth, the last at 16 min |
@@ -74,6 +76,7 @@ time the next train then appears or arrives.
 | 125 St (4/5/6) | portrait, grouped | 3 + 3 | 4 min | no (full groups) |
 | DeKalb Av | portrait | 6 | 16 min | no |
 | 14 St-Union Sq | portrait | 5 | 6 min | no (five rows, alerts below) |
+| 14 St-Union Sq, again | portrait | 5 | 8 min | no (five rows, two alerts below) |
 | 33 St (6) | portrait | 6 | 26 min | no (six rows, no alerts): any cutoff is above 26 |
 | 36 St (Brooklyn) | portrait | 5 | 16 min | yes, one: the next train was past some cutoff, or far off |
 
@@ -116,7 +119,7 @@ the long ones, which are the likeliest to be shortened.
 | 34 St-Hudson Yards | 7 | | |
 | 34 St-Penn Station | 3 | | |
 | 8 Av | L | | |
-| 86 St | W | | |
+| 86 St (Gravesend) | W, and N when cut back | "86 St-Gravesend" under "Downtown & Brooklyn" (Union Sq, an N), though the feed says "86 St" | |
 | 96 St | N Q R | | |
 | Astoria-Ditmars Blvd | N W | whole (36 St, under "Manhattan") | |
 | Bay Pkwy | D R W | | |

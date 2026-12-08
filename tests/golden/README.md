@@ -143,6 +143,8 @@ What the cases test, for anyone implementing the core:
   never below 0. `arriving` is `time - now < 30`.
 - `destination` is the name of the last stop in the trip's stop time updates
   that has a name in `stop_names`, else the trip's headsign, else `Unknown`.
+  One stop is named more fully, as the screens name it: `N10S` (the N's
+  trips cut back to 86 St in Brooklyn) is `86 St-Gravesend`.
 - `bullet`: `GS` is `S`, `FS` is `SF`, `H` is `SR`, `SI` is `SIR`; otherwise
   routes ending in `X` (express) end in `d` instead (`6X` is `6d`); otherwise
   the route ID.
@@ -255,7 +257,7 @@ as last fetched:
     (Suspensions name the stops at their ends as well, where trains still run
     one way.)
   - `routes`: the alert's routes, each with its `bullet`, as for a row.
-  - `period`: `""`.
+  - `period`: the alert's period text if `planned`, else `""`.
 - `messages` is the messages of the active, relevant alerts: those with
   `no_service` first, then the rest that are happening now, then the rest
   that are planned work, each in feed order; with repeated texts dropped

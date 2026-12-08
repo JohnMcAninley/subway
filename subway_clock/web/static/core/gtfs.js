@@ -57,14 +57,20 @@ export function terminal(stopNames, tripStops) {
     return null
 }
 
-// Where a realtime trip is headed: the last of its stops with a name.
+// Terminals the countdown clocks name more fully than the station is named, to tell them from
+// other stations of the same name: the N's short trips to 86 St in Brooklyn, at Union Sq.
+export const TERMINAL_NAMES = { N10S: "86 St-Gravesend" }
+
+// Where a realtime trip is headed: the last of its stops with a name, as TERMINAL_NAMES has it.
 //
 // Some trips end at unnamed non-revenue stops (northbound H trips end at H19,
 // past Broad Channel), so skip those. Fall back to the schedule's headsign,
 // which only exists for scheduled trips, not added or rerouted ones.
 export function destination(stopNames, headsigns, tripStops, tripId) {
     const last = terminal(stopNames, tripStops)
-    return last ? stopNames[last] : Object.hasOwn(headsigns, tripId) ? headsigns[tripId] : "Unknown"
+    if (!last)
+        return Object.hasOwn(headsigns, tripId) ? headsigns[tripId] : "Unknown"
+    return Object.hasOwn(TERMINAL_NAMES, last) ? TERMINAL_NAMES[last] : stopNames[last]
 }
 
 // The static GTFS lookups the clock uses, as plain JSON-friendly objects.

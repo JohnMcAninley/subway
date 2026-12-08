@@ -246,8 +246,10 @@ class Clock:
                 no_service = (alert.no_service and not stale
                               and coming.isdisjoint(route.removesuffix("X") for route in routes))
                 updated = max(0, int((now - alert.updated) // 60)) if alert.updated else None
+                # Planned work says when it is in effect, as at Union Sq
                 messages.append(Message(alert.text, alert.planned, alert.title, updated, no_service,
-                                        tuple(Route(route, bullet_id(route)) for route in routes)))
+                                        tuple(Route(route, bullet_id(route)) for route in routes),
+                                        alert.period_text if alert.planned else ""))
         by_text = {}  # Alerts are often repeated per route
         for message in sorted(messages, key=lambda m: (not m.no_service, m.planned)):
             by_text.setdefault(message.text, message)

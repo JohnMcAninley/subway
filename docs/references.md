@@ -97,7 +97,10 @@ seconds of each other.
 - Arrival cards in the top half at eye level, the same as the clock's lines
   without numbers; alerts in the bottom half. Six cards when there are no
   alerts (33 St), five over two alerts (Union Sq); ours does the same,
-  scaled to the screen's shape.
+  scaled to the screen's shape. A phone's window is shorter for its width
+  than the 9:16 screens, but alerts are often short: there ours fits as many
+  lines as there is room for above the alerts, up to the real screens' five
+  (or six), so Union Sq shows five on John's phone too, not four.
 - With no alerts, "Happening now" has a check mark and "No active alerts"
   over the station's bullets (a 6 and a 6 express at 33 St), beside "Visit
   mta.info for service information for other lines or to plan your trip".
@@ -116,8 +119,12 @@ seconds of each other.
   and the title. The list ends "Visit mta.info for more", and "All elevators
   operational" is at the right of the heading. We show the alerts in effect
   under "Happening now", drawn as at Union Sq: the warning sign for
-  "Delays", the red badge for every other title (seen only on "Part
-  Suspended"). Not the elevators, which aren't in the feeds we read. With no
+  "Delays", the red badge for every other title. A second photo there (8
+  December) had the "Part Suspended" N as planned work: a small blue badge, as
+  on upcoming alerts at 125 St, and a smaller title over when it is in effect
+  ("Dec 8, Tuesday, 9:45 AM to 3:00 PM"). So ours gives planned work in
+  effect the blue badge and the dates, and keeps the red badge for unplanned
+  alerts other than delays (not yet seen on a screen). Not the elevators, which aren't in the feeds we read. With no
   trains coming, the alert saying why has the trains' place at the top.
 - With nothing in effect, 125 St (December 2026, at 9 pm) listed planned
   work starting the next morning under "Upcoming alerts": each bullet with a
@@ -165,7 +172,9 @@ John's photos (October 2026), with what each screen showed:
   "Downtown & Brooklyn" over "Coney Island", an R the same over "Bay
   Ridge-95 St" (whole), and a W "Downtown" over "Whitehall St". Five trains,
   a second N after the last new route, so the portrait screens don't stop
-  the list there as the two-line clocks do (nor does ours).
+  the list there as the two-line clocks do (nor does ours). A second photo
+  had an N cut back to 86 St in Brooklyn by planned work, over "86
+  St-Gravesend", which the feed calls only "86 St", as several stations are.
 - Earlier: at Franklin Av a 2 to Wakefield read "Manhattan"; at Broadway in
   Astoria an N read "Manhattan & Brooklyn"; at 75 Av a Manhattan-bound F read
   "Manhattan" over "Coney Island via Court Square".
@@ -175,7 +184,8 @@ Manhattan, wherever it goes after (five trains seen, none otherwise), and
 keeps "Manhattan & ..." from Queens (the N in Astoria). It also has a short
 table of terminals the screens shorten: "Coney Island" over "Stillwell Av",
 "Bay Ridge" over "95 St", and, under a direction, "Brooklyn Bridge", "Coney
-Island" and "Whitehall St", but "Bay Ridge-95 St" whole. "Whitehall St" as a
+Island" and "Whitehall St", but "Bay Ridge-95 St" whole; and `core/gtfs.py`
+names the N's 86 St "86 St-Gravesend". "Whitehall St" as a
 headline is a guess.
 
 Where we still differ:

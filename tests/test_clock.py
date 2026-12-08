@@ -263,6 +263,13 @@ def test_destination_is_last_named_stop_of_the_trip():
     assert clock.board(now=NOW).rows[0].destination == "Broad Channel"
 
 
+def test_destination_names_a_short_terminal_as_the_screens_do():
+    # As at Union Sq: N trips cut back to 86 St in Brooklyn are "86 St-Gravesend"
+    static = FakeStatic(stop_routes={"R20": ["N"]}, stop_names={"R20S": "14 St-Union Sq", "N10S": "86 St"})
+    clock = make_clock(trip("n", "N", [("R20S", 2), ("N10S", 40)]), static=static, stops=["R20S"])
+    assert clock.board(now=NOW).rows[0].destination == "86 St-Gravesend"
+
+
 def test_destination_falls_back_to_headsign():
     static = FakeStatic(headsigns={"a": "Brooklyn Bridge-City Hall"})
     clock = make_clock(six("a", 3), static=static)
@@ -462,6 +469,14 @@ def test_upcoming_alerts_start_within_a_day_soonest_first():
     assert texts(clock.board(now=NOW + 73 * hour).upcoming) == ("In four days",)
     assert alert_clock(alert("b", "Tomorrow", ("6", "", None), periods=[(NOW + hour, NOW + 2 * hour)]),
                        show_alerts=False).board(now=NOW).upcoming == ()
+
+
+def test_planned_work_in_effect_says_when():
+    # As at Union Sq: "Dec 8, Tuesday, 9:45 AM to 3:00 PM" under "Part Suspended"
+    clock = alert_clock(alert("lmm:planned_work:1", "No [6] at 28 St", ("6", "", None), period="Dec 8, 9:45 AM to 3:00 PM"),
+                        alert("lmm:alert:2", "[6] delays", ("6", "", None), period="Dec 8"))
+    assert [(m.text, m.period) for m in clock.messages(NOW)] == [("[6] delays", ""),
+                                                                  ("No [6] at 28 St", "Dec 8, 9:45 AM to 3:00 PM")]
 
 
 def test_line_alerts_adds_the_alerts_listed_for_the_station():
